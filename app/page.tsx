@@ -102,17 +102,14 @@ export default function Home() {
                 href="tel:+13375654200"
                 className="rounded-full bg-[#12233f] px-7 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#1a3156]"
               >
-                Call to Schedule
+                Call 337-565-4200
               </a>
 
               <Link
-                href="#treatments"
-                className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#9a7428]"
+                href="#new-patient-questions"
+                className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#6b4e17] focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                Explore Our Treatments
-              </Link>
-              <Link href="/new-patients" className="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
-                What to expect at your first visit
+                New here? Start here
               </Link>
             </div>
 
@@ -150,30 +147,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INTRO */}
-      <section className="bg-[#12233f] text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#d5b765]">
-              Relief Plus
-            </p>
-            <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
-              What is pain keeping you from doing?
-            </h2>
-          </div>
-
-          <div className="max-w-2xl">
-            <p className="text-lg leading-8 text-white/72">
-              Maybe you cannot sit through a workday, lift your child comfortably,
-              or enjoy a walk without pain. Tell us what has changed and what
-              you want to get back to. Those details help guide the examination.
-            </p>
-
-            <p className="mt-6 text-lg leading-8 text-white/72">
-              We ask how symptoms began, what eases or worsens them, and what
-              care you have already tried. Then we explain what the findings
-              may mean, which options fit, and whether further medical care is needed.
-            </p>
+      {/* FIRST-VISIT QUESTIONS */}
+      <section id="new-patient-questions" aria-labelledby="new-patient-questions-title" className="scroll-mt-24 bg-[#12233f] px-6 py-12 text-white sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.23em] text-[#d5b765]">New to Relief Plus?</p>
+          <h2 id="new-patient-questions-title" className="mt-3 font-serif text-3xl leading-tight sm:text-5xl">Three questions before your first visit.</h2>
+          <div className="mt-7 grid gap-4 lg:grid-cols-3">
+            <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
+              <h3 className="font-serif text-2xl leading-tight">Can you help with my problem?</h3>
+              <p className="mt-3 leading-7 text-white/85">We evaluate back, neck, and joint pain and problems that make it harder to move. Tell us what hurts and what you want to get back to. We’ll help you decide whether chiropractic care, physical therapy, or a referral is a good next step.</p>
+              <Link href="/conditions-we-treat" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">See conditions we treat</Link>
+            </article>
+            <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
+              <h3 className="font-serif text-2xl leading-tight">What will the first visit cost?</h3>
+              <p className="mt-3 leading-7 text-white/85">Paying yourself? Call for the price of the visit you’re considering and ask what’s included. Using insurance? Have your card handy so we can discuss your specific plan and what to check before your visit.</p>
+              <a href="tel:+13375654200" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Call to ask about cost</a>
+            </article>
+            <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
+              <h3 className="font-serif text-2xl leading-tight">How do I get started?</h3>
+              <p className="mt-3 leading-7 text-white/85">Call <a href="tel:+13375654200" className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">337-565-4200</a> to schedule. You don’t have to choose a treatment before you call. We’ll start by listening and examining what’s bothering you, then explain your options.</p>
+              <Link href="/new-patients" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">What to expect at your first visit</Link>
+            </article>
           </div>
         </div>
       </section>
