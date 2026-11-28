@@ -160,14 +160,39 @@ export default function Home() {
             </article>
             <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
               <h3 className="font-serif text-2xl leading-tight">What will the first visit cost?</h3>
-              <p className="mt-3 leading-7 text-white/85">Paying yourself? Call for the price of the visit you’re considering and ask what’s included. Using insurance? Have your card handy so we can discuss your specific plan and what to check before your visit.</p>
-              <a href="tel:+13375654200" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Call to ask about cost</a>
+              <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Cash pay:</strong> $145 for the first visit, $74 per follow-up, or $45 for an adjustment-only visit.</p>
+              <p className="mt-2 leading-7 text-white/85"><strong className="text-white">Using insurance?</strong> If your deductible applies and you haven’t met it, a first visit is typically $121–$161 and follow-ups are typically $67–$89 each. Your actual cost depends on your plan and services.</p>
+              <a href="#visit-cost-details" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">See how insurance costs work</a>
             </article>
             <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
               <h3 className="font-serif text-2xl leading-tight">How do I get started?</h3>
               <p className="mt-3 leading-7 text-white/85">Call <a href="tel:+13375654200" className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">337-565-4200</a> to schedule. You don’t have to choose a treatment before you call. We’ll start by listening and examining what’s bothering you, then explain your options.</p>
               <Link href="/new-patients" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">What to expect at your first visit</Link>
             </article>
+          </div>
+          <div id="visit-cost-details" aria-labelledby="visit-cost-details-title" role="region" className="mt-4 scroll-mt-24 rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
+            <h3 id="visit-cost-details-title" className="font-serif text-2xl leading-tight">How insurance works and what to budget</h3>
+            <dl className="mt-4 grid gap-4 leading-7 text-white/85 lg:grid-cols-3">
+              <div>
+                <dt className="font-semibold text-white">Deductible</dt>
+                <dd>The amount you pay for covered services that count toward your deductible before your plan starts sharing those costs. Some plans have a copay for certain visits even before you meet the deductible.</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">Copay</dt>
+                <dd>A fixed dollar amount your plan sets for a covered visit, such as $30.</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-white">Coinsurance</dt>
+                <dd>Your percentage of the amount your plan allows for a covered service, not a percentage of the clinic’s cash price or billed charge.</dd>
+              </div>
+            </dl>
+            <p className="mt-5 leading-7 text-white/85"><strong className="text-white">After you meet your deductible:</strong> If your plan allows $80 for a covered follow-up and your coinsurance is 20%, you pay $16 ($80 × 20%) and your plan pays $64. If your plan uses a $30 copay instead, you pay $30 in that example. These examples are not quotes. Network status, benefits, and what’s covered can change your cost.</p>
+            <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Will I need more than one visit?</strong> Often, but not always. Physical therapy and chiropractic rehab can involve practicing movements or exercises over time. Repetition and consistency help you build strength and get more comfortable moving. After your evaluation, we’ll discuss how many visits may make sense, what you can do at home, and when we’ll reassess.</p>
+            <div className="mt-3 flex flex-wrap gap-x-6">
+              <a href="tel:+13375654200" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Call 337-565-4200 to ask about your costs</a>
+              <Link href="/good-faith-estimate" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Request a self-pay Good Faith Estimate</Link>
+              <a href="https://www.healthcare.gov/SBC-Glossary/" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">HealthCare.gov insurance glossary</a>
+            </div>
           </div>
         </div>
       </section>
