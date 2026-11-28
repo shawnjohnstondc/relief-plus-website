@@ -167,6 +167,8 @@ export default function Home() {
             <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
               <h3 className="font-serif text-2xl leading-tight">How do I get started?</h3>
               <p className="mt-3 leading-7 text-white/85">Call <a href="tel:+13375654200" className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">337-565-4200</a> to schedule. You don’t have to choose a treatment before you call. We’ll start by listening and examining what’s bothering you, then explain your options.</p>
+              <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Chiropractic:</strong> You don’t need a referral to schedule. Some insurance plans or programs may require authorization for coverage.</p>
+              <p className="mt-2 leading-7 text-white/85"><strong className="text-white">Physical therapy with Medicare:</strong> Our office needs a referral from your treating provider for ongoing PT. Call before your first visit so we can help you with the paperwork.</p>
               <Link href="/new-patients" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">What to expect at your first visit</Link>
             </article>
           </div>
