@@ -475,7 +475,7 @@ export default function Home() {
                 Staff
               </Link>
               <a
-                href="https://relief-plus-proactive.shawnjohnstondc.chatgpt.site/"
+                href="/dashboard"
                 className="text-white/55 transition hover:text-white/75"
               >
                 Dashboard
