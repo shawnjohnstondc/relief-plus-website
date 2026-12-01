@@ -467,12 +467,20 @@ export default function Home() {
           <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 Relief Plus. All rights reserved.</p>
 
-            <Link
-              href="/time-card"
-              className="text-white/55 transition hover:text-white/75"
-            >
-              Staff
-            </Link>
+            <nav aria-label="Staff tools" className="flex flex-wrap items-center gap-5">
+              <Link
+                href="/time-card"
+                className="text-white/55 transition hover:text-white/75"
+              >
+                Staff
+              </Link>
+              <a
+                href="https://relief-plus-proactive.shawnjohnstondc.chatgpt.site/"
+                className="text-white/55 transition hover:text-white/75"
+              >
+                Dashboard
+              </a>
+            </nav>
           </div>
         </div>
       </footer>
