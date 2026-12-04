@@ -13,12 +13,11 @@ export const approvedConditionTreatments = {
   "neckPain": {
     "path": "/neck-pain-lafayette",
     "title": "Neck Pain",
-    "stableSection": "care-detail-4",
+    "stableSection": "how-we-choose-neck-pain-treatment",
     "question": "How do you treat neck pain?",
     "condition": "neck pain",
     "paragraphs": [
-      "At Relief Plus, we check how your neck and upper back move, which positions bother you, and whether pain or tingling travels into an arm. Physical therapy may use neck and shoulder exercises to improve turning, reaching, and endurance for driving or desk work. If the exam finds stiff joints and hands-on care is appropriate, we may use gentle mobilization alongside exercise.",
-      "If muscle tenderness or tension is a separate part of the problem, dry needling or Class IV laser may be discussed as supporting options, not substitutes for exercise. If symptoms travel into your arm, we check strength and sensation before choosing care. Worsening arm or hand weakness, new trouble with balance, or loss of hand coordination needs prompt medical evaluation."
+      "At Relief Plus, we check how your neck moves, what you want to get back to, and whether arm symptoms need a nerve exam. You don’t automatically need an adjustment: exercises and gentle hands-on care may fit, traction may be considered for some people with persistent pain into an arm, and dry needling, laser or shockwave may be discussed for selected muscle-related symptoms."
     ]
   },
   "herniatedDisc": {
@@ -358,6 +357,14 @@ export function approvedTreatmentAliases(treatment: ApprovedConditionTreatment, 
     `What treatments do y’all use for ${name}?`,
     `What can you do for ${existingLabel}?`,
   ];
+  if (treatment.path === "/neck-pain-lafayette") {
+    exact.push(
+      "Do I need an adjustment for neck pain?",
+      "How do you decide what treatment fits my neck pain?",
+      "How do you decide between an adjustment, dry needling, physical therapy, or an MRI for neck pain?",
+      "What treatments do you offer for neck pain at Relief Plus?",
+    );
+  }
   if ("alternateNames" in treatment) {
     for (const label of new Set([name, ...treatment.alternateNames])) {
       exact.push(

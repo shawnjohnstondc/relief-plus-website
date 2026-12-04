@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "./Breadcrumbs";
@@ -23,7 +24,7 @@ const pillars = [
   },
 ] as const;
 
-export default function PillarPageShell({ data, showNewPatientLink }: { data: PillarPageData; showNewPatientLink?: boolean }) {
+export default function PillarPageShell({ data, showNewPatientLink, afterHero }: { data: PillarPageData; showNewPatientLink?: boolean; afterHero?: ReactNode }) {
   const educationSections = data.educationSections?.map((section, index) => ({ ...section, id: section.id ?? `care-detail-${index + 1}` }));
 
   const safetySection = educationSections?.find((section) => /More Evaluation|Additional Evaluation|Medical Evaluation|Urgent|Prompt Care|Escalate|Feels Like|Dose and Clinical Fit|Patient Experience|Preparation,|Evidence Is Still|Treatment and Follow|Product-Specific Clarity/.test(section.eyebrow ?? ""));
@@ -116,6 +117,8 @@ export default function PillarPageShell({ data, showNewPatientLink }: { data: Pi
           </div>
         </div>
       </section>
+
+      {afterHero}
 
       <nav aria-label="On this page" className="border-y border-[#12233f]/10 bg-white/55 px-6 py-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
