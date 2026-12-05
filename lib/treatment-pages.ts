@@ -550,6 +550,11 @@ export const shockwavePage: PillarPageData = {
     "Shockwave therapy may support chiropractic or physical therapy care, especially when a persistent soft-tissue problem also requires mobility, strength, load management, or movement progression.",
   relatedServices: [
     {
+      title: "Can shockwave help a meniscus tear?",
+      description: "Read what the research says about pain relief, laser, and knee rehabilitation.",
+      href: "/blog/shockwave-therapy-meniscus-tear",
+    },
+    {
       title: "Physical Therapy",
       description: "Progressive rehabilitation for strength, load tolerance, and function.",
       href: "/physical-therapy-lafayette",
