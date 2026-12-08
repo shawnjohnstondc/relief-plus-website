@@ -8,6 +8,30 @@ const legacyContinuityPaths = [
   "/blog/team",
 ] as const;
 
+// Keep Next.js hydration and inline styles working without turning cached
+// pages into dynamic pages. Production does not allow eval or off-site scripts.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "frame-src 'none'",
+  "form-action 'self'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+].join("; ");
+
+const browserSecurityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+];
+
 function configuredLegacyPublicOrigin() {
   const value = process.env.LEGACY_PUBLIC_ORIGIN;
 
@@ -27,6 +51,22 @@ function configuredLegacyPublicOrigin() {
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      {
+        // The isolated dashboard route already supplies its own CSP and
+        // privacy headers; do not layer a second policy over its response.
+        source: "/((?!dashboard(?:/|$)).*)",
+        headers: browserSecurityHeaders,
+      },
+      // Legacy continuity pages can come from an external origin with their
+      // own assets. Keep framing/plugins blocked without changing asset loads.
+      ...(configuredLegacyPublicOrigin()
+        ? legacyContinuityPaths.map((source) => ({
+            source,
+            headers: [
+              { key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'" },
+            ],
+          }))
+        : []),
       {
         source: "/time-card/:path*",
         headers: [
