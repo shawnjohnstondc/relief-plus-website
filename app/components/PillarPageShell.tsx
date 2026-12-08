@@ -202,7 +202,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
           <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-[#12233f]/10 bg-[#12233f]/10 lg:grid-cols-3">
             {data.serviceSteps.map((step, index) => (
               <div key={step.title} className="bg-[#f7f5ef] p-8">
-                <p className="text-sm font-semibold text-[#b08d3b]">
+                <p className="text-sm font-semibold text-[#82601f]">
                   0{index + 1}
                 </p>
                 <h3 className="mt-8 font-serif text-2xl">{step.title}</h3>
@@ -233,7 +233,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
             {data.considerations.map((item) => (
               <div key={item.title} className="border-b border-[#12233f]/15 py-5">
                 <h3 className="font-serif text-xl">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#12233f]/60">
+                <p className="mt-2 text-sm leading-6 text-[#12233f]/65">
                   {item.description}
                 </p>
               </div>
@@ -294,7 +294,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
                 }`}
               >
                 <h3 className="font-serif text-2xl">{pillar.title}</h3>
-                <p className="mt-4 leading-7 text-white/65">
+                <p className="mt-4 leading-7 text-white/75">
                   {pillar.description}
                 </p>
               </Link>
@@ -401,7 +401,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
               {data.pageSources.map((source) => (
                 <li key={source.href} className="rounded-2xl border border-[#12233f]/10 bg-white/50 p-5">
                   <a href={source.href} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[#b08d3b] underline-offset-4 hover:text-[#9a7428]">{source.label}</a>
-                  <p className="mt-2 text-sm leading-6 text-[#12233f]/60">{source.note}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#12233f]/65">{source.note}</p>
                 </li>
               ))}
             </ul>

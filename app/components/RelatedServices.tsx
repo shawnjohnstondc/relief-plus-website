@@ -14,7 +14,7 @@ export default function RelatedServices({ services }: RelatedServicesProps) {
           href={service.href}
           className="group bg-[#f7f5ef] p-8 transition hover:bg-white"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b08d3b]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#82601f]">
             Relief Plus
           </p>
           <h3 className="mt-5 font-serif text-2xl">{service.title}</h3>

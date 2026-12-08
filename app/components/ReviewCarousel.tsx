@@ -162,7 +162,7 @@ export default function ReviewCarousel() {
                     >
                       ★★★★★
                     </span>
-                    <span className="text-xs uppercase tracking-[0.2em] text-white/45">
+                    <span className="text-xs uppercase tracking-[0.2em] text-white/50">
                       Google Review
                     </span>
                   </div>
@@ -171,7 +171,7 @@ export default function ReviewCarousel() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-7 py-5 sm:px-10 lg:px-14">
-            <p className="text-xs tabular-nums text-white/45" aria-hidden="true">
+            <p className="text-xs tabular-nums text-white/50" aria-hidden="true">
               {String(currentReview + 1).padStart(2, "0")} / {reviews.length}
             </p>
 

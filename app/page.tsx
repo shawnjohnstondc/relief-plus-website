@@ -230,11 +230,11 @@ export default function Home() {
 
                 <h3 className="font-serif text-2xl">{treatment.title}</h3>
 
-                <p className="mt-4 leading-7 text-[#12233f]/62">
+                <p className="mt-4 leading-7 text-[#12233f]/65">
                   {treatment.description}
                 </p>
 
-                <p className="mt-8 text-sm font-semibold text-[#12233f] transition group-hover:text-[#9a7428]">
+                <p className="mt-8 text-sm font-semibold text-[#12233f] transition group-hover:text-[#82601f]">
                   Learn more →
                 </p>
               </Link>
@@ -257,7 +257,7 @@ export default function Home() {
           </div>
           <figcaption className="flex flex-col gap-2 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <span className="font-serif text-xl text-[#12233f]">Care in motion at Relief Plus</span>
-            <span className="text-sm text-[#12233f]/60">Serving Lafayette, Carencro, and Acadiana</span>
+            <span className="text-sm text-[#12233f]/65">Serving Lafayette, Carencro, and Acadiana</span>
           </figcaption>
         </figure>
       </section>
@@ -329,7 +329,7 @@ export default function Home() {
                 className="object-cover object-center"
               />
             </div>
-            <figcaption className="px-5 py-4 text-sm leading-6 text-[#12233f]/62">
+            <figcaption className="px-5 py-4 text-sm leading-6 text-[#12233f]/65">
               A visit begins with listening, an examination, and a clear explanation of your options.
             </figcaption>
           </figure>
