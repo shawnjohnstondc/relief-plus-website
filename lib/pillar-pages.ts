@@ -17,6 +17,7 @@ type FaqItem = {
 };
 
 export type EducationSection = {
+  navigationTitle?: string;
   id?: string;
   eyebrow: string;
   title: string;

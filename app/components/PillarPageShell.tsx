@@ -59,12 +59,12 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
                   href="#what-to-expect"
                   className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#9a7428]"
                 >
-                  What happens at a visit
+                  {data.path === "/physical-therapy-lafayette" ? "See how a PT evaluation works" : "What happens at a visit"}
                 </a>
               </div>
               {showNewPatientLink && (
                 <Link href="/new-patients" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
-                  What to expect at your first visit
+                  {data.path === "/physical-therapy-lafayette" ? "Plan your first visit at Relief Plus" : "What to expect at your first visit"}
                 </Link>
               )}
               {data.bookingGuidance && (
@@ -131,7 +131,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
           {educationSections && <details className="mt-4 text-sm">
             <summary className="cursor-pointer py-2 font-semibold">{data.educationNavigationLabel ?? "Find self-care advice, risks, and when to seek medical care"}</summary>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-              {educationSections.map((section) => <li key={section.id}><a href={`#${section.id}`} className="block py-1 underline decoration-[#b08d3b] underline-offset-4">{section.eyebrow}: {section.title}</a></li>)}
+              {educationSections.map((section) => <li key={section.id}><a href={`#${section.id}`} className="block py-1 underline decoration-[#b08d3b] underline-offset-4">{section.eyebrow}: {section.navigationTitle ?? section.title}</a></li>)}
             </ul>
           </details>}
         </div>

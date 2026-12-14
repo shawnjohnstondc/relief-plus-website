@@ -29,6 +29,7 @@ export default function ConditionLibraryPage() {
             {item.answer.split(/(?<=\.)\s+(?=[A-Z])/).map(sentence => <li key={sentence}>{sentence}</li>)}
           </ul>
         </article>)}
+        {condition.id === 'lateral-ankle-sprain' && <p className="mt-3 leading-7"><Link href="/blog/ankle-keeps-giving-way-after-sprain" className="underline underline-offset-4">Why your ankle keeps giving way after a sprain</Link></p>}
       </section>)}
       <aside className="mt-12 text-sm leading-7 text-[#12233f]/70" aria-label="About these explanations">
         <strong>About these explanations</strong>

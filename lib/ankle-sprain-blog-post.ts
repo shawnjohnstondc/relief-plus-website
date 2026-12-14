@@ -156,6 +156,7 @@ export const ankleSprainBlogPost: BlogPost = {
     }
   ],
   "related": [
+    { title: "Why your ankle keeps giving way after a sprain", href: "/blog/ankle-keeps-giving-way-after-sprain", description: "What repeated rolling means and how targeted rehab can help." },
     {
       "title": "Physical therapy",
       "href": "/physical-therapy-lafayette",

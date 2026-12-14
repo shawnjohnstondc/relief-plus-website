@@ -511,7 +511,7 @@ export const shockwavePage: PillarPageData = {
     href: "/dr-shawn-johnston-dc",
     description: "Shawn D. Johnston, D.C., evaluates musculoskeletal and soft-tissue concerns at Relief Plus and considers shockwave therapy only when the diagnosis, treatment target, and broader recovery plan support its use.",
   },
-  overviewTitle: "A compelling non-invasive option when persistent soft-tissue pain is holding progress back.",
+  overviewTitle: "How shockwave fits into a rehab plan",
   overviewParagraphs: [
     "Shockwave therapy delivers acoustic-wave energy through an applicator placed over a selected musculoskeletal area. Treatment parameters and the number of visits depend on the clinical presentation and individual plan.",
     "It may be considered when a tendon or soft-tissue problem has remained limiting, but it is not a guaranteed tissue-healing treatment. Load management, strength, mobility, and movement progression may remain central to recovery.",

@@ -1,3 +1,4 @@
+import { ankleInstabilityAnswers } from "../ankle-instability-blog-post";
 import { neckImagingAskAnswers } from "../neck-imaging-answers";
 import { approvedTreatmentAliases, approvedTreatmentForPath, approvedTreatmentHref } from "../approved-condition-treatment-answers";
 import { sciaticaTreatmentAliases, sciaticaTreatmentAnswer, sciaticaTreatmentQuestion, sciaticaTreatmentSource } from "../sciatica-treatment-answer";
@@ -89,6 +90,7 @@ export const answerGroups = [
     item('Are PRP and ozone the same?', 'No. PRP, ozone and cellular therapies are distinct procedures with different evidence, risks and candidacy requirements.', ['Are all regenerative treatments the same?'], '/faq-lafayette'),
     item('Does Dr. Johnston perform epidural injections?', 'No. Dr. Johnston does not perform epidural injections. When appropriate, he coordinates or refers patients to a qualified medical specialist for that decision and procedure.', ['Do you do epidural injections?', 'Do you give epidural steroid shots?'], '/blog/when-does-an-epidural-steroid-injection-work-for-sciatica'),
   ] },
+  { id: 'ankle-instability', title: 'An ankle that keeps giving way', items: ankleInstabilityAnswers },
   { id: 'conditions', title: 'Conditions & how care is selected', items: [
     ...[
       ['back pain', backPainPage], ['neck pain', neckPainPage], ['sciatica', sciaticaPage],
