@@ -213,6 +213,6 @@ const phaseNineBBlogPosts: BlogPost[] = [
 
 import { calculateReadTime } from "./article-reading-time";
 
-export const blogPosts: BlogPost[] = [ankleInstabilityBlogPost, meniscusShockwavePost, squirrelHuntingNeckPost, ...neckImagingBlogPosts, sciaticaRoadTripPost, backPainMriBlogPost, backPainMovementBlogPost, spinalStenosisBlogPost, achillesBlogPost, ankleSprainBlogPost, thoracicOutletAcadianaBlogPost, sciaticaPeripheralNerveBlogPost, bowhuntingShoulderBlogPost, ...authorityBlogPosts, ...phaseNineBBlogPosts, ...phaseNineCBlogPosts, ...phaseNineDBlogPosts, ...phaseNineFBlogPosts, ...phaseNineHBlogPosts].map((post) => ({ ...post, readTime: calculateReadTime(post) }));
+export const blogPosts: BlogPost[] = [spinalStenosisBlogPost, ankleInstabilityBlogPost, meniscusShockwavePost, squirrelHuntingNeckPost, ...neckImagingBlogPosts, sciaticaRoadTripPost, backPainMriBlogPost, backPainMovementBlogPost, achillesBlogPost, ankleSprainBlogPost, thoracicOutletAcadianaBlogPost, sciaticaPeripheralNerveBlogPost, bowhuntingShoulderBlogPost, ...authorityBlogPosts, ...phaseNineBBlogPosts, ...phaseNineCBlogPosts, ...phaseNineDBlogPosts, ...phaseNineFBlogPosts, ...phaseNineHBlogPosts].map((post) => ({ ...post, readTime: calculateReadTime(post) }));
 
 export const blogPostsBySlug = new Map(blogPosts.map((post) => [post.slug, post]));

@@ -1,4 +1,4 @@
-import { chiropracticReferralGuidance, physicalTherapyReferralGuidance } from "@/lib/referral-guidance";
+import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "@/lib/referral-guidance";
 import Link from "next/link";
 import { neckImagingFaqs } from "@/lib/neck-imaging-answers";
 import { vaCommunityCareFaqAnchor } from "@/lib/nov23-patient-answers";
@@ -13,7 +13,7 @@ const categories = [
     { question: "What should I bring or be ready to discuss?", answer: "Be prepared to discuss symptom history, relevant health information, medications, prior care, imaging you already have, and the activities you want to improve. Call the clinic for current paperwork instructions." },
     { question: "Which insurance plans does Relief Plus accept?", answer: "Insurance benefits and network participation vary by your exact plan, provider and service. Call Relief Plus before your visit to verify current participation, referral or authorization requirements, and expected patient responsibility. A carrier name alone does not establish in-network status or guarantee coverage or payment." },
     { question: "Do I need a referral for chiropractic care?", answer: chiropracticReferralGuidance, href: vaCommunityCareFaqAnchor, actionLabel: "Using VA Community Care? See referral steps" },
-    { question: "Do I need a referral for physical therapy?", answer: physicalTherapyReferralGuidance },
+    { question: "Do I need a referral for physical therapy?", answer: patientPhysicalTherapyReferralGuidance },
   ] },
   { eyebrow: "Provider Roles", title: "Who provides care at Relief Plus?", items: [
     { question: "What are the providers’ roles?", answer: "Dr. Johnston provides chiropractic care and assesses muscle, joint, and movement concerns. Jeanne Saucier, PT, guides physical therapy to rebuild movement and strength. Dr. Reed provides medical oversight and decision-making for the regenerative medicine program. Not every patient sees all three." },

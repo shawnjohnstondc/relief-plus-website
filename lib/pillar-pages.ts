@@ -1,5 +1,5 @@
 import { exerciseResponseAnswer } from "./patient-care-answers";
-import { chiropracticReferralGuidance, physicalTherapyReferralGuidance } from "./referral-guidance";
+import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "./referral-guidance";
 export type PillarLink = {
   title: string;
   description: string;
@@ -187,7 +187,7 @@ export const chiropracticPage: PillarPageData = {
 };
 
 export const physicalTherapyPage: PillarPageData = {
-  bookingGuidance: physicalTherapyReferralGuidance,
+  bookingGuidance: patientPhysicalTherapyReferralGuidance,
   path: "/physical-therapy-lafayette",
   breadcrumbLabel: "Physical Therapy",
   eyebrow: "Physical Therapy in Lafayette, Louisiana",
@@ -251,7 +251,7 @@ export const physicalTherapyPage: PillarPageData = {
   approachDescription:
     "Physical therapy may stand alone or work alongside chiropractic care when joint motion, strength, movement control, and activity tolerance all need attention. Advanced regenerative options remain a separate consideration based on clinical appropriateness.",
   relatedServices: [
-    { title: "Leg Pain When Walking", href: "/blog/leg-pain-walking-spinal-stenosis", description: "Learn about spinal stenosis, circulation-related symptoms, and when to seek an evaluation." },
+    { title: "Leg pain when walking that eases with sitting", href: "/blog/leg-pain-walking-spinal-stenosis", description: "How posture and rest can help you describe symptoms, and when circulation needs checking." },
     { title: "Achilles Pain: What to Do Next", href: "/blog/achilles-pain-back-of-heel", description: "Understand heel-pain warning signs and how assessment guides tendon rehabilitation." },
     {
       title: "Ankle Sprain: When to Get Checked",
@@ -281,7 +281,7 @@ export const physicalTherapyPage: PillarPageData = {
   ],
   faqs: [
     { question: "Should I keep doing a PT exercise if it hurts?", answer: exerciseResponseAnswer },
-    { question: "Do I need a referral for physical therapy?", answer: physicalTherapyReferralGuidance },
+    { question: "Do I need a referral for physical therapy?", answer: patientPhysicalTherapyReferralGuidance },
     {
       question: "What happens during a physical therapy evaluation?",
       answer: "The evaluation considers symptoms, movement, mobility, strength, activity demands, and personal goals. Those findings guide the initial rehabilitation plan.",

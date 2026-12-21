@@ -4,7 +4,7 @@ import JsonLd from "@/app/components/JsonLd";
 import SiteFooter from "@/app/components/SiteFooter";
 import SiteHeader from "@/app/components/SiteHeader";
 import { vaCommunityCareFaq, vaCommunityCareFaqAnchor } from "@/lib/nov23-patient-answers";
-import { chiropracticReferralGuidance, physicalTherapyReferralGuidance } from "@/lib/referral-guidance";
+import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "@/lib/referral-guidance";
 import { createBreadcrumbStructuredData, createPageMetadata } from "@/lib/seo";
 
 const path = "/new-patients" as const;
@@ -67,7 +67,7 @@ export default function NewPatientsPage() {
               </div>
               <div className="py-4">
                 <dt className="font-semibold">Physical therapy</dt>
-                <dd className="mt-1 leading-7 text-[#12233f]/80">{physicalTherapyReferralGuidance}</dd>
+                <dd className="mt-1 leading-7 text-[#12233f]/80">{patientPhysicalTherapyReferralGuidance}</dd>
               </div>
               <div className="py-4">
                 <dt className="font-semibold">VA Community Care</dt>

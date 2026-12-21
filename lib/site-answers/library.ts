@@ -1,9 +1,10 @@
+import { walkingLegPainAnswers } from "../spinal-stenosis-blog-post";
 import { ankleInstabilityAnswers } from "../ankle-instability-blog-post";
 import { neckImagingAskAnswers } from "../neck-imaging-answers";
 import { approvedTreatmentAliases, approvedTreatmentForPath, approvedTreatmentHref } from "../approved-condition-treatment-answers";
 import { sciaticaTreatmentAliases, sciaticaTreatmentAnswer, sciaticaTreatmentQuestion, sciaticaTreatmentSource } from "../sciatica-treatment-answer";
 import { imagingAnswer, exerciseResponseAnswer, dryNeedlingAftercareAnswer } from "../patient-care-answers";
-import { chiropracticReferralGuidance, physicalTherapyReferralGuidance } from "../referral-guidance";
+import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "../referral-guidance";
 import { backPainPage, neckPainPage, sciaticaPage, herniatedDiscPage, pinchedNervePage } from '../condition-pages';
 import { phaseFiveConditionPages } from '../phase-five-condition-pages';
 import { phaseSixConditionPages } from '../phase-six-condition-pages';
@@ -53,7 +54,7 @@ export const answerGroups = [
     item('How many visits will I need?', 'The number of visits depends on your condition, examination, goals and response to care. Progress is reassessed rather than assuming everyone needs the same number of visits.', ['How long will treatment take?', 'How many treatments do I need?'], '/chiropractic-adjustments-lafayette'),
     item('Do I need X-rays or an MRI before treatment?', imagingAnswer, ['Is imaging always required?', 'Do all patients need X-rays?', 'Do I need an MRI before starting care for back pain?', 'Can I start care without an MRI?'], '/blog/when-back-pain-needs-mri'),
     item('Do I need a referral for chiropractic care?', chiropracticReferralGuidance, ['Do I need a referral?', 'Do I need a referral for chiropractic?']),
-    item('Do I need a referral for physical therapy?', physicalTherapyReferralGuidance, ['PT referral requirements']),
+    item('Do I need a referral for physical therapy?', patientPhysicalTherapyReferralGuidance, ['PT referral requirements', 'Do I need a referral before I call Relief Plus for Medicare PT?', 'Medicare physical therapy referral', 'Do I need a referral for Medicare PT?']),
     item('Can I have chiropractic and physical therapy together?', 'Yes. Chiropractic and physical therapy can work together when each has a clear role in your care. They can also be used independently.', ['Can I do PT and chiropractic?'], '/faq-lafayette'),
   ] },
   { id: 'insurance', title: 'Insurance & costs', items: [
@@ -90,6 +91,7 @@ export const answerGroups = [
     item('Are PRP and ozone the same?', 'No. PRP, ozone and cellular therapies are distinct procedures with different evidence, risks and candidacy requirements.', ['Are all regenerative treatments the same?'], '/faq-lafayette'),
     item('Does Dr. Johnston perform epidural injections?', 'No. Dr. Johnston does not perform epidural injections. When appropriate, he coordinates or refers patients to a qualified medical specialist for that decision and procedure.', ['Do you do epidural injections?', 'Do you give epidural steroid shots?'], '/blog/when-does-an-epidural-steroid-injection-work-for-sciatica'),
   ] },
+  { id: 'walking-leg-pain', title: 'Leg pain that comes on when walking', items: walkingLegPainAnswers },
   { id: 'ankle-instability', title: 'An ankle that keeps giving way', items: ankleInstabilityAnswers },
   { id: 'conditions', title: 'Conditions & how care is selected', items: [
     ...[
