@@ -50,9 +50,15 @@ export default function SiteAnswers() {
         index.current = data;
       }
       const matches = searchSite(index.current, trimmed).slice(0, 1);
+      const walkingAnswerIndex = matches[0]?.path.match(/^\/faq-lafayette\/patient-questions#walking-leg-pain-([12])$/)?.[1];
+      const walkingAnswers: Record<string, string> = {
+        "1": "Leaning forward can ease some spine-related leg symptoms, but it doesn’t diagnose stenosis. Read our walking-related leg pain guide or call Relief Plus at 337-565-4200 for help choosing a next step.",
+        "2": "No new MRI is required just to call Relief Plus. Call 337-565-4200, tell us what limits your walking and mention any imaging you already have. Don’t put private records in Ask Anything.",
+      };
       const data: ChatAnswer = {
-        bullets: matches.length ? matches[0].text.split(/\n\n/).filter(Boolean) : ["I couldn’t find a clear match on our website. Try a specific topic, such as the treatment or condition name."],
+        bullets: walkingAnswerIndex ? [walkingAnswers[walkingAnswerIndex]] : matches.length ? matches[0].text.split(/\n\n/).filter(Boolean) : ["I couldn’t find a clear match on our website. Try a specific topic, such as the treatment or condition name."],
         sources: matches.map(p => {
+          if (walkingAnswerIndex) return { title: "Why legs can hurt on walks", path: "/blog/leg-pain-walking-spinal-stenosis" };
           if (/^\/faq-lafayette\/patient-questions(?:#|$)/.test(p.path)) {
             const neckAnswer = neckImagingAskAnswers.find(({ question }) => question === p.heading);
             if (neckAnswer) return { title: neckAnswer.actionLabel, path: neckAnswer.href };
