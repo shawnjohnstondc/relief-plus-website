@@ -109,14 +109,20 @@ export default function SiteAnswers() {
 
   function submit(event: FormEvent) { event.preventDefault(); void ask(question); }
 
+  const hasQuestion = question.trim().length > 0;
+  const canSubmit = hasQuestion && (!busy || needsEmergencyNotice(question));
+  const reminder = hasQuestion ? <strong>Emergency? Call 911. </strong> : null;
+
   return <div className="site-answers">
     <div className="site-answers-space" aria-hidden="true" />
     <div className="site-answers-launcher">
-      <div id="search-guidance" className="site-answers-guidance"><strong>Emergency? Call 911.</strong> Leave out personal details.</div>
+      <div id="search-guidance" className="site-answers-guidance">
+        <span aria-live="polite">{turns.length === 0 && reminder}</span>Leave out personal details.
+      </div>
       <form className="site-answers-form" onSubmit={submit}>
         <label htmlFor="site-answers-dock" className="sr-only">Ask Relief Plus</label>
         <input id="site-answers-dock" aria-describedby="search-guidance" value={question} onChange={e => setQuestion(e.target.value)} placeholder="Search Relief Plus…" maxLength={600} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
-        <button type="submit" disabled={!question.trim() || (busy && !needsEmergencyNotice(question))} className="site-answers-send" aria-label="Send question"><Arrow /></button>
+        <button type="submit" disabled={!canSubmit} className="site-answers-send" aria-label="Send question"><Arrow /></button>
       </form>
     </div>
     <dialog ref={dialog} onClose={resetSearch} id="site-answers-dialog" className="site-answers-dialog" aria-labelledby="site-answers-title" onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
@@ -143,9 +149,11 @@ export default function SiteAnswers() {
           <form onSubmit={submit} className="site-answers-form">
             <label htmlFor="site-answers-question" className="sr-only">Your question about Relief Plus</label>
             <input ref={input} id="site-answers-question" aria-describedby="dialog-guidance" value={question} onChange={e => setQuestion(e.target.value)} placeholder="Search Relief Plus…" maxLength={600} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
-            <button type="submit" disabled={!question.trim() || (busy && !needsEmergencyNotice(question))} className="site-answers-send" aria-label="Send question"><Arrow /></button>
+            <button type="submit" disabled={!canSubmit} className="site-answers-send" aria-label="Send question"><Arrow /></button>
           </form>
-          <p id="dialog-guidance"><strong>Emergency? Call 911.</strong> No personal medical details. <a href="/privacy-policy" onClick={() => dialog.current?.close()}>Privacy</a></p>
+          <p id="dialog-guidance">
+            <span aria-live="polite">{turns.length > 0 && reminder}</span>No personal medical details. <a href="/privacy-policy" onClick={() => dialog.current?.close()}>Privacy</a>
+          </p>
           <p className="site-answers-links"><button type="button" onClick={() => dialog.current?.close()}>Close and clear</button><a href="/new-patients" onClick={() => dialog.current?.close()}>What to expect at your first visit</a></p>
         </footer>
       </div>

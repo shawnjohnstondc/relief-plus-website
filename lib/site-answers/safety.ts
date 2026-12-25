@@ -1,6 +1,6 @@
 // Show a safety message before looking up website passages. This is a small
 // set of warning phrases, never a determination that other searches are safe.
-// Keep the 911 reminder visible for every search, including errors and no match.
+// The typing reminder is separate from the emergency alert shown on submission.
 const warningPhrases = [
   /\bchest (?:pain|pains|pressure|tightness|heaviness|discomfort|squeezing|hurts?|feels? (?:heavy|tight)|is (?:tight|heavy|hurting))\b/,
   /\b(?:pain|pressure|tightness|heaviness|discomfort|squeezing) (?:in|on|across) (?:\w+ ){0,4}chest\b/,
