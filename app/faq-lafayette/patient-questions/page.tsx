@@ -4,7 +4,7 @@ import Link from 'next/link';
 import SiteHeader from '@/app/components/SiteHeader';
 import SiteFooter from '@/app/components/SiteFooter';
 import JsonLd from '@/app/components/JsonLd';
-import { conflictingAddressFaq, outsideRecordsFaq, sciaticaDrivingFaq, vaCommunityCareFaq } from '@/lib/nov23-patient-answers';
+import { vaCommunityCareFaq } from '@/lib/nov23-patient-answers';
 import { answerGroups, libraryPath } from '@/lib/site-answers/library';
 import { createFaqStructuredData, createPageMetadata } from '@/lib/seo';
 
@@ -13,8 +13,6 @@ export const metadata = createPageMetadata({
   description: 'Specific answers about Relief Plus hours, first visits, insurance, treatments and care for common muscle, joint and nerve concerns.',
   path: libraryPath,
 });
-
-const approvedAnswerAnchors = new Set([vaCommunityCareFaq.question, sciaticaDrivingFaq.question, conflictingAddressFaq.question, outsideRecordsFaq.question, ...neckImagingAskAnswers.map(({ question }) => question)]);
 
 export default function PatientQuestionsPage() {
   return <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
@@ -34,9 +32,8 @@ export default function PatientQuestionsPage() {
         <div className="divide-y divide-[#12233f]/15">
           {group.items.map((item, index) => {
             const anchor = `${group.id}-${index + 1}`;
-            const linkToQuestion = ['insurance', 'first-visit', 'ankle-instability', 'walking-leg-pain', 'conditions', 'treatments'].includes(group.id) || approvedAnswerAnchors.has(item.question);
-            return <article key={item.question} id={linkToQuestion ? undefined : anchor} tabIndex={linkToQuestion ? undefined : -1} className="scroll-mt-24 py-7">
-            <h3 id={linkToQuestion ? anchor : undefined} tabIndex={linkToQuestion ? -1 : undefined} data-find-entry="" data-answer-questions={JSON.stringify(item.aliases)} className={linkToQuestion ? "scroll-mt-24 text-lg font-semibold leading-7" : "text-lg font-semibold leading-7"}>{item.question}</h3>
+            return <article key={item.question} className="py-7">
+            <h3 id={anchor} tabIndex={-1} data-find-entry="" data-answer-questions={JSON.stringify(item.aliases)} className="scroll-mt-24 text-lg font-semibold leading-7">{item.question}</h3>
             {item.answer.split('\n\n').map(paragraph => <p key={paragraph} className="mt-3 max-w-3xl leading-7 text-[#12233f]/80">{paragraph}</p>)}
             <div className={item.extraLink ? "mt-3 flex flex-wrap gap-x-4 gap-y-2" : "mt-3"}><Link href={item.source} className="text-xs text-[#82601f] underline underline-offset-4">More detail</Link>{item.extraLink && <Link href={item.extraLink.href} className="text-xs text-[#82601f] underline underline-offset-4">{item.extraLink.label}</Link>}</div>
           </article>; })}

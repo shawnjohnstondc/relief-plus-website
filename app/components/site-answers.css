@@ -32,6 +32,11 @@
 .site-answers-bullets { list-style: disc; padding: 0 0 0 19px; margin: 0; }
 .site-answers-bullets li { padding-left: 3px; margin: 0 0 12px; overflow-wrap: anywhere; }
 .site-answers-bullets li::marker { color: #8c929b; font-size: .8em; }
+.site-answers-bullets a { color: #163654; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.site-answers-bullets a[href^="tel:"] { white-space: nowrap; }
+.site-answers-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-answers-quick button { min-height: 44px; padding: 6px 14px; border-radius: 24px; background: #edf2f7; font-size: 14px; cursor: pointer; }
+.site-answers-quick button:hover { background: #e0eaf3; }
 .site-answers-sources { margin-top: 18px; color: #636b75; font-size: 13px; }
 .site-answers-sources summary { cursor: pointer; width: fit-content; }
 .site-answers-sources ul { list-style: none; padding: 5px 0 0; margin: 0; }

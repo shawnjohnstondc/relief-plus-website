@@ -1,4 +1,7 @@
 import { correctSearchSpelling } from './spelling';
+import { hoursAnswer } from './hours';
+import { officeAnswer } from './office';
+import { topicAnswer } from './topics';
 
 export type Passage = { path: string; title: string; heading: string; section: string; text: string; questions?: string[] };
 export type AnswerIndex = { version: number; pageCount: number; chunks: Passage[] };
@@ -31,14 +34,28 @@ function intent(question: string) {
   return 'other';
 }
 
-// A priority answer must match the whole question, not merely mention a topic.
-// Compare individual question variants; never pool aliases across different FAQs.
+const normalizeQuestion = (value: string) => value.toLowerCase().replace(/\bdisk(s?)\b/g, 'disc$1').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+// Cache the published questions only. Patient input never becomes a cache key.
+const exactQuestions = new WeakMap<AnswerIndex, Map<string, Passage>>();
+function exactAnswer(index: AnswerIndex, question: string) {
+  let catalog = exactQuestions.get(index);
+  if (!catalog) {
+    catalog = new Map();
+    for (const passage of index.chunks) {
+      if (!isAnswerLibrary(passage.path)) continue;
+      for (const variant of passage.questions ?? []) {
+        const key = normalizeQuestion(variant);
+        if (!catalog.has(key)) catalog.set(key, passage);
+      }
+    }
+    exactQuestions.set(index, catalog);
+  }
+  return catalog.get(normalizeQuestion(question));
+}
+
+// Compare individual variants so unrelated parts of a long answer can't
+// collectively outscore a single relevant question.
 function preferredAnswer(index: AnswerIndex, question: string, query: string[]): Passage | undefined {
-  const normalizeQuestion = (value: string) => value.toLowerCase().replace(/\bdisk(s?)\b/g, 'disc$1').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
-  const normalized = normalizeQuestion(question);
-  const exact = index.chunks.find(p => isAnswerLibrary(p.path) && p.questions?.some(q => normalizeQuestion(q) === normalized));
-  if (exact) return exact;
-  if (!query.length) return undefined;
   const ranked = index.chunks.filter(p => isAnswerLibrary(p.path) && p.questions?.length).flatMap(p => {
     const scores = p.questions!.map(variant => {
       const terms = tokens(variant);
@@ -55,14 +72,55 @@ function preferredAnswer(index: AnswerIndex, question: string, query: string[]):
   return ranked[0]?.p;
 }
 
-// Extractive search: output remains verbatim website copy. No model, outside
-// knowledge, user-supplied URLs, query logging, or third-party requests.
+// Combine complementary published answers only when a patient needs both.
+// Other search results are ranked alternatives, not parts of the same answer.
+export function displayAnswers(index: AnswerIndex, rawQuestion: string): Passage[] {
+  const primary = searchSite(index, rawQuestion)[0];
+  if (!primary) return [];
+  const question = correctSearchSpelling(rawQuestion);
+  if (primary.heading === 'How much does a visit cost?' &&
+      !question.toLowerCase().replace(/\b(?:how much|what|are|your|is|an?|does|it|do|you|have|list|of|the|to|for|charge|my|y[’']?all|office|visits?|prices?|pricing|costs?|fees?|rates?|appointments?)\b|[ ?.,!]/g, '')) {
+    const prices = index.chunks.find(p => p.path === '/#first-visit-cost');
+    if (prices) return [prices];
+  }
+  if (!['How do I make an appointment?', 'Can I get a same-day appointment?', 'Do you take walk-ins?',
+    'When can I see a specific provider?'].includes(primary.heading)) return [primary];
+  const dates = question.match(/\b(?:mon(?:day)?s?|tue(?:sday)?s?|wed(?:nesday)?s?|thu(?:rsday|rs?)?s?|fri(?:day)?s?|sat(?:urday)?s?|sun(?:day)?s?|today|tomorrow|weekends?|tonight|tmrw|this (?:morning|afternoon))\b/gi);
+  const hours = dates && hoursAnswer(index, dates.join(' '));
+  return hours ? [hours, primary] : [primary];
+}
+
+// Match published passages on-device. No model, query logging, patient
+// records, calendar access or third-party requests.
 export function searchSite(index: AnswerIndex, rawQuestion: string): Passage[] {
   const question = correctSearchSpelling(rawQuestion);
-  const query = tokens(question.slice(0, 300).replace(/\b(open|opening|closed|closing)\b/gi, 'hours'));
+  const exact = exactAnswer(index, question);
+  if (exact) return [exact];
+  const hours = hoursAnswer(index, question);
+  if (hours) return [hours];
+  const q = question.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  if (/\b(?:(?:do|could|might|can) i have|is (?:it|this) possible i have|could (?:this|it) be|do you think i have|i think i (?:might )?have|can you tell if i have|am i suffering from)\b/.test(q)
+      && !/\b(?:appointment|appt|visit|insurance|coverage|referral|bill|to|both)\b/.test(q)) {
+    const limits = exactAnswer(index, 'Can this chat diagnose me?');
+    return limits ? [limits] : [];
+  }
+  const office = officeAnswer(index, question);
+  if (office) return [office];
+  const topic = topicAnswer(index, question);
+  if (topic) return [topic];
+
+  // Don't use an educational article or a similar-sounding diagnosis as
+  // proof that a treatment is offered, safe for someone or covered.
+  if (/\b(?:do|can|will|would|could) (?:you(?: guys| all)?|yall|u) (?:offer|help with|have|do|provide|treat|perform|give|accept|see|take|cure)\b|\bdoes (?:relief plus|your (?:clinic|office)) (?:offer|have|do|provide|treat|accept)\b/.test(q)
+      || /\b(?:insurance|in network|medicaid|blood thinners?|while pregnant|safe for me|cure|guarantee)\b/.test(q)) return [];
+  if (/^(?:(?:my |a )?(?:back|neck|shoulder|knee|hip|leg|arm|joint|foot|ankle|wrist) injur(?:y|ies)|(?:nerve|joint|arm|leg|wrist|ankle|foot) pain|arthritis|osteoarthritis|bursitis|stenosis|spinal stenosis|radiculopathy|dizziness|degenerative disc(?: disease)?)$/.test(q)) {
+    const assessment = exactAnswer(index, 'Do I need to choose a treatment before I come in?');
+    return assessment ? [assessment] : [];
+  }
+  const query = tokens(question);
+  if (!query.length) return [];
   const preferred = preferredAnswer(index, question, query);
   if (preferred) return [preferred];
-  if (!query.length) return [];
   const documents = index.chunks.map(p => ({ p, body: tokens(`${p.heading} ${p.section} ${p.text}`), title: tokens(p.title) }));
   const weights = new Map(query.map(t => [t, Math.log(1 + documents.length / (1 + documents.filter(d => d.body.includes(t)).length))]));
   // Unknown terms must not be silently dropped (e.g. an unlisted insurer).
@@ -72,8 +130,11 @@ export function searchSite(index: AnswerIndex, rawQuestion: string): Passage[] {
   const contactOnly = query.some(t => ['hours', 'address', 'appointment', 'phone', 'email', 'fax'].includes(t)) && query.length <= 3;
   const ranked = documents.flatMap(({ p, body, title }) => {
     if (contactOnly && p.path !== '/contact') return [];
+    if (/^(?:sources?|references?|research informing|further reading|evidence used|related (?:reading|articles|services)|find the concern)\b/i.test(p.heading)) return [];
+    if (/(?:learn more|view all|read more)\s*→/i.test(p.text)) return [];
     const matched = query.filter(t => body.includes(t));
     if (matched.length / query.length < 0.75) return [];
+    if (query.length === 1 && !title.includes(query[0]) && !tokens(p.heading).includes(query[0])) return [];
     // A yes/no answer to a different FAQ can be misleading when the search
     // words appear only in a side note (e.g. "injury" in collar instructions).
     if (p.heading.endsWith('?') && /^(?:usually,?\s+)?(?:yes|no)\b/i.test(p.text)) {

@@ -3,7 +3,7 @@
 const phrases = [
   "dry needling", "physical therapy", "laser therapy", "shockwave therapy",
   "spinal decompression", "trigger point", "back pain", "neck pain", "leg pain",
-  "shoulder pain", "knee pain", "hip pain", "carpal tunnel", "pinched nerve",
+  "lower back pain", "low back pain", "upper back pain", "shoulder pain", "knee pain", "hip pain", "carpal tunnel", "pinched nerve",
   "disc injury", "herniated disc", "bulging disc", "office hours", "first visit",
   "chest pain", "trouble breathing", "shortness of breath", "heart attack",
 ];
@@ -14,9 +14,22 @@ const corrections = new Map<string, string>([
   ["whatis", "what is"], ["howmuch", "how much"], ["doyall", "do y'all"],
   ["injruy", "injury"], ["injry", "injury"], ["discinjuries", "disc injuries"],
   ["diskinjury", "disk injury"],
+  ["whattime", "what time"], ["whatime", "what time"], ["whattimes", "what times"],
+  ["areyall", "are y'all"], ["yallopen", "y'all open"], ["areyou", "are you"],
+  ["areyouopen", "are you open"], ["whatday", "what day"], ["whatdays", "what days"],
+  ["houres", "hours"], ["hourse", "hours"], ["huors", "hours"], ["housr", "hours"],
+  ["opne", "open"], ["opem", "open"], ["opeen", "open"], ["clsoe", "close"],
+  ["clsoed", "closed"], ["tommorow", "tomorrow"], ["tomorow", "tomorrow"],
+  ["firday", "friday"], ["fridya", "friday"], ["fridy", "friday"], ["frday", "friday"],
+  ["sonday", "sunday"], ["tusday", "tuesday"], ["tueday", "tuesday"],
+  ["wednsday", "wednesday"], ["wensday", "wednesday"], ["thrusday", "thursday"],
+  ["thurday", "thursday"], ["saterday", "saturday"], ["satuday", "saturday"], ["moday", "monday"],
+  ["phonenumber", "phone number"], ["newpatient", "new patient"], ["newpatients", "new patients"],
+  ["adress", "address"], ["addres", "address"], ["insurence", "insurance"],
 ]);
 
 const terms = [
+  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
   "needling", "physical", "therapy", "therapist", "chiropractor", "chiropractic",
   "herniated", "herniation", "bulging", "sciatica", "sciatic", "decompression",
   "shockwave", "tendonitis", "arthritis", "bursitis", "shoulder", "cervical",

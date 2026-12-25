@@ -2,15 +2,38 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
-import { searchSite, type AnswerIndex } from "@/lib/site-answers/search";
+import { displayAnswers, type AnswerIndex } from "@/lib/site-answers/search";
 import { needsEmergencyNotice } from "@/lib/site-answers/safety";
 import { correctSearchSpelling } from "@/lib/site-answers/spelling";
 import { neckImagingAskAnswers } from "@/lib/neck-imaging-answers";
 import { sciaticaTreatmentQuestion, sciaticaTreatmentSource } from "@/lib/sciatica-treatment-answer";
 import { approvedConditionTreatments, approvedTreatmentHref } from "@/lib/approved-condition-treatment-answers";
+import "./site-answers.css";
 
 type ChatAnswer = { bullets: string[]; sources: { title: string; path: string }[] };
-import "./site-answers.css";
+const commonQuestions = [
+  ["Office hours", "What are your office hours?"],
+  ["Directions", "Where are you located?"],
+  ["Appointments", "How do I make an appointment?"],
+  ["Visit costs", "What is the first visit cost?"],
+];
+const directions = "https://www.google.com/maps/dir/?api=1&destination=112%20Arabian%20Dr.%2C%20Lafayette%2C%20LA%2070507";
+
+// Only link the clinic's published contact details, never the patient's query.
+function AnswerText({ text }: { text: string }) {
+  return text.split(/((?:337-|\(337\) )565-4200|112 Arabian Dr\.,? Lafayette, LA 70507)/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith("112")) return <a key={i} href={directions} rel="noreferrer">{part}</a>;
+    return <a key={i} href="tel:+13375654200">{part}</a>;
+  });
+}
+
+function unverifiedAnswer(question: string) {
+  if (/\b(?:insurance|medicaid|coverage|carrier|network|health plan|aetna|cigna|humana|tricare)\b/i.test(question)) {
+    return "I can’t verify your plan here. Call 337-565-4200 with your insurance card handy to check your coverage and expected cost.";
+  }
+  return "I couldn’t verify that on our website. Call 337-565-4200 for help, or try one of these questions.";
+}
 
 type Turn = { question: string; correction?: string; emergency?: boolean; answer?: ChatAnswer; error?: string };
 function Arrow() {
@@ -77,14 +100,15 @@ export default function SiteAnswers() {
         if (pending.current !== request) return;
         index.current = data;
       }
-      const matches = searchSite(index.current, trimmed).slice(0, 1);
+      const matches = displayAnswers(index.current, trimmed);
       const walkingAnswerIndex = matches[0]?.path.match(/^\/faq-lafayette\/patient-questions#walking-leg-pain-([12])$/)?.[1];
       const walkingAnswers: Record<string, string> = {
         "1": "Leaning forward can ease some spine-related leg symptoms, but it doesn’t diagnose stenosis. Read our walking-related leg pain guide or call Relief Plus at 337-565-4200 for help choosing a next step.",
         "2": "No new MRI is required just to call Relief Plus. Call 337-565-4200, tell us what limits your walking and mention any imaging you already have. Don’t put private records in Ask Anything.",
       };
+      const answer = matches.map(p => p.text).join("\n\n").replace(/^No\. (?=Relief Plus is closed on )/, "");
       const data: ChatAnswer = {
-        bullets: walkingAnswerIndex ? [walkingAnswers[walkingAnswerIndex]] : matches.length ? matches[0].text.split(/\n\n/).filter(Boolean) : ["I couldn’t find a clear match on our website. Try a specific topic, such as the treatment or condition name."],
+        bullets: walkingAnswerIndex ? [walkingAnswers[walkingAnswerIndex]] : answer ? answer.split(/\n\n/).filter(Boolean) : [unverifiedAnswer(corrected)],
         sources: matches.map(p => {
           if (walkingAnswerIndex) return { title: "Why legs can hurt on walks", path: "/blog/leg-pain-walking-spinal-stenosis" };
           if (/^\/faq-lafayette\/patient-questions(?:#|$)/.test(p.path)) {
@@ -93,6 +117,7 @@ export default function SiteAnswers() {
             if (p.heading === sciaticaTreatmentQuestion) return { title: "Sciatica care at Relief Plus", path: sciaticaTreatmentSource };
             const treatment = Object.values(approvedConditionTreatments).find(item => item.question === p.heading);
             if (treatment) return { title: `${treatment.title} care at Relief Plus`, path: approvedTreatmentHref(treatment) };
+            return { title: p.heading, path: p.path };
           }
           return { title: p.title, path: p.path };
         }),
@@ -159,7 +184,10 @@ export default function SiteAnswers() {
             ) : <h3 className="site-answers-question">{turn.question}</h3>}
             {turn.emergency ? null : turn.answer ? <>
               {turn.correction && <p className="site-answers-correction">Searched for “{turn.correction}”</p>}
-              <ul className="site-answers-bullets">{turn.answer.bullets.map((bullet, j) => <li key={j}>{bullet}</li>)}</ul>
+              <ul className="site-answers-bullets">{turn.answer.bullets.map((bullet, j) => <li key={j}><AnswerText text={bullet} /></li>)}</ul>
+              {!turn.answer.sources.length && i === turns.length - 1 && !hasQuestion && <div className="site-answers-quick">
+                {commonQuestions.map(([label, prompt]) => <button type="button" key={label} onClick={() => void ask(prompt)}>{label}</button>)}
+              </div>}
               {turn.answer.sources.length > 0 && <details className="site-answers-sources"><summary>Sources</summary><ul>{turn.answer.sources.map(source => <li key={source.path}><a href={source.path} onClick={() => dialog.current?.close()}>{source.title}</a></li>)}</ul></details>}
             </> : turn.error ? <p className="site-answers-error" role="alert">{turn.error}</p> : <p className="site-answers-loading">Reading our website…</p>}
           </article>)}
