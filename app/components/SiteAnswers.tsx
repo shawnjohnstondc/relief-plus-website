@@ -111,13 +111,13 @@ export default function SiteAnswers() {
 
   const hasQuestion = question.trim().length > 0;
   const canSubmit = hasQuestion && (!busy || needsEmergencyNotice(question));
-  const reminder = hasQuestion ? <strong>Emergency? Call 911. </strong> : null;
+  const emergencyReminder = <strong>Emergency? Call 911.</strong>;
 
   return <div className="site-answers">
     <div className="site-answers-space" aria-hidden="true" />
     <div className="site-answers-launcher">
-      <div id="search-guidance" className="site-answers-guidance">
-        <span aria-live="polite">{turns.length === 0 && reminder}</span>Leave out personal details.
+      <div id="search-guidance" className="site-answers-guidance" aria-live="polite" aria-atomic="true">
+        {hasQuestion && turns.length === 0 && <>{emergencyReminder} Leave out personal details.</>}
       </div>
       <form className="site-answers-form" onSubmit={submit}>
         <label htmlFor="site-answers-dock" className="sr-only">Ask Relief Plus</label>
@@ -152,7 +152,9 @@ export default function SiteAnswers() {
             <button type="submit" disabled={!canSubmit} className="site-answers-send" aria-label="Send question"><Arrow /></button>
           </form>
           <p id="dialog-guidance">
-            <span aria-live="polite">{turns.length > 0 && reminder}</span>No personal medical details. <a href="/privacy-policy" onClick={() => dialog.current?.close()}>Privacy</a>
+            <span aria-live="polite" aria-atomic="true">
+              {hasQuestion && turns.length > 0 && <>{emergencyReminder} No personal medical details. </>}
+            </span><a href="/privacy-policy" onClick={() => dialog.current?.close()}>Privacy</a>
           </p>
           <p className="site-answers-links"><button type="button" onClick={() => dialog.current?.close()}>Close and clear</button><a href="/new-patients" onClick={() => dialog.current?.close()}>What to expect at your first visit</a></p>
         </footer>
