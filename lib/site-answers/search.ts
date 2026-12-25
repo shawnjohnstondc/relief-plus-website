@@ -1,9 +1,11 @@
+import { correctSearchSpelling } from './spelling';
+
 export type Passage = { path: string; title: string; heading: string; section: string; text: string; questions?: string[] };
 export type AnswerIndex = { version: number; pageCount: number; chunks: Passage[] };
 
 const stop = new Set('a an the is are was were be been being do does did can could would should will shall i me my we our you your it its this that these those what which who how why when where of for from to in on at by with about and or if as have has had please tell more know want need relief plus clinic office really actually hey hi hello ya offer offers help get much any anything available'.split(' '));
 const aliases: Record<string, string> = {
-  nerves: 'nerve', discs: 'disc', headaches: 'headache', injuries: 'injury', fridays: 'friday', saturdays: 'saturday', sundays: 'sunday',
+  nerves: 'nerve', discs: 'disc', disk: 'disc', disks: 'disc', headaches: 'headache', injuries: 'injury', fridays: 'friday', saturdays: 'saturday', sundays: 'sunday',
   adjust: 'chiropractic', adjusted: 'chiropractic', adust: 'chiropractic', adjusting: 'chiropractic',
   walkins: 'walkin', walkin: 'walkin',
   costs: 'cost', price: 'cost', prices: 'cost', pricing: 'cost', fees: 'cost', fee: 'cost',
@@ -32,13 +34,16 @@ function intent(question: string) {
 // A priority answer must match the whole question, not merely mention a topic.
 // Compare individual question variants; never pool aliases across different FAQs.
 function preferredAnswer(index: AnswerIndex, question: string, query: string[]): Passage | undefined {
-  const normalizeQuestion = (value: string) => value.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
-  const exact = index.chunks.find(p => isAnswerLibrary(p.path) && p.questions?.some(q => normalizeQuestion(q) === normalizeQuestion(question)));
+  const normalizeQuestion = (value: string) => value.toLowerCase().replace(/\bdisk(s?)\b/g, 'disc$1').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const normalized = normalizeQuestion(question);
+  const exact = index.chunks.find(p => isAnswerLibrary(p.path) && p.questions?.some(q => normalizeQuestion(q) === normalized));
   if (exact) return exact;
   if (!query.length) return undefined;
   const ranked = index.chunks.filter(p => isAnswerLibrary(p.path) && p.questions?.length).flatMap(p => {
     const scores = p.questions!.map(variant => {
       const terms = tokens(variant);
+      // "Neck injury" or "back injury" alone doesn't identify a disc problem.
+      if (terms.includes('disc') && !query.includes('disc')) return 0;
       const matched = query.filter(t => terms.includes(t)).length;
       if (!terms.length || matched / query.length < 0.9) return 0;
       const overlap = 2 * matched / (query.length + terms.length);
@@ -52,7 +57,8 @@ function preferredAnswer(index: AnswerIndex, question: string, query: string[]):
 
 // Extractive search: output remains verbatim website copy. No model, outside
 // knowledge, user-supplied URLs, query logging, or third-party requests.
-export function searchSite(index: AnswerIndex, question: string): Passage[] {
+export function searchSite(index: AnswerIndex, rawQuestion: string): Passage[] {
+  const question = correctSearchSpelling(rawQuestion);
   const query = tokens(question.slice(0, 300).replace(/\b(open|opening|closed|closing)\b/gi, 'hours'));
   const preferred = preferredAnswer(index, question, query);
   if (preferred) return [preferred];
@@ -68,6 +74,12 @@ export function searchSite(index: AnswerIndex, question: string): Passage[] {
     if (contactOnly && p.path !== '/contact') return [];
     const matched = query.filter(t => body.includes(t));
     if (matched.length / query.length < 0.75) return [];
+    // A yes/no answer to a different FAQ can be misleading when the search
+    // words appear only in a side note (e.g. "injury" in collar instructions).
+    if (p.heading.endsWith('?') && /^(?:usually,?\s+)?(?:yes|no)\b/i.test(p.text)) {
+      const heading = tokens(p.heading);
+      if (query.some(t => !heading.includes(t))) return [];
+    }
     const weight = matched.reduce((sum, t) => sum + (weights.get(t) ?? 0), 0);
     const score = weight + query.filter(t => tokens(`${p.heading} ${p.section}`).includes(t)).length * 1.5 + query.filter(t => title.includes(t)).length * 0.3 + (p.path === '/contact' ? 0.8 : 0) + (p.heading.toLowerCase().startsWith('what is') ? 0.5 : 0);
     return [{ p, score }];

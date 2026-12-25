@@ -34,7 +34,7 @@ export default function PatientQuestionsPage() {
         <div className="divide-y divide-[#12233f]/15">
           {group.items.map((item, index) => {
             const anchor = `${group.id}-${index + 1}`;
-            const linkToQuestion = group.id === 'insurance' || group.id === 'first-visit' || group.id === 'ankle-instability' || group.id === 'walking-leg-pain' || approvedAnswerAnchors.has(item.question);
+            const linkToQuestion = ['insurance', 'first-visit', 'ankle-instability', 'walking-leg-pain', 'conditions', 'treatments'].includes(group.id) || approvedAnswerAnchors.has(item.question);
             return <article key={item.question} id={linkToQuestion ? undefined : anchor} tabIndex={linkToQuestion ? undefined : -1} className="scroll-mt-24 py-7">
             <h3 id={linkToQuestion ? anchor : undefined} tabIndex={linkToQuestion ? -1 : undefined} data-find-entry="" data-answer-questions={JSON.stringify(item.aliases)} className={linkToQuestion ? "scroll-mt-24 text-lg font-semibold leading-7" : "text-lg font-semibold leading-7"}>{item.question}</h3>
             {item.answer.split('\n\n').map(paragraph => <p key={paragraph} className="mt-3 max-w-3xl leading-7 text-[#12233f]/80">{paragraph}</p>)}
