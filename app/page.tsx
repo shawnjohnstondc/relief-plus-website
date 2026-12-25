@@ -159,13 +159,14 @@ export default function Home() {
               <Link href="/conditions-we-treat" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">See conditions we treat</Link>
             </article>
             <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
-              <h3 className="font-serif text-2xl leading-tight">What will the first visit cost?</h3>
+              <h3 id="first-visit-cost" data-answer-section="" className="scroll-mt-16 font-serif text-2xl leading-tight">What will the first visit cost?</h3>
               <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Cash pay:</strong> $145 for the first visit, $74 per follow-up, or $45 for an adjustment-only visit.</p>
               <p className="mt-2 leading-7 text-white/85"><strong className="text-white">Using insurance?</strong> If your deductible applies and you haven’t met it, a first visit is typically $121–$161 and follow-ups are typically $67–$89 each. Your actual cost depends on your plan and services.</p>
+              <p className="mt-2 leading-7 text-white/85">For a physical therapy evaluation, injection or other specific service, <a href="tel:+13375654200" className="font-semibold underline underline-offset-4">call 337-565-4200</a> to confirm the fee and what it includes.</p>
               <a href="#visit-cost-details" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">See how insurance costs work</a>
             </article>
             <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
-              <h3 className="font-serif text-2xl leading-tight">How do I get started?</h3>
+              <h3 id="how-to-schedule" data-answer-section="" className="scroll-mt-16 font-serif text-2xl leading-tight">How do I get started?</h3>
               <p className="mt-3 leading-7 text-white/85">Call <a href="tel:+13375654200" className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">337-565-4200</a> to schedule. You don’t have to choose a treatment before you call. We’ll start by listening and examining what’s bothering you, then explain your options.</p>
               <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Chiropractic:</strong> You don’t need a referral to schedule. Some insurance plans or programs may require authorization for coverage.</p>
               <p className="mt-2 leading-7 text-white/85"><strong className="text-white">Physical therapy with Medicare:</strong> Our office needs a referral from your treating provider for ongoing PT. Call before your first visit so we can help you with the paperwork.</p>
@@ -474,6 +475,8 @@ export default function Home() {
               >
                 Staff
               </Link>
+              {/* The dashboard serves a standalone document with separate security headers. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/dashboard"
                 className="text-white/55 transition hover:text-white/75"

@@ -1,3 +1,4 @@
+import FindOnPage from '../FindOnPage';
 import Link from 'next/link';
 import SiteHeader from '@/app/components/SiteHeader';
 import SiteFooter from '@/app/components/SiteFooter';
@@ -18,11 +19,12 @@ export default function ConditionLibraryPage() {
       <h1 className="mt-8 font-serif text-5xl tracking-tight sm:text-6xl">Conditions, explained.</h1>
       <p className="mt-6 max-w-2xl text-lg leading-8 text-[#12233f]/75">Clear answers about what a condition means, how it may feel and how care is usually approached.</p>
       <p className="mt-4 max-w-2xl leading-7 text-[#12233f]/75">These are general explanations, not a diagnosis or a list of services offered here. Your examination determines which care is appropriate. For Relief Plus services, see our <Link href="/services" className="underline underline-offset-4">treatment pages</Link>.</p>
+      <FindOnPage label="Find a condition" example="Try shoulder separation or carpal tunnel" />
       <nav aria-label="Conditions in this library" className="my-10 grid gap-x-8 gap-y-3 border-y border-[#12233f]/15 py-6 sm:grid-cols-2">
         {conditions.map(condition => <a key={condition.id} href={`#${condition.id}`} className="text-sm leading-6 underline underline-offset-4">{condition.title}</a>)}
       </nav>
-      {conditions.map(condition => <section key={condition.id} id={condition.id} className="scroll-mt-24 border-b border-[#12233f]/15 py-10">
-        <h2 className="mb-7 font-serif text-3xl sm:text-4xl">{condition.title}</h2>
+      {conditions.map(condition => <section key={condition.id} id={condition.id} tabIndex={-1} className="scroll-mt-24 border-b border-[#12233f]/15 py-10">
+        <h2 data-find-entry={condition.aliases.join(' ')} className="mb-7 font-serif text-3xl sm:text-4xl">{condition.title}</h2>
         {conditionQuestions(condition).map(item => <article key={item.id} className="py-5">
           <h3 id={item.id} data-answer-questions={JSON.stringify(item.aliases)} className="scroll-mt-24 text-lg font-semibold leading-7">{item.question}</h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-[#12233f]/80">

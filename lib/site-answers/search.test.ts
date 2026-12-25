@@ -20,7 +20,9 @@ describe('preferred patient answers', () => {
   it.each([
     ['Are you open on Friday?', 'No. Relief Plus is closed on Friday.'],
     ["Where are ya'll located?", 'Relief Plus is at 112 Arabian Dr., Lafayette, LA 70507.'],
-    ['Do you adust on the first visit?', 'Yes. If the examination finds no contraindications'],
+    ['Do you adust on the first visit?', 'An adjustment isn’t automatic.'],
+    ['What does a physical therapy evaluation cost?', 'Call 337-565-4200 for the cost of a physical therapy evaluation.'],
+    ['How much does a PT eval cost?', 'Call 337-565-4200 for the cost of a physical therapy evaluation.'],
     ['Do you do laser therapy?', 'Yes. Relief Plus offers laser therapy.'],
     ['What is laser therapy?', 'Class IV laser therapy uses specific'],
     ['Do you treat sciatica?', 'Yes. Relief Plus evaluates and treats sciatica'],

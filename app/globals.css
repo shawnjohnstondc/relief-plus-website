@@ -25,6 +25,20 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.skip-navigation {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  transform: translateY(-150%);
+  background: #12233f;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
+.skip-navigation:focus { transform: none; }
+html:has(.site-answers) { scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+
 .site-header-safe {
   padding-top: env(safe-area-inset-top, 0px);
 }

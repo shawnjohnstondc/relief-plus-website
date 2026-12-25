@@ -35,7 +35,7 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const text = plain(block[3]);
     if (!text) continue;
     if (block[1] === 'p' && (/uppercase/.test(block[2]) || /^[\d\s]+$/.test(text))) continue;
-    if (block[1] === 'h1' || block[1] === 'h2' || (url.pathname.startsWith('/faq-lafayette') && block[1] === 'h3')) {
+    if (block[1] === 'h1' || block[1] === 'h2' || (block[1] === 'h3' && (url.pathname.startsWith('/faq-lafayette') || block[2].includes('data-answer-section=')))) {
       flush();
       heading = text;
       anchor = block[2].match(/\bid="([^" ]+)"/)?.[1];

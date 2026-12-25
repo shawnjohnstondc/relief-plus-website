@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { approvedConditionTreatments } from "@/lib/approved-condition-treatment-answers";
 
-const treatment = approvedConditionTreatments.neckPain;
+const guideHeading = "neck-pain-treatment-options";
 const options = [
   {
     title: "Adjustments or gentle mobilization",
@@ -31,9 +30,9 @@ const options = [
 
 export default function NeckPainTreatmentGuide() {
   return (
-    <section aria-labelledby={treatment.stableSection} className="border-y border-[#12233f]/10 bg-white/55 px-6 py-12 sm:py-16 lg:px-8">
+    <section aria-labelledby={guideHeading} className="border-y border-[#12233f]/10 bg-white/55 px-6 py-12 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-5xl">
-        <h2 id={treatment.stableSection} className="scroll-mt-28 font-serif text-3xl tracking-tight sm:text-4xl">How do we decide what to try for your neck pain?</h2>
+        <h2 id={guideHeading} className="scroll-mt-28 font-serif text-3xl tracking-tight sm:text-4xl">How do we decide what to try for your neck pain?</h2>
         <p className="mt-4 max-w-3xl leading-7 text-[#12233f]/80">You don’t have to pick a treatment before you call. We’ll ask what’s hard to do, see how your neck moves, and check for signs that an arm symptom may involve a nerve. Then we’ll explain what we’d start with and why.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {options.map(({ title, text }) => (

@@ -26,7 +26,7 @@ const clusters = [
 
 const latest = [...blogPosts].sort((a, b) => Date.parse(b.datePublished) - Date.parse(a.datePublished)).slice(0, 6);
 const articleClusters = [
-  { title: "Back, Neck & Spine", categories: ["Back & Spine", "Spine & Chiropractic", "Spine & Nerve", "Chiropractic Education"] },
+  { title: "Back, Neck & Spine", categories: ["Back & Spine", "Back & Nerve Health", "Spine & Chiropractic", "Spine & Nerve", "Chiropractic Education"] },
   { title: "Headache & TMJ", categories: ["Headache", "TMJ & Headache"] },
   { title: "Shoulder, Elbow & Hand", categories: ["Shoulder & Upper Extremity"] },
   { title: "Hip, Knee & Foot", categories: ["Knee & Lower Extremity", "Hip & Lower Extremity"] },

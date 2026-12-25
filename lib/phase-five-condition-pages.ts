@@ -95,6 +95,7 @@ export const kneeOsteoarthritisPage = page({
   ],
   related: [
     { title: "Broad Knee Pain Guide", href: "/knee-pain-lafayette" },
+    { title: "Why does my knee hurt on stairs?", href: "/blog/why-your-knee-hurts-when-going-up-stairs-lafayette-la-guide" },
     { title: "Hip Pain", href: "/hip-pain-lafayette" },
     { title: "Tendonitis", href: "/tendonitis-treatment-lafayette" },
   ],

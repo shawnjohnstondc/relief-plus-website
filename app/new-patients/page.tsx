@@ -39,6 +39,16 @@ export default function NewPatientsPage() {
             </a>
           </div>
           <p className="mt-3 text-sm text-[#12233f]/80">112 Arabian Dr., Lafayette, LA 70507</p>
+          <div className="mt-5 text-sm leading-6 text-[#12233f]/85">
+            <p className="font-semibold">Regular clinic hours</p>
+            <dl className="mt-1 grid w-fit grid-cols-2 gap-x-4">
+              <dt>Mon &amp; Wed</dt><dd>7:00 AM–4:00 PM</dd>
+              <dt>Tue &amp; Thu</dt><dd>8:30 AM–4:00 PM</dd>
+              <dt>Fri–Sun</dt><dd>Closed</dd>
+            </dl>
+            <p className="mt-1">We stay open through lunch. Call to confirm holiday hours.</p>
+          </div>
+          <a href="#costs" className={`mt-3 inline-flex min-h-11 items-center ${textLink}`}>Check costs and insurance</a>
         </header>
 
         <div className="mt-10 space-y-8 border-t border-[#12233f]/15 pt-8 sm:mt-12">
@@ -77,12 +87,15 @@ export default function NewPatientsPage() {
           </section>
 
           <section aria-labelledby="costs">
-            <h2 id="costs" className="font-serif text-2xl sm:text-3xl">How do I check insurance or cost?</h2>
+            <h2 id="costs" className="scroll-mt-24 font-serif text-2xl sm:text-3xl">How do I check insurance or cost?</h2>
             <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
-              Call before your visit to check current participation, referral or authorization requirements and what you may owe. Coverage depends on the exact plan, provider and service; a carrier name alone doesn’t guarantee coverage or payment.
+              <Link href="/#first-visit-cost" className={textLink}>See cash prices and insurance examples</Link>. For a physical therapy evaluation, injection or other specific service, <a href="tel:+13375654200" className={textLink}>call 337-565-4200</a> to ask what’s included and what you may owe.
             </p>
             <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
-              If you’re paying without insurance, call for pricing for the visit or service you’re considering. You can also ask for a <Link href="/good-faith-estimate" className={textLink}>Good Faith Estimate</Link>.
+              Using insurance? Have your card handy when you call. Ask whether your provider is in network for your plan and whether you need a referral or authorization. Coverage depends on your plan and the service.
+            </p>
+            <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
+              If you’re paying without insurance, you can ask for a <Link href="/good-faith-estimate" className={textLink}>Good Faith Estimate</Link>.
             </p>
           </section>
         </div>
