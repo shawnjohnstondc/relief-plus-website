@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArticleCover from "@/app/components/ArticleCover";
 import JsonLd from "@/app/components/JsonLd";
 import SiteFooter from "@/app/components/SiteFooter";
 import SiteHeader from "@/app/components/SiteHeader";
@@ -58,9 +59,12 @@ export default function BlogPage() {
           <p className="text-xs font-semibold uppercase tracking-[.25em] text-[#d5b765]">Featured reading</p>
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {blogPosts.slice(0, 5).map((post, index) => (
-              <Link key={post.path} href={post.path} className={`rounded-[2rem] border border-white/10 p-7 transition hover:border-[#d5b765]/70 sm:p-9 ${index === 0 ? "lg:col-span-2 lg:grid lg:grid-cols-[.65fr_1.35fr] lg:gap-10" : "bg-white/5"}`}>
-                <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#d5b765]">{post.category}</p><p className="mt-4 text-sm text-white/55">{new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Chicago" }).format(new Date(post.datePublished))}</p></div>
-                <div className={index === 0 ? "mt-6 lg:mt-0" : "mt-6"}><h2 className="font-serif text-3xl leading-tight sm:text-4xl">{post.title}</h2><p className="mt-4 text-base leading-7 text-white/70">{post.excerpt ?? post.description}</p><span className="mt-6 block text-sm font-semibold text-[#d5b765]">Read article →</span></div>
+              <Link key={post.path} href={post.path} className={`rounded-[2rem] border border-white/10 p-7 transition hover:border-[#d5b765]/70 sm:p-9 ${index === 0 ? "lg:col-span-2 lg:grid lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-10" : "bg-white/5"}`}>
+                <ArticleCover path={post.path} featured />
+                <div className={index === 0 ? "mt-6 lg:mt-0" : "mt-6"}>
+                  <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#d5b765]">{post.category}</p><p className="mt-4 text-sm text-white/75">{new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Chicago" }).format(new Date(post.datePublished))}</p>
+                  <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">{post.title}</h2><p className="mt-4 text-base leading-7 text-white/70">{post.excerpt ?? post.description}</p><span className="mt-6 block text-sm font-semibold text-[#d5b765]">Read article →</span>
+                </div>
               </Link>
             ))}
           </div>

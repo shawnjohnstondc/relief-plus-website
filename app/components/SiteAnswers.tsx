@@ -19,10 +19,11 @@ const commonQuestions = [
 ];
 const directions = "https://www.google.com/maps/dir/?api=1&destination=112%20Arabian%20Dr.%2C%20Lafayette%2C%20LA%2070507";
 
-// Only link the clinic's published contact details, never the patient's query.
+// Only link published contact and emergency call instructions, never the patient's query.
 function AnswerText({ text }: { text: string }) {
-  return text.split(/((?:337-|\(337\) )565-4200|112 Arabian Dr\.,? Lafayette, LA 70507)/).map((part, i) => {
+  return text.split(/(Call 911 now|(?:337-|\(337\) )565-4200|112 Arabian Dr\.,? Lafayette, LA 70507)/).map((part, i) => {
     if (i % 2 === 0) return part;
+    if (part === "Call 911 now") return <a key={i} href="tel:911">{part}</a>;
     if (part.startsWith("112")) return <a key={i} href={directions} rel="noreferrer">{part}</a>;
     return <a key={i} href="tel:+13375654200">{part}</a>;
   });

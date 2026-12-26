@@ -3,6 +3,8 @@ import Link from "next/link";
 import { defaultArticleDisclaimer } from "@/lib/article-reading-time";
 import type { BlogParagraph, BlogPost } from "@/lib/blog-posts";
 import { createBlogPostingStructuredData } from "@/lib/seo";
+import ArticleCover from "./ArticleCover";
+import RelatedReading from "./RelatedReading";
 import JsonLd from "./JsonLd";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
@@ -44,8 +46,8 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
       />
       <SiteHeader currentPath={post.path} />
 
-      <header className="px-6 pb-16 pt-10 lg:px-8 lg:pb-24">
-        <div className="mx-auto max-w-5xl">
+      <header className="px-6 pb-10 pt-8 lg:px-8 lg:pb-16">
+        <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="text-sm text-[#12233f]/65">
             <ol className="flex flex-wrap items-center gap-2">
               <li><Link href="/" className="hover:text-[#82601f]">Home</Link></li>
@@ -55,19 +57,24 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
               <li aria-current="page" className="text-[#12233f]">{post.category}</li>
             </ol>
           </nav>
-          <div className="mt-12 max-w-4xl">
-            <p className="text-xs font-semibold uppercase tracking-[.28em] text-[#82601f]">{post.category}</p>
-            <h1 className="mt-6 break-words font-serif text-4xl leading-[1.08] tracking-[-.035em] sm:text-6xl lg:text-7xl">{post.title}</h1>
-            <p className="mt-8 max-w-3xl text-xl leading-9 text-[#12233f]/75">{post.summary}</p>
-            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#12233f]/10 pt-6 text-sm text-[#12233f]/65">
-              {post.author ? <span>Written by <Link href={post.author.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.author.name}</Link></span> : <span>By <Link href="/clinical-standards-editorial-review" className="underline decoration-[#b08d3b] underline-offset-4">Relief Plus Editorial</Link></span>}
-              {post.contributor && <span>{post.contributor.role}: <Link href={post.contributor.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.contributor.name}</Link></span>}
-              {post.reviewedBy && <span>Reviewed by <Link href={post.reviewedBy.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.reviewedBy.name}</Link></span>}
-              {post.lastReviewed && <span>Last reviewed <time dateTime={post.lastReviewed}>{dateFormatter.format(new Date(post.lastReviewed))}</time></span>}
-              <span>Published <time dateTime={post.datePublished}>{dateFormatter.format(new Date(post.datePublished))}</time></span>
-              {post.dateModified && <span>Updated <time dateTime={post.dateModified}>{dateFormatter.format(new Date(post.dateModified))}</time></span>}
-              <span>{post.readTime}</span>
+          <div className="mt-8 grid items-center gap-7 lg:mt-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-[.28em] text-[#82601f]">{post.category}</p>
+              <h1 className="mt-6 break-words font-serif text-4xl leading-[1.08] tracking-[-.035em] sm:text-5xl xl:text-6xl">{post.title}</h1>
+              <p className="mt-5 max-w-3xl text-lg leading-8 sm:text-xl text-[#12233f]/75">{post.summary}</p>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#12233f]/10 pt-4 text-sm leading-6 text-[#12233f]/80">
+                {post.author ? <span>Written by <Link href={post.author.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.author.name}</Link></span> : <span>By <Link href="/clinical-standards-editorial-review" className="underline decoration-[#b08d3b] underline-offset-4">Relief Plus Editorial</Link></span>}
+                {post.contributor && <span>{post.contributor.role}: <Link href={post.contributor.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.contributor.name}</Link></span>}
+                {post.reviewedBy && post.lastReviewed && (
+                  <span>Clinically reviewed by <Link href={post.reviewedBy.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.reviewedBy.name}</Link> on <time dateTime={post.lastReviewed}>{dateFormatter.format(new Date(post.lastReviewed))}</time></span>
+                )}
+                <span>Published <time dateTime={post.datePublished}>{dateFormatter.format(new Date(post.datePublished))}</time></span>
+                {post.dateModified && <span>Updated <time dateTime={post.dateModified}>{dateFormatter.format(new Date(post.dateModified))}</time></span>}
+                <span>{post.readTime}</span>
+                <Link href="/clinical-standards-editorial-review" className="underline decoration-[#b08d3b] underline-offset-4">Our review process</Link>
+              </div>
             </div>
+            <ArticleCover path={post.path} />
           </div>
         </div>
       </header>
@@ -143,13 +150,13 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
               <Link href="/contact" className="mt-5 inline-block font-semibold underline decoration-[#b08d3b] underline-offset-4">Contact Relief Plus about an evaluation →</Link>
             </section>
 
-            {post.reviewedBy && (
+            {post.reviewedBy && post.lastReviewed && (
               <section className="mt-16 rounded-[2rem] bg-[#12233f] p-7 text-white sm:p-9" aria-labelledby="clinical-review-heading">
                 <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#d5b765]">Clinical review</p>
                 <h2 id="clinical-review-heading" className="mt-3 font-serif text-3xl">Clinically reviewed by <Link href={post.reviewedBy.href} className="underline decoration-[#d5b765] underline-offset-4">{post.reviewedBy.name}</Link></h2>
-                <p className="mt-3 text-sm font-semibold text-[#d5b765]">Founder, Relief Plus · Practicing since 2008</p>
+                <p className="mt-3 text-sm font-semibold text-[#d5b765]">Reviewed <time dateTime={post.lastReviewed}>{dateFormatter.format(new Date(post.lastReviewed))}</time></p>
                 {post.reviewNote && <p className="mt-5 max-w-3xl leading-7 text-white/75">{post.reviewNote}</p>}
-                <Link href={post.reviewedBy.href} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 py-2 text-sm font-semibold hover:border-[#d5b765] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d5b765]">Meet Dr. Johnston →</Link>
+                <Link href={post.reviewedBy.href} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 py-2 text-sm font-semibold hover:border-[#d5b765] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d5b765]">Reviewer profile →</Link>
               </section>
             )}
 
@@ -189,6 +196,7 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
           </aside>
         </div>
       </div>
+      <RelatedReading path={post.path} />
       <SiteFooter />
     </main>
   );

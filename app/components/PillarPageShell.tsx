@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "./Breadcrumbs";
 import RelatedServices from "./RelatedServices";
+import RelatedReading from "./RelatedReading";
 import type { PillarPageData } from "@/lib/pillar-pages";
 import SiteHeader from "./SiteHeader";
 
@@ -24,10 +25,17 @@ const pillars = [
   },
 ] as const;
 
-export default function PillarPageShell({ data, showNewPatientLink, afterHero }: { data: PillarPageData; showNewPatientLink?: boolean; afterHero?: ReactNode }) {
+export default function PillarPageShell({ data, showNewPatientLink, afterHero, procedureSafety }: {
+  data: PillarPageData;
+  showNewPatientLink?: boolean;
+  afterHero?: ReactNode;
+  procedureSafety?: ReactNode;
+}) {
   const educationSections = data.educationSections?.map((section, index) => ({ ...section, id: section.id ?? `care-detail-${index + 1}` }));
 
   const safetySection = educationSections?.find((section) => /More Evaluation|Additional Evaluation|Medical Evaluation|Urgent|Prompt Care|Escalate|Feels Like|Dose and Clinical Fit|Patient Experience|Preparation,|Evidence Is Still|Treatment and Follow|Product-Specific Clarity/.test(section.eyebrow ?? ""));
+
+  const safetyId = procedureSafety ? "injection-safety" : safetySection?.id;
 
   return (
     <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
@@ -62,6 +70,11 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
                   {data.path === "/physical-therapy-lafayette" ? "See how a PT evaluation works" : "What happens at a visit"}
                 </a>
               </div>
+              {procedureSafety && (
+                <a href="#injection-safety" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                  Aftercare and warning signs
+                </a>
+              )}
               {showNewPatientLink && (
                 <Link href="/new-patients" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
                   {data.path === "/physical-therapy-lafayette" ? "Plan your first visit at Relief Plus" : "What to expect at your first visit"}
@@ -126,7 +139,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
             <a href="#what-to-expect" className="underline underline-offset-4">Your assessment</a>
             <a href="#care-options" className="underline underline-offset-4">Treatment options</a>
             <a href="#common-questions" className="underline underline-offset-4">Common questions</a>
-            {safetySection && <a href={`#${safetySection.id}`} className="underline underline-offset-4">Safety and when to seek care</a>}
+            {safetyId && <a href={`#${safetyId}`} className="underline underline-offset-4">Safety and when to seek care</a>}
           </div>
           {educationSections && <details className="mt-4 text-sm">
             <summary className="cursor-pointer py-2 font-semibold">{data.educationNavigationLabel ?? "Find self-care advice, risks, and when to seek medical care"}</summary>
@@ -137,11 +150,13 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
         </div>
       </nav>
 
+      {procedureSafety}
+
       {data.provider && (
         <section className="border-y border-[#12233f]/10 bg-white/45 px-6 py-10 lg:px-8">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#82601f]">Your Provider</p>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.25em] text-[#82601f]">Your Provider</h2>
               <p className="mt-3 leading-7 text-[#12233f]/70">{data.provider.description}</p>
             </div>
             <Link href={data.provider.href} className="inline-flex min-h-11 shrink-0 items-center font-semibold underline decoration-[#b08d3b] underline-offset-4 hover:text-[#82601f]">
@@ -391,6 +406,8 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
           </div>
         </div>
       </section>
+
+      <RelatedReading path={data.path} />
 
       {data.pageSources && (
         <section className="border-t border-[#12233f]/10 px-6 py-16 lg:px-8">

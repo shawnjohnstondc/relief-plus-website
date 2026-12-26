@@ -1,4 +1,6 @@
 import JsonLd from "./JsonLd";
+import ProcedureSafety from "./ProcedureSafety";
+import { procedureSafety } from "@/lib/procedure-safety";
 import PillarPageShell from "./PillarPageShell";
 import type { PillarPageData } from "@/lib/pillar-pages";
 import { createServiceStructuredData } from "@/lib/seo";
@@ -9,6 +11,7 @@ export default function SupportingTreatmentPage({
 }: {
   data: PillarPageData;
 }) {
+  const safety = procedureSafety[data.path];
   return (
     <>
       <JsonLd
@@ -19,6 +22,7 @@ export default function SupportingTreatmentPage({
         })}
       />
       <PillarPageShell
+        procedureSafety={safety && <ProcedureSafety safety={safety} />}
         data={{
           ...data,
           educationSections: treatmentEducation[data.path],

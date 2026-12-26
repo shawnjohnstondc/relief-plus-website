@@ -1,3 +1,4 @@
+import { articleImage } from "./article-images";
 import type { Metadata } from "next";
 
 export const siteConfig = {
@@ -77,14 +78,19 @@ export function createArticleMetadata({
   datePublished,
   dateModified,
 }: ArticleMetadataInput): Metadata {
+  const cover = articleImage(path);
+  const image = cover
+    ? { url: absoluteUrl(cover.src), width: cover.width, height: cover.height, alt: cover.alt, type: "image/webp" }
+    : defaultSocialImage;
   return {
     ...createPageMetadata({ title, description, path }),
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     openGraph: {
       type: "article",
       locale: "en_US",
       url: absoluteUrl(path),
       siteName: siteConfig.name,
-      images: [defaultSocialImage],
+      images: [image],
       title,
       description,
       publishedTime: datePublished,
@@ -102,6 +108,18 @@ type BlogPostingStructuredDataInput = ArticleMetadataInput & {
   lastReviewed?: string;
 };
 
+function articlePerson({ name, href }: { name: string; href: string }) {
+  const url = absoluteUrl(href);
+  const profile = people.find(person => person.url === url);
+  return {
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: profile?.name ?? name,
+    ...(profile && { honorificSuffix: profile.honorificSuffix }),
+    url,
+  };
+}
+
 export function createBlogPostingStructuredData({
   headline,
   description,
@@ -114,6 +132,15 @@ export function createBlogPostingStructuredData({
   lastReviewed,
 }: BlogPostingStructuredDataInput): Record<string, unknown> {
   const pageUrl = absoluteUrl(path);
+  const cover = articleImage(path);
+  const image = cover && {
+    "@type": "ImageObject",
+    "@id": `${pageUrl}#cover`,
+    url: absoluteUrl(cover.src),
+    width: cover.width,
+    height: cover.height,
+    description: cover.alt,
+  };
 
   return {
     "@context": "https://schema.org",
@@ -127,21 +154,23 @@ export function createBlogPostingStructuredData({
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
         datePublished,
         ...(dateModified ? { dateModified } : {}),
-        author: author
-          ? author.name === "Relief Plus Editorial"
-            ? { "@type": "Organization", name: author.name, url: absoluteUrl(author.href) }
-            : { "@type": "Person", name: author.name, url: absoluteUrl(author.href), "@id": `${absoluteUrl(author.href)}#person` }
-          : { "@type": "Organization", name: "Relief Plus Editorial", url: absoluteUrl("/clinical-standards-editorial-review") },
-        ...(contributor ? { contributor: { "@type": "Person", name: contributor.name, url: absoluteUrl(contributor.href), "@id": `${absoluteUrl(contributor.href)}#person`, description: contributor.role } } : {}),
-        ...(reviewedBy ? { reviewedBy: { "@type": "Person", name: reviewedBy.name, url: absoluteUrl(reviewedBy.href), "@id": `${absoluteUrl(reviewedBy.href)}#person` } } : {}),
-        ...(lastReviewed ? { lastReviewed } : {}),
-        publisher: { "@id": `${siteConfig.url}/#medical-business` },
+        ...(image && { image }),
+        author: author && author.name !== "Relief Plus Editorial"
+          ? articlePerson(author)
+          : { "@type": "Organization", name: "Relief Plus Editorial", url: absoluteUrl(author?.href ?? "/clinical-standards-editorial-review") },
+        ...(contributor && { contributor: articlePerson(contributor) }),
+        publisher: { "@id": `${siteConfig.url}/#medical-business`, name: siteConfig.name, url: siteConfig.url },
       },
       {
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: headline,
+        ...(image && { primaryImageOfPage: { "@id": image["@id"] } }),
+        ...(reviewedBy && lastReviewed && {
+          reviewedBy: articlePerson(reviewedBy),
+          lastReviewed: lastReviewed.slice(0, 10),
+        }),
         isPartOf: { "@id": `${absoluteUrl("/blog")}#webpage` },
       },
       {
@@ -245,12 +274,13 @@ export function createFaqStructuredData(items: Array<{ question: string; answer:
   };
 }
 
+const people = [
+  { "@id": `${absoluteUrl("/dr-shawn-johnston-dc")}#person`, name: "Shawn D. Johnston", honorificSuffix: "D.C.", jobTitle: "Doctor of Chiropractic and Founder", url: absoluteUrl("/dr-shawn-johnston-dc"), relationship: "worksFor" },
+  { "@id": `${absoluteUrl("/jeanne-saucier-pt")}#person`, name: "Jeanne L. Saucier", honorificSuffix: "PT", jobTitle: "Physical Therapist", url: absoluteUrl("/jeanne-saucier-pt"), relationship: "worksFor" },
+  { "@id": `${absoluteUrl("/dr-ashton-reed-md")}#person`, name: "Ashton Reed", honorificSuffix: "MD", jobTitle: "Internal Medicine Physician", url: absoluteUrl("/dr-ashton-reed-md"), relationship: "affiliation" },
+];
+
 export function createTeamStructuredData(): Record<string, unknown> {
-  const people = [
-    { "@id": `${absoluteUrl("/dr-shawn-johnston-dc")}#person`, name: "Shawn D. Johnston", honorificSuffix: "D.C.", jobTitle: "Doctor of Chiropractic and Founder", url: absoluteUrl("/dr-shawn-johnston-dc"), relationship: "worksFor" },
-    { "@id": `${absoluteUrl("/jeanne-saucier-pt")}#person`, name: "Jeanne L. Saucier", honorificSuffix: "PT", jobTitle: "Physical Therapist", url: absoluteUrl("/jeanne-saucier-pt"), relationship: "worksFor" },
-    { "@id": `${absoluteUrl("/dr-ashton-reed-md")}#person`, name: "Ashton Reed", honorificSuffix: "MD", jobTitle: "Internal Medicine Physician", url: absoluteUrl("/dr-ashton-reed-md"), relationship: "affiliation" },
-  ];
   return {
     "@context": "https://schema.org",
     "@graph": people.map(({ relationship, ...person }) => ({

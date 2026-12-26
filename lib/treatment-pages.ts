@@ -114,11 +114,11 @@ export const ozonePage: PillarPageData = {
     alt: "Ozone generator with a sterile drape and prepared clinical supplies at Relief Plus",
     caption: "The ozone system and clinical supplies are prepared before a selected procedure; this image does not show an injection being performed.",
   },
-  overviewTitle: "A distinctive advanced option within a diagnosis-led recovery plan.",
+  overviewTitle: "Questions to ask before an ozone injection",
   overviewParagraphs: [
-    "Ozone injection therapy uses a controlled oxygen-ozone mixture placed into a specific musculoskeletal target. That ability to focus treatment on an identified joint or soft-tissue problem can be appealing when the diagnosis, examination, and patient goals support an injection-based option.",
-    "Published musculoskeletal research includes improvements in pain and function in selected populations, with knee osteoarthritis representing one of the most meaningful areas of clinical study. Relief Plus considers ozone when its targeted role may help reduce pain or sensitivity enough for a patient to move, rehabilitate, and function more comfortably.",
-    "Clinical experience at Relief Plus supports using ozone as one tool within a broader approach—not as the same answer for every problem. The treatment earns a place in the plan when the diagnosis, patient, alternatives, and intended functional benefit align.",
+    "Ask your clinician to show you where they would inject the oxygen-ozone mixture and explain why they think that area is causing your pain.",
+    "The studies cited here looked at people with knee osteoarthritis. Ask how closely the research matches your condition and how long any relief might last.",
+    "Discuss the risks, cost and other options, including physical therapy. Choose a daily task, such as climbing stairs or getting out of a chair, to check at follow-up.",
   ],
   serviceTitle: "What an ozone visit may involve.",
   serviceSteps: [

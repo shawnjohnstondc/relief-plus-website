@@ -49,6 +49,40 @@ function treatment(entries: Passage[], topic: string) {
     p.questions?.some(q => clean(q).replace(/^how do you treat (?:a |an )?/, '') === topic));
 }
 
+// Keep each procedure's warning signs, aftercare and contact instructions together.
+const injectionGuides = [
+  [/\b(?:prp|platelet rich plasma)\b/, '/prp-therapy-lafayette'],
+  [/\bozone (?:injections?|shots?)\b/, '/ozone-injection-therapy-lafayette'],
+  [/\b(?:trigger point (?:injections?|shots?)|tpi)\b/, '/trigger-point-injections-lafayette'],
+] as const;
+
+function injectionGuide(q: string) {
+  const matches = injectionGuides.filter(([pattern]) => pattern.test(q));
+  if (matches.length !== 1) return;
+  const [pattern, path] = matches[0];
+  const beforeName = q.slice(0, q.search(pattern));
+  const after = /\b(?:after|following|since|got|had|received) (?:i |we |he |she |they )?(?:(?:got|had|received) )?(?:my |his |her |their |the |an? )?(?:first |last |second |third |recent )?$/.test(beforeName);
+  return { path: path + '#injection-safety', after };
+}
+
+// Escalate only warning signs linked to a procedure that already happened.
+// Routine questions about hours, appointments and suitability keep their usual routes.
+export function postInjectionWarning(index: AnswerIndex, q: string) {
+  if (!/\b(?:fever|feverish|chills|pus|infect(?:ion|ed)|redness|hot to (?:the )?touch|warmth|swollen|swelling|swelled|(?:increasing|worsening|worse|severe|sudden) (?:(?:joint|knee|hip|shoulder|ankle|elbow|wrist) )?pain|pain (?:is )?(?:getting )?(?:worse|worsening|increasing))\b/.test(q)) return;
+  const guide = injectionGuide(q);
+  if (guide?.after) return index.chunks.find(p => p.path === guide.path);
+}
+
+function injectionSafety(index: AnswerIndex, q: string) {
+  if (/\b(?:costs?|prices?|insurance|cover(?:age|ed)?|blood thinners?|pregnant|safe for me|offer|book|schedule|availability)\b/.test(q)) return;
+  const guide = injectionGuide(q);
+  if (!guide) return;
+  if (guide.after ||
+      /\b(?:after ?care|side effects?|warning signs?|risks?|recovery|sore(?:ness)?|bruis(?:e|ing)|fever|swollen|swelling|redness|pus|chills|worsening)\b/.test(q)) {
+    return index.chunks.find(p => p.path === guide.path);
+  }
+}
+
 export function topicAnswer(index: AnswerIndex, question: string): Passage | undefined {
   const q = clean(question)
     .replace(/^(?:hi|hey|hello|good morning|good afternoon) /, '')
@@ -58,6 +92,8 @@ export function topicAnswer(index: AnswerIndex, question: string): Passage | und
     .replace(/\b(?:does|can) (?:relief plus|your (?:clinic|office|team))\b/g, 'do you')
     .replace(/^what (?:is|are) (?:the )?(?:treatments?|treatment options) for /, 'treatment for ');
 
+  const safety = injectionSafety(index, q);
+  if (safety) return safety;
   const entries = index.chunks.filter(p => /^\/faq-lafayette\/patient-questions(?:#|$)/.test(p.path) && p.questions?.length);
   const faq = (heading: string) => entries.find(p => clean(p.heading) === heading);
   if (/^(?:does dry needling hurt|is dry needling painful|what does dry needling feel like|does it hurt to get dry needling)$/.test(q))

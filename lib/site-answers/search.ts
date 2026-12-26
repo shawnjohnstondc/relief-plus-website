@@ -1,7 +1,7 @@
 import { correctSearchSpelling } from './spelling';
 import { hoursAnswer } from './hours';
 import { officeAnswer } from './office';
-import { topicAnswer } from './topics';
+import { postInjectionWarning, topicAnswer } from './topics';
 
 export type Passage = { path: string; title: string; heading: string; section: string; text: string; questions?: string[] };
 export type AnswerIndex = { version: number; pageCount: number; chunks: Passage[] };
@@ -78,6 +78,22 @@ export function displayAnswers(index: AnswerIndex, rawQuestion: string): Passage
   const primary = searchSite(index, rawQuestion)[0];
   if (!primary) return [];
   const question = correctSearchSpelling(rawQuestion);
+  if (primary.path.endsWith('#injection-safety')) {
+    // Lead with the relevant paragraph and keep every warning and contact instruction.
+    const paragraphs = primary.text.split('\n\n');
+    const q = question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const jointWarning = paragraphs.some(p => p.startsWith('Go to the ER now')) &&
+      ((/\b(?:hot|warm)\b/.test(q) && /\b(?:swollen|swelling|swelled)\b/.test(q)) ||
+        /\b(?:sudden|severe)\b/.test(q) && /\b(?:joint|knee|hip|shoulder|ankle|elbow|wrist)\b/.test(q));
+    const first = jointWarning ? 'Go to the ER now'
+      : postInjectionWarning(index, q) ? 'Get medical care today'
+      : /\b(?:after ?care|exercise|lift|lifting|recovery|return to work|work out|soreness|sore|stretch)\b/.test(q) ? 'After the injection'
+      : /\b(?:before|prepare|preparation)\b/.test(q) ? 'Before the injection'
+      : '';
+    const start = paragraphs.findIndex(p => p.startsWith(first));
+    if (start > 0) paragraphs.unshift(...paragraphs.splice(start, 1));
+    return [{ ...primary, text: paragraphs.join('\n\n') }];
+  }
   if (primary.heading === 'How much does a visit cost?' &&
       !question.toLowerCase().replace(/\b(?:how much|what|are|your|is|an?|does|it|do|you|have|list|of|the|to|for|charge|my|y[’']?all|office|visits?|prices?|pricing|costs?|fees?|rates?|appointments?)\b|[ ?.,!]/g, '')) {
     const prices = index.chunks.find(p => p.path === '/#first-visit-cost');
@@ -94,11 +110,13 @@ export function displayAnswers(index: AnswerIndex, rawQuestion: string): Passage
 // records, calendar access or third-party requests.
 export function searchSite(index: AnswerIndex, rawQuestion: string): Passage[] {
   const question = correctSearchSpelling(rawQuestion);
+  const q = question.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const warning = postInjectionWarning(index, q);
+  if (warning) return [warning];
   const exact = exactAnswer(index, question);
   if (exact) return [exact];
   const hours = hoursAnswer(index, question);
   if (hours) return [hours];
-  const q = question.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   if (/\b(?:(?:do|could|might|can) i have|is (?:it|this) possible i have|could (?:this|it) be|do you think i have|i think i (?:might )?have|can you tell if i have|am i suffering from)\b/.test(q)
       && !/\b(?:appointment|appt|visit|insurance|coverage|referral|bill|to|both)\b/.test(q)) {
     const limits = exactAnswer(index, 'Can this chat diagnose me?');
