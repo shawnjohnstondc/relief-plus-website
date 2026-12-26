@@ -29,6 +29,21 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
     return faq('When can I see a specific provider?') ?? book();
   if (has(/^(?:can|may|could|should) i call(?: you| the office)?(?: now| today| right now)?$/)) return phone();
 
+  // Send requests for instructions to the published section. Keep questions
+  // about access through this search box on the privacy and safety FAQs.
+  const notice = (path: string) => index.chunks.find(p => p.path === path);
+  const estimate = has(/\bgood faith|\bgfe\b|\b(?:written|uninsured|self pay) estimate\b/);
+  if (estimate && has(/\b(?:dispute|overcharged|higher|more than|400)\b/))
+    return notice('/good-faith-estimate#dispute');
+  if (estimate && has(/\b(?:when|how long|how soon|how many days|deadline|business days|timing)\b/))
+    return notice('/good-faith-estimate#timing');
+  if (has(/\b(?:hipaa|privacy)\b/) && has(/\b(?:complaints?|violation|report|violated)\b/))
+    return notice('/hipaa-notice-of-privacy-practices#complaints');
+  if (has(/\b(?:my (?:medical |health )?(?:chart|records)|medical records|health records)\b/) &&
+      has(/\b(?:copy|copies|request|obtain|get my|how (?:do|can) i access)\b/) &&
+      !has(/\b(?:send|upload|email|fax|here|chat|search|online|through|ask anything|ask relief)\b/))
+    return notice('/hipaa-notice-of-privacy-practices#requests');
+
   // Records and referral routing come before a generic contact lookup.
   if (has(/\b(?:mri|x rays?|xrays?|reports?|imaging|records?|files?|private details|medical information|test results?|scans?)\b/) &&
       has(/\b(?:send|submit|upload|share|e ?mail|text|transfer|post|message|attach|fax)\b/))
@@ -57,7 +72,7 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
     if (pt) return faq('Do I need a referral for physical therapy?');
     if (chiropractic || has(/\breferral\b|\bself refer\b/)) return faq('Do I need a referral for chiropractic care?');
   }
-  if (has(/\bgood faith|\bgfe\b|\b(?:written|uninsured|self pay) estimate\b/)) return faq('Can I get a good faith estimate?');
+  if (estimate) return faq('Can I get a good faith estimate?');
   if (has(/\b(?:payment (?:methods?|options?|plans?)|ways? to pay|how (?:do|can) i pay|pay (?:my|a) bill|pay online|forms of payment|credit cards?|debit cards?|hsa|fsa|financing|carecredit|care credit|visa|mastercard|accept cash|take cash|pay (?:with |by )?(?:cash|card))\b/))
     return faq('What payment methods do you accept?') ?? phone();
 

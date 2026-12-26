@@ -1,9 +1,62 @@
+import type { ReactNode } from "react";
 import Breadcrumbs from "./Breadcrumbs";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
+import styles from "./LegalPageShell.module.css";
 
-export type LegalSection = { title: string; paragraphs?: string[]; items?: string[] };
+export type LegalSection = {
+  id: string;
+  title: string;
+  paragraphs?: ReactNode[];
+  items?: ReactNode[];
+};
 
-export default function LegalPageShell({ path, title, description, notice, sections }: { path: string; title: string; description: string; notice?: string; sections: LegalSection[] }) {
-  return <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]"><SiteHeader currentPath={path} /><section className="px-6 py-16 lg:px-8 lg:py-20"><div className="mx-auto max-w-5xl"><Breadcrumbs currentPage={title} /><p className="mt-12 text-xs font-semibold uppercase tracking-[.28em] text-[#9a7428]">Patient Information</p><h1 className="mt-6 font-serif text-5xl tracking-tight sm:text-6xl">{title}</h1><p className="mt-7 max-w-3xl text-lg leading-8 text-[#12233f]/70">{description}</p>{notice && <p className="mt-10 rounded-2xl border border-[#b08d3b]/35 bg-[#e8e5dc] p-6 font-semibold leading-7">{notice}</p>}</div></section><section className="border-t border-[#12233f]/10 px-6 pb-24 lg:px-8"><article className="mx-auto max-w-5xl">{sections.map((section) => <section key={section.title} className="border-b border-[#12233f]/10 py-10"><h2 className="font-serif text-3xl">{section.title}</h2>{section.paragraphs && <div className="mt-5 space-y-4 leading-7 text-[#12233f]/72">{section.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>}{section.items && <ul className="mt-5 space-y-3 pl-5 leading-7 text-[#12233f]/72">{section.items.map((item) => <li key={item} className="list-disc pl-1">{item}</li>)}</ul>}</section>)}</article></section><SiteFooter /></main>;
+type LegalPageProps = {
+  path: string;
+  title: string;
+  description: string;
+  notice?: string;
+  callLabel: string;
+  sections: LegalSection[];
+};
+
+// Clinic adoption date, independent of subsequent site builds.
+const effectiveDate = "December 25, 2026";
+export const privacyContact = "Privacy Officer";
+
+export default function LegalPageShell({ path, title, description, notice, callLabel, sections }: LegalPageProps) {
+  return (
+    <main className={styles.page}>
+      <SiteHeader currentPath={path} />
+      <article className={styles.document}>
+        <Breadcrumbs currentPage={title} />
+        <div className={styles.meta}>
+          <span>Relief Plus Clinic LLC</span>
+          <span>Effective {effectiveDate}</span>
+        </div>
+        <h1>{title}</h1>
+        {notice && <p className={styles.notice}>{notice}</p>}
+        <p className={styles.lead}>{description}</p>
+        <a className={styles.phone} href="tel:+13375654200">
+          <span>{callLabel}</span> <span>(337) 565-4200</span>
+        </a>
+        <div className={styles.body}>
+          <nav aria-label="On this page" className={styles.contents}>
+            <strong>On this page</strong>
+            {sections.map(({ id, title }) => <a href={"#" + id} key={id}>{title}</a>)}
+          </nav>
+          <div>
+            {sections.map(({ id, title, paragraphs, items }) => (
+              <section key={id}>
+                <h2 id={id} tabIndex={-1}>{title}</h2>
+                {paragraphs?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                {items && <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul>}
+              </section>
+            ))}
+          </div>
+        </div>
+      </article>
+      <SiteFooter />
+    </main>
+  );
 }

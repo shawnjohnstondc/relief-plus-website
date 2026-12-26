@@ -9,7 +9,7 @@ const decode = (text) => text.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nb
   if (value.startsWith('#')) return String.fromCodePoint(value[1].toLowerCase() === 'x' ? parseInt(value.slice(2), 16) : parseInt(value.slice(1), 10));
   return ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' })[value.toLowerCase()];
 });
-const plain = (html) => decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+const plain = (html) => decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([,.!?])(?=\s|$)/g, '$1').trim();
 const chunks = [];
 let pageCount = 0;
 for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {

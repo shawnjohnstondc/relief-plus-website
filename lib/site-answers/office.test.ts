@@ -72,3 +72,26 @@ describe('office questions in everyday language', () => {
     expect(officeAnswer(index, q)).toBeUndefined();
   });
 });
+
+describe('directions to patient notices', () => {
+  const requests = [
+    ['How do I get a copy of my medical records?', '/hipaa-notice-of-privacy-practices#requests'],
+    ['How can I request my chart?', '/hipaa-notice-of-privacy-practices#requests'],
+    ['How do I file a privacy complaint?', '/hipaa-notice-of-privacy-practices#complaints'],
+    ['Report a HIPAA violation', '/hipaa-notice-of-privacy-practices#complaints'],
+    ['When will I get a good faith estimate?', '/good-faith-estimate#timing'],
+    ['How soon do I get a written estimate?', '/good-faith-estimate#timing'],
+    ['My bill is higher than my good faith estimate', '/good-faith-estimate#dispute'],
+  ];
+  const notices = indexPath ? index : {
+    ...fixture,
+    chunks: [...fixture.chunks, ...requests.map(([, path]) => ({ path, title: '', heading: '', section: '', text: path }))],
+  };
+  it.each(requests)('%s', (question, path) => {
+    expect(officeAnswer(notices, question)?.path).toBe(path);
+  });
+  it.each(['Can I access my records here?', 'Can you view my chart?', 'Can I upload a copy of my medical records?'])(
+    'keeps online access and upload questions on the safety FAQs [%s]', question => {
+      expect(officeAnswer(notices, question)?.path).toContain(libraryPath);
+    });
+});

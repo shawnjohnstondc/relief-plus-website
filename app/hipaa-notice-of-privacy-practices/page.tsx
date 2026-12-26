@@ -1,37 +1,108 @@
-import LegalPageShell from "@/app/components/LegalPageShell";
+import LegalPageShell, { privacyContact } from "@/app/components/LegalPageShell";
 import { createPageMetadata } from "@/lib/seo";
 
 const path = "/hipaa-notice-of-privacy-practices" as const;
-export const metadata = createPageMetadata({ title: "HIPAA Notice of Privacy Practices", description: "Relief Plus Notice of Privacy Practices describing uses of medical information, patient privacy rights, and complaint information.", path });
+const title = "HIPAA Notice of Privacy Practices";
+const description = "This notice applies to Relief Plus Clinic LLC. Call us to discuss your privacy rights, ask for records or raise a concern.";
+export const metadata = createPageMetadata({ title, description, path });
 
-export default function Page() { return <LegalPageShell path={path} title="HIPAA Notice of Privacy Practices" description="This page preserves the substantive notice published on the legacy Relief Plus website while correcting the display spelling from HIPPA to HIPAA." notice="THIS NOTICE DESCRIBES HOW MEDICAL INFORMATION ABOUT YOU MAY BE USED AND DISCLOSED AND HOW YOU CAN GET ACCESS TO THIS INFORMATION. PLEASE REVIEW IT CAREFULLY." sections={[
-  { title: "About this notice", paragraphs: ["We understand the importance of privacy and are committed to maintaining the confidentiality of your medical information. We make a record of the medical care we provide and may receive such records from others. We use these records to provide or enable other health care providers to provide quality medical care, to obtain payment for services provided to you as allowed by your health plan and to enable us to meet our professional and legal obligations to operate this medical practice properly.", "We are required by law to maintain the privacy of protected health information, to provide individuals with notice of our legal duties and privacy practices with respect to protected health information, and to notify affected individuals following a breach of unsecured protected health information. This notice describes how we may use and disclose your medical information. It also describes your rights and our legal obligations with respect to your medical information.", "The legacy notice says questions should be directed to the Privacy Officer listed above, but the published page does not identify that officer. Please call Relief Plus at 337-565-4200 while this omission is under owner and legal review."] },
-  { title: "How this medical practice may use or disclose your health information", paragraphs: ["This medical practice collects health information about you and stores it in a chart and on a computer. This is your medical record. The medical record is the property of this medical practice, but the information in the medical record belongs to you. The law permits us to use or disclose your health information for the following purposes:"], items: [
-    "Treatment. We use medical information about you to provide your medical care and may disclose it to employees and others involved in providing the care you need, including other health care providers, pharmacists, or laboratories. We may also disclose information to family members or others who can help when you are sick or injured, or after you die.",
-    "Payment. We use and disclose medical information to obtain payment for the services we provide and may assist other health care providers in obtaining payment for services they provided to you.",
-    "Health Care Operations. We may use and disclose information to operate this practice, review and improve quality, review professional competence and qualifications, obtain authorizations, conduct medical reviews, legal services, audits, compliance, business planning, and management. Business associates are required by written contract to protect protected health information.",
-    "Appointment Reminders. We may use and disclose medical information to contact and remind you about appointments, including leaving a message when appropriate.",
-    "Sign-In Sheet. We may ask you to sign in when you arrive and may call your name when ready to see you.",
-    "Notification and Communication With Family. We may notify or assist in notifying family, a personal representative, or another person responsible for your care about your location or general condition, and may share information with someone involved in or paying for your care as permitted by law.",
-    "Marketing. The legacy notice permits certain treatment-, case-management-, care-coordination-, practice-, and health-related communications without payment and requires written authorization for other marketing communications or compensated marketing as described in the notice.",
-    "Sale of Health Information. We will not sell your health information without prior written authorization that discloses compensation.",
-    "Required by Law and Public Health. We may use or disclose information as required by law and for permitted public-health purposes, including disease or injury control, certain abuse or neglect reports, FDA reporting, and exposure notifications.",
-    "Health Oversight, Judicial Proceedings, and Law Enforcement. Information may be disclosed as permitted or required for audits, investigations, inspections, licensure, legal proceedings, court orders, subpoenas, warrants, and other lawful law-enforcement purposes.",
-    "Coroners; Organ or Tissue Donation; Public Safety. Information may be disclosed for death investigations, organ or tissue procurement and transplantation, or to prevent or lessen a serious and imminent threat as permitted by law.",
-    "Proof of Immunization; Specialized Government Functions. Information may be disclosed to a school with agreement where proof is required, and for permitted military, national-security, correctional, or custody purposes.",
-    "Workers’ Compensation. Information may be disclosed as necessary to comply with workers’ compensation laws.",
-    "Change of Ownership. If the practice is sold or merged, the health record becomes the property of the new owner, while you maintain the right to request transfer of copies to another physician or medical group.",
-    "Breach Notification. In the case of a breach of unsecured protected health information, we will notify you as required by law. Notification may be provided by the practice, a business associate, email when a current address was provided, or other appropriate methods.",
-  ] },
-  { title: "When this medical practice may not use or disclose your information", paragraphs: ["Except as described in this Notice of Privacy Practices, this medical practice will, consistent with its legal obligations, not use or disclose health information which identifies you without your written authorization. If you authorize a use or disclosure for another purpose, you may revoke your authorization in writing at any time."] },
-  { title: "Your health information rights", items: [
-    "Right to Request Special Privacy Protections. You may request restrictions in writing. If you ask us not to disclose to a commercial health plan information about items or services paid in full out of pocket, we will abide by the request unless disclosure is required for treatment or legal reasons. Other requests may be accepted or rejected.",
-    "Right to Request Confidential Communications. You may request in writing to receive information in a specific way or at a specific location. We will comply with reasonable requests specifying how or where communications should be sent.",
-    "Right to Inspect and Copy. You may inspect and copy health information, with limited exceptions, by submitting a written request. Copies will be provided in a readily producible requested format, an acceptable alternative, or a readable electronic or hardcopy format as applicable. A reasonable cost-based fee may apply, and limited denials may be reviewed as described in the notice.",
-    "Right to Amend or Supplement. You may request an amendment in writing with reasons. The practice may deny the request under circumstances described in the notice; you may submit a statement of disagreement, and related information will be maintained with subsequent disclosures.",
-    "Right to an Accounting of Disclosures. You may request an accounting, subject to the exclusions described in the legacy notice, including certain treatment, payment, operations, authorized, family-notification, research, public-health, oversight, and law-enforcement disclosures.",
-    "Right to a Paper or Electronic Copy. You have the right to notice of legal duties and privacy practices and to a paper copy even if you previously requested email delivery.",
-  ] },
-  { title: "Changes to this notice", paragraphs: ["We reserve the right to amend this Notice of Privacy Practices in the future. Until amended, we are required by law to comply with the notice currently in effect. A revised notice will apply to all protected health information maintained by the practice, regardless of when it was created or received. The current notice will be posted in the reception area, available at appointments, and posted on the website."] },
-  { title: "Complaints", paragraphs: ["Complaints about this notice or how the practice handles health information should be directed to the Privacy Officer. The legacy page does not identify that officer and requires owner/legal correction.", "If you are not satisfied with how the office handles a complaint, the legacy notice states that a formal complaint may be submitted to the U.S. Department of Health and Human Services Office for Civil Rights. You will not be penalized for filing a complaint."], items: ["Email published in the legacy notice: OCRMail@hhs.gov", "Federal HIPAA complaint information: hhs.gov/hipaa/filing-a-complaint"] },
-]} /> }
+export default function Page() {
+  return (
+    <LegalPageShell
+      path={path} title={title} description={description}
+      notice="THIS NOTICE DESCRIBES HOW MEDICAL INFORMATION ABOUT YOU MAY BE USED AND DISCLOSED AND HOW YOU CAN GET ACCESS TO THIS INFORMATION. PLEASE REVIEW IT CAREFULLY."
+      callLabel={"Ask for the " + privacyContact}
+      sections={[
+        {
+          id: "requests",
+          title: "How to make a request",
+          paragraphs: [
+            <>Call <a href="tel:+13375654200">(337) 565-4200</a> and ask for the {privacyContact}. To get a copy of your records, include your preferred format in a written request. Bring it to the front desk or mail it to Relief Plus Clinic LLC, Attn. {privacyContact}, 112 Arabian Dr., Lafayette, LA 70507. Ask us for help with any of the steps below.</>,
+            "A legal guardian or someone with authority to make health care decisions for you can act for you within that authority. We’ll check the person’s authority before acting on a request.",
+          ],
+        },
+        {
+          id: "records",
+          title: "Your records and rights",
+          items: [
+            <><strong>See or get a copy of your records.</strong> Ask in writing to inspect or receive medical, billing and other records used to make decisions about you. Tell us if you prefer paper or an electronic copy. If we can’t provide the requested format, we’ll work with you on another readable format. A reasonable, cost-based fee may apply where allowed. Ask about free or reduced-cost copies. If we deny access, we’ll explain why in writing and how to request a review when available.</>,
+            <><strong>Correct a record.</strong> Tell us in writing what is wrong or missing and why. If we deny your request, we’ll explain why in writing. You can submit a statement of disagreement to be kept with the record and included or summarized with future disclosures of the disputed information.</>,
+            <><strong>Find out who received your information.</strong> Ask for a list of certain disclosures made during the previous six years. Exceptions include most sharing for treatment, payment or clinic operations, sharing with you or with your permission, and certain notifications to family. The first list in any 12 months is free. We’ll tell you about any reasonable fee for another list before you decide to proceed.</>,
+            <><strong>Get a copy of this notice.</strong> Ask us for an electronic copy or request a paper copy at any time, even if you previously agreed to receive it electronically.</>,
+          ],
+        },
+        {
+          id: "choices",
+          title: "Your privacy choices",
+          items: [
+            <><strong>Choose how we reach you.</strong> Write to us with a specific phone number, address or other way to contact you privately. We’ll honor reasonable requests.</>,
+            <><strong>Ask us to limit sharing.</strong> You may request in writing that we limit uses or disclosures for treatment, payment, operations or people involved in your care. We don’t have to agree to every request.</>,
+            <><strong>When you pay in full out of pocket,</strong> you can ask us to withhold information about that item or service from your health plan for payment or health care operations. We must honor the request if the information relates only to the fully paid item or service, unless the law requires disclosure. Please tell us before we bill your plan.</>,
+            <><strong>Family and friends.</strong> Tell us who may help with care or payment. We may share relevant details or notify someone about your location or condition if you agree or have a chance to object and don’t. If you can’t decide, we may use professional judgment to act in your best interest. After death we may share relevant information with those who were involved, consistent with your known wishes and the law.</>,
+          ],
+        },
+        {
+          id: "care",
+          title: "How we use information",
+          paragraphs: [
+            "We create and keep a medical record of your care and may receive information from other providers. The law allows the following uses and disclosures without a separate written authorization.",
+          ],
+          items: [
+            <><strong>Treatment.</strong> We may send exam findings to another clinician, pharmacist or lab involved in your care. We can discuss treatment options, coordinate care and tell you about related services.</>,
+            <><strong>Payment.</strong> We may send your plan the diagnosis and service codes needed to review or pay a claim. We can also help other providers obtain payment for your care.</>,
+            <><strong>Clinic operations.</strong> We may review charts to improve care, check qualifications, conduct audits or manage the practice. Contractors who handle protected information for us must agree in writing to safeguard it.</>,
+            <><strong>Appointments and visits.</strong> We may call or leave an appropriate reminder, ask you to sign in or call your name in the waiting room.</>,
+            <><strong>Change of ownership.</strong> If the clinic is sold or merged, records may transfer to the new owner as permitted by law. You can request copies for another provider.</>,
+          ],
+        },
+        {
+          id: "other-disclosures",
+          title: "Other permitted sharing",
+          paragraphs: [
+            "We share information when required by law and may share it in the situations below only when the legal requirements are met. We follow stricter privacy protections when applicable, including Louisiana rules for certain sensitive records.",
+          ],
+          items: [
+            <><strong>Public health and safety.</strong> We may report disease, injuries, suspected abuse or neglect, medication reactions or product issues. We may notify people of exposure risks or help prevent a serious and imminent threat.</>,
+            <><strong>Oversight and legal matters.</strong> We may respond to health oversight audits, licensing reviews, investigations, court orders, lawful requests from law enforcement or subpoenas that meet applicable safeguards.</>,
+            <><strong>Benefits and public duties.</strong> We may share information for workers’ compensation and certain military, national security or correctional functions. With the required agreement, we can give a school legally required proof of immunization.</>,
+            <><strong>After death.</strong> We may assist coroners, medical examiners or funeral directors and help organizations arrange organ or tissue donation.</>,
+          ],
+        },
+        {
+          id: "permission",
+          title: "When we need permission",
+          paragraphs: [
+            "Most uses and disclosures of psychotherapy notes, most marketing and the sale of protected health information require your written authorization. We won’t sell your information without your written authorization describing the compensation. When required, marketing authorizations will also disclose payment to us.",
+            "Other uses and disclosures outside this notice require your written authorization. You can withdraw it at any time by writing to us. This won’t undo actions we already took in reliance on it. A recipient may share information again, and HIPAA may no longer protect it.",
+            "You may opt out of any fundraising communications at any time by contacting us. Your choice won’t affect your care or payment.",
+          ],
+        },
+        {
+          id: "part-2",
+          title: "Special protections for substance use records",
+          paragraphs: [
+            "If we receive substance use disorder treatment records protected by 42 CFR Part 2, those records and testimony about their contents cannot be used or shared against you in a civil, criminal, administrative or legislative investigation or proceeding without special permission.",
+            "That requires your separate written consent for that use or a qualifying Part 2 court order. The court process must give you or the record holder notice and an opportunity to be heard. The order must be accompanied by a subpoena or other legal authority compelling disclosure.",
+            "Before using any Part 2 records for our fundraising, we would give you clear advance notice and an opportunity to decline all fundraising communications.",
+          ],
+        },
+        {
+          id: "duties",
+          title: "Our responsibilities",
+          paragraphs: [
+            "The law requires us to safeguard your protected health information, give you this notice of our duties and privacy practices, and follow the notice in effect. We’ll notify you as required by law if a breach affects your unsecured protected health information.",
+            "We may revise our privacy practices and this notice. Changes may apply to all the information we maintain, including records we already have. We’ll post the current notice here and in our reception area. You can ask for a copy at any visit or by phone.",
+          ],
+        },
+        {
+          id: "complaints",
+          title: "How to file a complaint",
+          paragraphs: [
+            <>If you believe your privacy rights were violated, call <a href="tel:+13375654200">(337) 565-4200</a> or write to the {privacyContact} at Relief Plus Clinic LLC, 112 Arabian Dr., Lafayette, LA 70507. <strong>We won’t retaliate against you for filing a complaint.</strong></>,
+            <>You may also <a href="https://www.hhs.gov/hipaa/filing-a-complaint/index.html">file directly with the U.S. Department of Health and Human Services Office for Civil Rights</a> without contacting us first. Complaints generally must be filed in writing within 180 days of learning about the issue. Extensions may be available for good cause. For help, call <a href="tel:+18776966775">1-877-696-6775</a>.</>,
+          ],
+        },
+      ]}
+    />
+  );
+}

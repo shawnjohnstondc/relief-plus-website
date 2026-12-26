@@ -1,0 +1,40 @@
+.page { background: #f7f5ef; color: #12233f; }
+.document { max-width: 70rem; margin: auto; padding: 2rem clamp(1.25rem, 4vw, 3rem) 6rem; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin-top: 2.75rem; color: #785819; font-size: .875rem; }
+.meta span:first-child { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+.document h1, .document h2 { font-family: Georgia, serif; letter-spacing: -.025em; text-wrap: balance; }
+.document h1 { margin: 1rem 0 1.25rem; font-size: clamp(2.25rem, 5vw, 3.9rem); line-height: 1.08; }
+.document h2 { font-size: clamp(1.7rem, 3vw, 2.1rem); line-height: 1.15; scroll-margin-top: 1.5rem; }
+.notice { max-width: 52rem; border-left: 3px solid #ac883d; padding: .25rem 0 .25rem 1rem; margin-bottom: 1.3rem; font-size: .94rem; font-weight: 700; line-height: 1.6; }
+.lead { max-width: 45rem; font-size: 1.15rem; line-height: 1.65; color: #34445b; }
+.phone { display: inline-flex; flex-wrap: wrap; gap: .15rem .75rem; padding: .88rem 1.2rem; margin: 1.3rem 0 2.5rem; border-radius: 1.4rem; background: #12233f; color: white; font-weight: 600; }
+.phone span:last-child { color: #eed28b; white-space: nowrap; }
+.phone:hover { background: #213c62; }
+.body { border-top: 1px solid #d7d5cc; }
+.contents { display: grid; align-content: start; padding: 1.5rem 0; font-size: .95rem; }
+.contents strong { margin-bottom: .5rem; }
+.contents a { padding: .72rem 0; }
+.contents a:hover, .body section a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #96722f; }
+.body section { border-top: 1px solid #d7d5cc; padding: 2rem 0; }
+.body section p, .body ul { color: #334156; line-height: 1.72; margin-top: 1rem; }
+.body ul { padding-left: 1.2rem; list-style: disc; }
+.body li { padding-left: .3rem; margin-top: .9rem; }
+.body li::marker { color: #82601f; }
+.body section a, .body section strong { color: #12233f; font-weight: 600; }
+.document a:focus-visible, .document h2:focus-visible { outline: 3px solid #876117; outline-offset: 4px; }
+@media screen and (min-width: 52rem) {
+  .body { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3.5rem; }
+  .body section:first-child { border: 0; }
+  .contents { padding-top: 2.4rem; }
+}
+@media print {
+  .page > :not(article), .document nav, .page ~ :global(.site-answers) { display: none !important; }
+  .page, .document, .body, .body section { padding: 0; border: 0; background: white; }
+  .document, .document * { color: black !important; }
+  .document h1 { font-size: 20pt; margin: 8pt 0; }
+  .document h2 { margin-top: 12pt; font-size: 14pt; break-after: avoid; }
+  .meta { margin-top: 0; }
+  .phone { background: transparent; padding: 0; margin: 6pt 0; }
+  .document p, .body section p, .document ul, .document li, .phone { font-size: 10.5pt; line-height: 1.35; margin-block: 5pt; orphans: 2; widows: 2; }
+  .document li { break-inside: avoid; }
+}

@@ -449,9 +449,12 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero }:
               Chiropractic · Physical Therapy · Regenerative Medicine
             </p>
           </div>
-          <Link href="/" className="text-sm text-white/65 transition hover:text-white">
-            Return to homepage
-          </Link>
+          <nav aria-label="Patient information" className="flex flex-wrap gap-x-6 text-sm text-white/80 sm:justify-end">
+            <Link href="/hipaa-notice-of-privacy-practices" className="py-3 hover:underline">HIPAA Notice</Link>
+            <Link href="/good-faith-estimate" className="py-3 hover:underline">Good Faith Estimate</Link>
+            <Link href="/privacy-policy" className="py-3 hover:underline">Website Privacy Policy</Link>
+            <Link href="/" className="py-3 hover:underline">Return to homepage</Link>
+          </nav>
         </div>
       </footer>
     </main>

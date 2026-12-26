@@ -4,6 +4,7 @@ import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import { createFaqStructuredData, createPageMetadata, createServiceStructuredData } from "@/lib/seo";
 import SiteHeader from "@/app/components/SiteHeader";
+import SiteFooter from "@/app/components/SiteFooter";
 
 const path = "/chiropractor-carencro-la";
 const description = "Chiropractic care and physical therapy serving Carencro, just across the street from the city boundary at 112 Arabian Dr., Lafayette. Call 337-565-4200.";
@@ -123,5 +124,6 @@ export default function CarencroPage() {
         <Link href="/contact" className="mt-8 inline-block text-sm underline underline-offset-4">Contact and clinic information</Link>
       </div>
     </section>
+    <SiteFooter />
   </main>;
 }
