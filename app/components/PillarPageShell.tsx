@@ -5,7 +5,7 @@ import Breadcrumbs from "./Breadcrumbs";
 import RelatedServices from "./RelatedServices";
 import RelatedReading from "./RelatedReading";
 import type { PillarPageData } from "@/lib/pillar-pages";
-import SiteHeader from "./SiteHeader";
+import PublicPage from "./PublicPage";
 
 const pillars = [
   {
@@ -25,7 +25,8 @@ const pillars = [
   },
 ] as const;
 
-export default function PillarPageShell({ data, showNewPatientLink, afterHero, procedureSafety }: {
+export default function PillarPageShell({ data, showNewPatientLink, afterHero, procedureSafety, children }: {
+  children?: ReactNode;
   data: PillarPageData;
   showNewPatientLink?: boolean;
   afterHero?: ReactNode;
@@ -38,8 +39,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
   const safetyId = procedureSafety ? "injection-safety" : safetySection?.id;
 
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
-      <SiteHeader currentPath={data.path} />
+    <PublicPage currentPath={data.path} footer={<PillarFooter />}>
 
       <section className="overflow-hidden px-6 py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
@@ -65,7 +65,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
                 </a>
                 <a
                   href="#what-to-expect"
-                  className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#9a7428]"
+                  className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#82601f]"
                 >
                   {data.path === "/physical-therapy-lafayette" ? "See how a PT evaluation works" : "What happens at a visit"}
                 </a>
@@ -276,7 +276,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
               <Link
                 key={condition.href}
                 href={condition.href}
-                className="rounded-2xl border border-[#12233f]/10 bg-white/55 p-5 font-serif text-lg transition hover:border-[#b08d3b] hover:text-[#9a7428]"
+                className="rounded-2xl border border-[#12233f]/10 bg-white/55 p-5 font-serif text-lg transition hover:border-[#b08d3b] hover:text-[#82601f]"
               >
                 {condition.title} →
               </Link>
@@ -352,12 +352,12 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
                 </div>
               )}
               {section.sources && (
-                <div className="mt-8 border-t border-[#12233f]/10 pt-5 text-sm text-[#12233f]/60">
+                <div className="mt-8 border-t border-[#12233f]/10 pt-5 text-sm text-[#12233f]/68">
                   <span className="font-semibold text-[#12233f]/75">Evidence sources: </span>
                   {section.sources.map((source, index) => (
                     <span key={source.href}>
                       {index > 0 && " · "}
-                      <a className="underline decoration-[#b08d3b] underline-offset-4 hover:text-[#9a7428]" href={source.href} target="_blank" rel="noreferrer">{source.label}</a>
+                      <a className="underline decoration-[#b08d3b] underline-offset-4 hover:text-[#82601f]" href={source.href} target="_blank" rel="noreferrer">{source.label}</a>
                     </span>
                   ))}
                 </div>
@@ -417,7 +417,7 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
             <ul className="mt-8 grid gap-4 md:grid-cols-2">
               {data.pageSources.map((source) => (
                 <li key={source.href} className="rounded-2xl border border-[#12233f]/10 bg-white/50 p-5">
-                  <a href={source.href} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[#b08d3b] underline-offset-4 hover:text-[#9a7428]">{source.label}</a>
+                  <a href={source.href} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[#b08d3b] underline-offset-4 hover:text-[#82601f]">{source.label}</a>
                   <p className="mt-2 text-sm leading-6 text-[#12233f]/65">{source.note}</p>
                 </li>
               ))}
@@ -455,25 +455,30 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
           </a>
         </div>
       </section>
+      {children}
+    </PublicPage>
+  );
+}
 
-      <footer className="bg-[#0d1b30] px-6 py-12 text-white lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="font-serif text-3xl">
-              Relief <span className="text-[#d5b765]">+</span>
-            </div>
-            <p className="mt-3 text-sm text-white/55">
-              Chiropractic · Physical Therapy · Regenerative Medicine
-            </p>
+function PillarFooter() {
+  return (
+    <footer className="bg-[#0d1b30] px-6 py-12 text-white lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="font-serif text-3xl">
+            Relief <span className="text-[#d5b765]">+</span>
           </div>
-          <nav aria-label="Patient information" className="flex flex-wrap gap-x-6 text-sm text-white/80 sm:justify-end">
-            <Link href="/hipaa-notice-of-privacy-practices" className="py-3 hover:underline">HIPAA Notice</Link>
-            <Link href="/good-faith-estimate" className="py-3 hover:underline">Good Faith Estimate</Link>
-            <Link href="/privacy-policy" className="py-3 hover:underline">Website Privacy Policy</Link>
-            <Link href="/" className="py-3 hover:underline">Return to homepage</Link>
-          </nav>
+          <p className="mt-3 text-sm text-white/55">
+            Chiropractic · Physical Therapy · Regenerative Medicine
+          </p>
         </div>
-      </footer>
-    </main>
+        <nav aria-label="Patient information" className="flex flex-wrap gap-x-6 text-sm text-white/80 sm:justify-end">
+          <Link href="/hipaa-notice-of-privacy-practices" className="py-3 hover:underline">HIPAA Notice</Link>
+          <Link href="/good-faith-estimate" className="py-3 hover:underline">Good Faith Estimate</Link>
+          <Link href="/privacy-policy" className="py-3 hover:underline">Website Privacy Policy</Link>
+          <Link href="/" className="py-3 hover:underline">Return to homepage</Link>
+        </nav>
+      </div>
+    </footer>
   );
 }

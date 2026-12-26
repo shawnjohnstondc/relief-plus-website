@@ -1,7 +1,7 @@
 .site-answers { color: #12233f; font-family: Arial, Helvetica, sans-serif; }
 .site-answers-space { height: calc(138px + env(safe-area-inset-bottom, 0px)); }
 .site-answers-form { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 22px; border: 1px solid #12233f38; border-radius: 999px; background: #fff; }
-.site-answers-launcher { position: fixed; z-index: 40; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); right: 24px; width: min(420px, calc(100% - 32px)); border-radius: 22px; background: #fff; border: 1px solid #12233f26; padding: 6px; box-shadow: 0 4px 24px #12233f1a; }
+.site-answers-launcher { position: fixed; z-index: 40; bottom: calc(var(--keyboard-inset, 0px) + 12px + env(safe-area-inset-bottom, 0px)); right: 24px; width: min(420px, calc(100% - 32px)); border-radius: 22px; background: #fff; border: 1px solid #12233f26; padding: 6px; box-shadow: 0 4px 24px #12233f1a; }
 .site-answers-form input { appearance: none; -webkit-appearance: none; min-width: 0; flex: 1; width: 100%; margin: 0; border: 0 !important; border-radius: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; color: #12233f; font-family: inherit; font-size: 16px; line-height: 1.5; padding: 10px 0; }
 .site-answers-form input::placeholder { color: #505b6c; opacity: 1; }
 .site-answers-form:focus-within { outline: 2px solid #82601f; outline-offset: 1px; }
@@ -20,7 +20,7 @@
 .site-answers-alert p { margin-top: 8px; }
 .site-answers-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
 .site-answers-links button { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: #12233f; min-height: 30px; }
-.site-answers-dialog { padding: 0; border: 1px solid #12233f1a; border-radius: 22px; margin: auto 24px 18px auto; width: min(540px, calc(100% - 32px)); max-width: none; height: min(670px, calc(100dvh - 36px - env(safe-area-inset-bottom, 0px))); max-height: none; overflow: hidden; background: #fff; color: #12233f; box-shadow: 0 14px 60px #12233f18; }
+.site-answers-dialog { container-type: size; bottom: var(--keyboard-inset, 0px); padding: 0; border: 1px solid #12233f1a; border-radius: 22px; margin: auto 24px var(--gap) auto; width: min(540px, calc(100% - 32px)); max-width: none; --gap: clamp(5px, calc(var(--answer-height, 100dvh) - 300px), 18px); height: min(670px, calc(var(--answer-height, 100dvh) - 2 * var(--gap) - env(safe-area-inset-bottom, 0px))); max-height: none; overflow: hidden; background: #fff; color: #12233f; box-shadow: 0 14px 60px #12233f18; }
 .site-answers-dialog::backdrop { background: #12233f24; }
 .site-answers-panel { overflow-y: auto; display: flex; flex-direction: column; height: 100%; }
 .site-answers-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px 8px 26px; }
@@ -45,4 +45,25 @@
 .site-answers-loading, .site-answers-error { color: #636b75; margin: 0; }
 .site-answers-footer { padding: 12px 18px max(14px, env(safe-area-inset-bottom, 0px)); }
 .site-answers-footer p { font-size: 12px; line-height: 1.5; color: #505b6c; margin: 9px 4px 0; text-align: center; }
-@media(max-width: 600px) { .site-answers-launcher { right: 16px; } .site-answers-dialog { margin: auto auto calc(12px + env(safe-area-inset-bottom, 0px)); } .site-answers-content { padding: 12px 22px 22px; } .site-answers-header { padding-left: 22px; } }
+@media(max-width: 600px) { .site-answers-launcher { right: 16px; } .site-answers-dialog { margin: auto auto calc(min(var(--gap), 12px) + env(safe-area-inset-bottom, 0px)); } .site-answers-content { padding: 12px 22px 22px; } .site-answers-header { padding-left: 22px; } }
+
+.site-answers-content:focus-visible { outline: 2px solid #82601f; outline-offset: -3px; }
+.site-answers-header, .site-answers-footer { flex: none; }
+
+/* A short landscape screen or an open keyboard can leave very little room
+   for the answer. Keep the send and close controls available while typing. */
+@container (max-height: 460px) {
+  .site-answers-header { padding: 0 10px 0 16px; }
+  .site-answers-content { min-height: 60px; padding: 4px 16px 12px; }
+  .site-answers-question { margin-bottom: 8px; }
+  .site-answers-footer { padding: 4px 10px 6px; }
+  .site-answers-footer p { margin: 3px 0 0; }
+  .site-answers-footer .site-answers-suggestion { max-height: 44px; padding: 2px 10px; }
+  .site-answers-footer:has(input:not(:placeholder-shown)) .site-answers-links { display: none; }
+}
+
+@container (max-height: 320px) {
+  .site-answers-content { min-height: 44px; }
+  .site-answers-form { padding-block: 0; }
+  .site-answers-footer { flex-shrink: 1; overflow: auto; }
+}

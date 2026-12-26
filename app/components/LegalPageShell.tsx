@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Breadcrumbs from "./Breadcrumbs";
-import SiteFooter from "./SiteFooter";
-import SiteHeader from "./SiteHeader";
+import PublicPage from "./PublicPage";
 import styles from "./LegalPageShell.module.css";
 
 export type LegalSection = {
@@ -26,8 +25,7 @@ export const privacyContact = "Privacy Officer";
 
 export default function LegalPageShell({ path, title, description, notice, callLabel, sections }: LegalPageProps) {
   return (
-    <main className={styles.page}>
-      <SiteHeader currentPath={path} />
+    <PublicPage currentPath={path} className={styles.page}>
       <article className={styles.document}>
         <Breadcrumbs currentPage={title} />
         <div className={styles.meta}>
@@ -56,7 +54,6 @@ export default function LegalPageShell({ path, title, description, notice, callL
           </div>
         </div>
       </article>
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

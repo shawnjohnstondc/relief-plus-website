@@ -6,8 +6,7 @@ import { createBlogPostingStructuredData } from "@/lib/seo";
 import ArticleCover from "./ArticleCover";
 import RelatedReading from "./RelatedReading";
 import JsonLd from "./JsonLd";
-import SiteFooter from "./SiteFooter";
-import SiteHeader from "./SiteHeader";
+import PublicPage from "./PublicPage";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -29,7 +28,7 @@ function RichText({ content }: { content: BlogParagraph }) {
 
 export default function BlogArticleShell({ post }: { post: BlogPost }) {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+    <PublicPage currentPath={post.path}>
       <JsonLd
         data={createBlogPostingStructuredData({
           headline: post.title,
@@ -44,7 +43,6 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
           lastReviewed: post.lastReviewed,
         })}
       />
-      <SiteHeader currentPath={post.path} />
 
       <header className="px-6 pb-10 pt-8 lg:px-8 lg:pb-16">
         <div className="mx-auto max-w-7xl">
@@ -197,7 +195,6 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
         </div>
       </div>
       <RelatedReading path={post.path} />
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

@@ -1,8 +1,7 @@
 import FindOnPage from '../FindOnPage';
 import { neckImagingAskAnswers } from "@/lib/neck-imaging-answers";
 import Link from 'next/link';
-import SiteHeader from '@/app/components/SiteHeader';
-import SiteFooter from '@/app/components/SiteFooter';
+import PublicPage from '@/app/components/PublicPage';
 import JsonLd from '@/app/components/JsonLd';
 import { vaCommunityCareFaq } from '@/lib/nov23-patient-answers';
 import { answerGroups, libraryPath } from '@/lib/site-answers/library';
@@ -15,9 +14,8 @@ export const metadata = createPageMetadata({
 });
 
 export default function PatientQuestionsPage() {
-  return <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+  return <PublicPage currentPath={libraryPath}>
     <JsonLd data={createFaqStructuredData([vaCommunityCareFaq, ...neckImagingAskAnswers])} />
-    <SiteHeader currentPath={libraryPath} />
     <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
       <Link href="/faq-lafayette" className="text-sm text-[#82601f] underline underline-offset-4">← Frequently asked questions</Link>
       <h1 className="mt-8 font-serif text-5xl tracking-tight sm:text-6xl">A little more detail.</h1>
@@ -40,6 +38,5 @@ export default function PatientQuestionsPage() {
         </div>
       </section>)}
     </div>
-    <SiteFooter />
-  </main>;
+  </PublicPage>;
 }

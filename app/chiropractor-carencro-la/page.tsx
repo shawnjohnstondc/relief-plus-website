@@ -1,14 +1,13 @@
+import { directions } from "@/lib/clinic-maps";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import { createFaqStructuredData, createPageMetadata, createServiceStructuredData } from "@/lib/seo";
-import SiteHeader from "@/app/components/SiteHeader";
-import SiteFooter from "@/app/components/SiteFooter";
+import PublicPage from "@/app/components/PublicPage";
 
 const path = "/chiropractor-carencro-la";
 const description = "Chiropractic care and physical therapy serving Carencro, just across the street from the city boundary at 112 Arabian Dr., Lafayette. Call 337-565-4200.";
-const directions = "https://www.google.com/maps/dir/?api=1&destination=112%20Arabian%20Dr.%2C%20Lafayette%2C%20LA%2070507";
 export const metadata = createPageMetadata({ title: "Chiropractor & Physical Therapy Serving Carencro, LA", description, path });
 
 const services = [
@@ -32,10 +31,9 @@ const faqs = [
 ];
 
 export default function CarencroPage() {
-  return <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+  return <PublicPage currentPath={path}>
     <JsonLd data={createServiceStructuredData({ name: "Chiropractic care and physical therapy serving Carencro", description, path })} />
     <JsonLd data={createFaqStructuredData(faqs)} />
-    <SiteHeader />
     <section className="px-6 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <Breadcrumbs currentPage="Chiropractor Serving Carencro" />
@@ -124,6 +122,5 @@ export default function CarencroPage() {
         <Link href="/contact" className="mt-8 inline-block text-sm underline underline-offset-4">Contact and clinic information</Link>
       </div>
     </section>
-    <SiteFooter />
-  </main>;
+  </PublicPage>;
 }

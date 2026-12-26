@@ -1,14 +1,13 @@
+import { directions } from "@/lib/clinic-maps";
 import Link from "next/link";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
-import SiteFooter from "@/app/components/SiteFooter";
-import SiteHeader from "@/app/components/SiteHeader";
+import PublicPage from "@/app/components/PublicPage";
 import { vaCommunityCareFaq, vaCommunityCareFaqAnchor } from "@/lib/nov23-patient-answers";
 import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "@/lib/referral-guidance";
 import { createBreadcrumbStructuredData, createPageMetadata } from "@/lib/seo";
 
 const path = "/new-patients" as const;
-const directions = "https://www.google.com/maps/dir/?api=1&destination=112%20Arabian%20Dr.%2C%20Lafayette%2C%20LA%2070507";
 const textLink = "font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
 const callButton = "inline-flex min-h-12 items-center justify-center rounded-full bg-[#12233f] px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#1a3156] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12233f]";
 
@@ -20,9 +19,8 @@ export const metadata = createPageMetadata({
 
 export default function NewPatientsPage() {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+    <PublicPage currentPath={path}>
       <JsonLd data={createBreadcrumbStructuredData(path, "New Patients")} />
-      <SiteHeader currentPath={path} />
 
       <div className="mx-auto max-w-4xl px-5 pb-16 pt-7 sm:px-8 sm:pt-10">
         <Breadcrumbs currentPage="New Patients" />
@@ -104,7 +102,6 @@ export default function NewPatientsPage() {
           <a href="tel:+13375654200" className={callButton}>Call 337-565-4200</a>
         </div>
       </div>
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

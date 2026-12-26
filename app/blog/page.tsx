@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleCover from "@/app/components/ArticleCover";
 import JsonLd from "@/app/components/JsonLd";
-import SiteFooter from "@/app/components/SiteFooter";
-import SiteHeader from "@/app/components/SiteHeader";
+import PublicPage from "@/app/components/PublicPage";
 import { blogPosts } from "@/lib/blog-posts";
 import { createBlogCollectionStructuredData, createPageMetadata } from "@/lib/seo";
 
@@ -39,9 +38,8 @@ const articleClusters = [
 
 export default function BlogPage() {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+    <PublicPage currentPath="/blog">
       <JsonLd data={createBlogCollectionStructuredData()} />
-      <SiteHeader currentPath="/blog" />
       <section className="px-6 py-16 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="text-sm text-[#12233f]/65"><Link href="/" className="hover:text-[#82601f]">Home</Link><span aria-hidden="true" className="mx-2">/</span><span aria-current="page">Patient Education</span></nav>
@@ -93,13 +91,12 @@ export default function BlogPage() {
         <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
           <div><p className="text-xs font-semibold uppercase tracking-[.25em] text-[#82601f]">Latest articles</p><h2 className="mt-5 font-serif text-4xl tracking-tight sm:text-5xl">Recently published.</h2><p className="mt-5 max-w-md leading-7 text-[#12233f]/68">Dates reflect original publication. Substantively updated articles also show an updated date on the article page.</p></div>
           <div className="mt-10 divide-y divide-[#12233f]/10 lg:mt-0">
-            {latest.map((post) => <Link key={post.path} href={post.path} className="grid gap-3 py-6 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-6"><time dateTime={post.datePublished} className="text-sm text-[#12233f]/60">{new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" }).format(new Date(post.datePublished))}</time><span><span className="block font-serif text-2xl">{post.title}</span><span className="mt-2 block text-sm text-[#82601f]">Read article →</span></span></Link>)}
+            {latest.map((post) => <Link key={post.path} href={post.path} className="grid gap-3 py-6 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-6"><time dateTime={post.datePublished} className="text-sm text-[#12233f]/68">{new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" }).format(new Date(post.datePublished))}</time><span><span className="block font-serif text-2xl">{post.title}</span><span className="mt-2 block text-sm text-[#82601f]">Read article →</span></span></Link>)}
           </div>
         </div>
       </section>
 
       <section className="px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl rounded-[2rem] bg-[#153e35] px-8 py-14 text-white sm:px-12 lg:flex lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[.25em] text-[#d5b765]">Individualized care</p><h2 className="mt-4 font-serif text-4xl sm:text-5xl">Education is the beginning of a good decision.</h2><p className="mt-5 text-lg leading-8 text-white/70">If symptoms are affecting daily life, an examination can help clarify reasonable next steps and alternatives.</p></div><Link href="/contact" className="mt-8 inline-block rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f] lg:mt-0">Contact Relief Plus</Link></div></section>
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

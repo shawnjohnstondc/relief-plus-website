@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "./Breadcrumbs";
-import SiteFooter from "./SiteFooter";
-import SiteHeader from "./SiteHeader";
+import PublicPage from "./PublicPage";
 
 type ProviderSection = {
   eyebrow: string;
@@ -35,8 +34,7 @@ export default function ProviderPageShell({
   related,
 }: ProviderPageShellProps) {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
-      <SiteHeader currentPath={path} />
+    <PublicPage currentPath={path}>
 
       <section className="overflow-hidden px-6 py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
@@ -107,7 +105,6 @@ export default function ProviderPageShell({
           <a href="tel:+13375654200" className="mt-8 inline-block rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f] lg:mt-0">Call (337) 565-4200</a>
         </div>
       </section>
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

@@ -1,7 +1,6 @@
 import FindOnPage from '../FindOnPage';
 import Link from 'next/link';
-import SiteHeader from '@/app/components/SiteHeader';
-import SiteFooter from '@/app/components/SiteFooter';
+import PublicPage from '@/app/components/PublicPage';
 import { conditions, conditionLibraryPath, conditionQuestions } from '@/lib/site-answers/condition-library';
 import { createPageMetadata } from '@/lib/seo';
 
@@ -12,8 +11,7 @@ export const metadata = createPageMetadata({
 });
 
 export default function ConditionLibraryPage() {
-  return <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
-    <SiteHeader currentPath={conditionLibraryPath} />
+  return <PublicPage currentPath={conditionLibraryPath}>
     <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
       <Link href="/faq-lafayette/patient-questions" className="text-sm text-[#82601f] underline underline-offset-4">Patient questions & answers</Link>
       <h1 className="mt-8 font-serif text-5xl tracking-tight sm:text-6xl">Conditions, explained.</h1>
@@ -39,6 +37,5 @@ export default function ConditionLibraryPage() {
         <div className="mt-3">Additional patient information: <a className="underline" href="https://www.nhs.uk/conditions/cervical-spondylosis/">NHS: cervical spondylosis</a>; <a className="underline" href="https://www.nhs.uk/conditions/osteoarthritis/treatment/">NHS: osteoarthritis</a>; <a className="underline" href="https://www.nhs.uk/conditions/spondylolisthesis/">NHS: spondylolisthesis</a>; <a className="underline" href="https://www.nhs.uk/conditions/vertigo/">NHS: vertigo</a>; <a className="underline" href="https://www.orthoinfo.org/diseases--conditions/carpal-tunnel-syndrome/">AAOS: carpal tunnel syndrome</a>.</div>
       </aside>
     </div>
-    <SiteFooter />
-  </main>;
+  </PublicPage>;
 }

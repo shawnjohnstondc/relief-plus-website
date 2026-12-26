@@ -1,3 +1,4 @@
+import { directions } from "@/lib/clinic-maps";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import { createPageMetadata, websiteJsonLd } from "@/lib/seo";
 import JsonLd from "./components/JsonLd";
 import ReviewCarousel from "./components/ReviewCarousel";
 import BrandMark from "./components/BrandMark";
-import SiteHeader from "./components/SiteHeader";
+import PublicPage from "./components/PublicPage";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Chiropractor & Physical Therapy in Lafayette, LA | Relief Plus",
@@ -69,10 +70,8 @@ const conditions = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+    <PublicPage currentPath="/" footer={<HomeFooter />}>
       <JsonLd data={websiteJsonLd} />
-      {/* HEADER */}
-      <SiteHeader />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -385,108 +384,111 @@ export default function Home() {
           </a>
         </div>
       </section>
+    </PublicPage>
+  );
+}
 
-      {/* FOOTER */}
-      <footer className="bg-[#0d1b30] px-6 py-14 text-white lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <div className="font-serif text-3xl">
-                Relief <span className="text-[#d5b765]">+</span>
-              </div>
-              <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">
-                Chiropractic, physical therapy, and regenerative medicine for
-                Lafayette, Carencro, and the Acadiana community.
-              </p>
+function HomeFooter() {
+  return (
+    <footer className="bg-[#0d1b30] px-6 py-14 text-white lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="font-serif text-3xl">
+              Relief <span className="text-[#d5b765]">+</span>
             </div>
+            <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">
+              Chiropractic, physical therapy, and regenerative medicine for
+              Lafayette, Carencro, and the Acadiana community.
+            </p>
+          </div>
 
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
-                Explore
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
+              Explore
+            </p>
+            <div className="mt-5 space-y-3 text-sm">
+              <p>
+                <Link href="/chiropractic-adjustments-lafayette">
+                  Chiropractic
+                </Link>
               </p>
-              <div className="mt-5 space-y-3 text-sm">
-                <p>
-                  <Link href="/chiropractic-adjustments-lafayette">
-                    Chiropractic
-                  </Link>
-                </p>
-                <p>
-                  <Link href="/conditions-we-treat">Conditions</Link>
-                </p>
-                <p>
-                  <Link href="/about">About</Link>
-                </p>
-                <p>
-                  <Link href="/blog">Resources</Link>
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
-                Patient Information
+              <p>
+                <Link href="/conditions-we-treat">Conditions</Link>
               </p>
-              <div className="mt-5 space-y-3 text-sm">
-                <p>
-                  <Link href="/hipaa-notice-of-privacy-practices">
-                    HIPAA Notice of Privacy Practices
-                  </Link>
-                </p>
-                <p>
-                  <Link href="/good-faith-estimate">
-                    Good Faith Estimate
-                  </Link>
-                </p>
-                <p>
-                  <Link href="/privacy-policy">Privacy Policy</Link>
-                </p>
-                <p>
-                  <Link href="/faq-lafayette/condition-library">Condition Library</Link>
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
-                Contact
+              <p>
+                <Link href="/about">About</Link>
               </p>
-              <div className="mt-5 space-y-3 text-sm text-white/75">
-                <p>Relief Plus</p>
-                <p><a href="https://www.google.com/maps/dir/?api=1&destination=112%20Arabian%20Dr.%2C%20Lafayette%2C%20LA%2070507" aria-label="Get directions to Relief Plus at 112 Arabian Drive in Lafayette">112 Arabian Dr.<br />Lafayette, LA 70507</a></p>
-                <p><Link href="/chiropractor-carencro-la">Serving Lafayette and the Carencro area</Link></p>
-                <p>
-                  <a href="tel:+13375654200" aria-label="Call Relief Plus at 337-565-4200">(337) 565-4200</a>
-                </p>
-                <p><a href="mailto:myreliefplus@gmail.com">myreliefplus@gmail.com</a></p>
-                <p>
-                  <Link href="/contact">Contact Relief Plus</Link>
-                </p>
-              </div>
+              <p>
+                <Link href="/blog">Resources</Link>
+              </p>
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Relief Plus. All rights reserved.</p>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
+              Patient Information
+            </p>
+            <div className="mt-5 space-y-3 text-sm">
+              <p>
+                <Link href="/hipaa-notice-of-privacy-practices">
+                  HIPAA Notice of Privacy Practices
+                </Link>
+              </p>
+              <p>
+                <Link href="/good-faith-estimate">
+                  Good Faith Estimate
+                </Link>
+              </p>
+              <p>
+                <Link href="/privacy-policy">Privacy Policy</Link>
+              </p>
+              <p>
+                <Link href="/faq-lafayette/condition-library">Condition Library</Link>
+              </p>
+            </div>
+          </div>
 
-            <nav aria-label="Staff tools" className="flex flex-wrap items-center gap-5">
-              <Link
-                href="/time-card"
-                className="text-white/55 transition hover:text-white/75"
-              >
-                Staff
-              </Link>
-              {/* The dashboard serves a standalone document with separate security headers. */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a
-                href="/dashboard"
-                className="text-white/55 transition hover:text-white/75"
-              >
-                Dashboard
-              </a>
-            </nav>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
+              Contact
+            </p>
+            <div className="mt-5 space-y-3 text-sm text-white/75">
+              <p>Relief Plus</p>
+              <p><a href={directions} aria-label="Get directions to Relief Plus at 112 Arabian Drive in Lafayette">112 Arabian Dr.<br />Lafayette, LA 70507</a></p>
+              <p><Link href="/chiropractor-carencro-la">Serving Lafayette and the Carencro area</Link></p>
+              <p>
+                <a href="tel:+13375654200" aria-label="Call Relief Plus at 337-565-4200">(337) 565-4200</a>
+              </p>
+              <p><a href="mailto:myreliefplus@gmail.com">myreliefplus@gmail.com</a></p>
+              <p>
+                <Link href="/contact">Contact Relief Plus</Link>
+              </p>
+            </div>
           </div>
         </div>
-      </footer>
-    </main>
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Relief Plus. All rights reserved.</p>
+
+          <nav aria-label="Staff tools" className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/time-card"
+              className="text-white/55 transition hover:text-white/75"
+            >
+              Staff
+            </Link>
+            {/* The dashboard serves a standalone document with separate security headers. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a
+              href="/dashboard"
+              className="text-white/55 transition hover:text-white/75"
+            >
+              Dashboard
+            </a>
+          </nav>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "./Breadcrumbs";
-import SiteFooter from "./SiteFooter";
-import SiteHeader from "./SiteHeader";
+import PublicPage from "./PublicPage";
 
 export type InfoSection = {
   eyebrow: string;
@@ -25,8 +24,7 @@ type InfoPageShellProps = {
 
 export default function InfoPageShell({ path, breadcrumbLabel, eyebrow, title, description, heroPoints, sections, cta, children }: InfoPageShellProps) {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
-      <SiteHeader currentPath={path} />
+    <PublicPage currentPath={path}>
       <section className="px-6 py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <Breadcrumbs currentPage={breadcrumbLabel} />
@@ -64,7 +62,6 @@ export default function InfoPageShell({ path, breadcrumbLabel, eyebrow, title, d
       ))}
       {children}
       {cta && <section className="px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl rounded-[2rem] bg-[#153e35] px-8 py-14 text-white sm:px-12 lg:flex lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[.25em] text-[#d5b765]">Ready to Begin?</p><h2 className="mt-4 font-serif text-4xl sm:text-5xl">{cta.title}</h2><p className="mt-5 text-lg leading-8 text-white/70">{cta.description}</p></div><a href="tel:+13375654200" className="mt-8 inline-block rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f] lg:mt-0">Call 337-565-4200</a></div></section>}
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

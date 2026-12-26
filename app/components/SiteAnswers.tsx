@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { directions } from "@/lib/clinic-maps";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { displayAnswers, type AnswerIndex } from "@/lib/site-answers/search";
 import { needsEmergencyNotice } from "@/lib/site-answers/safety";
@@ -17,7 +18,6 @@ const commonQuestions = [
   ["Appointments", "How do I make an appointment?"],
   ["Visit costs", "What is the first visit cost?"],
 ];
-const directions = "https://www.google.com/maps/dir/?api=1&destination=112%20Arabian%20Dr.%2C%20Lafayette%2C%20LA%2070507";
 
 // Only link published contact and emergency call instructions, never the patient's query.
 function AnswerText({ text }: { text: string }) {
@@ -43,6 +43,7 @@ function Arrow() {
 
 export default function SiteAnswers() {
   const pathname = usePathname();
+  const root = useRef<HTMLDivElement>(null);
   const dock = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -52,6 +53,28 @@ export default function SiteAnswers() {
   const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    // Some keyboards shrink only the visual viewport. Follow its bottom edge
+    // for normal typing, leaving pinch zoom and browser panning alone.
+    const viewport = window.visualViewport;
+    const container = root.current;
+    if (!viewport || !container) return;
+    const update = () => {
+      const inset = viewport.scale === 1
+        ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+        : 0;
+      container.style.setProperty("--keyboard-inset", `${Math.round(inset)}px`);
+      container.style.setProperty("--answer-height", inset > 0 ? `${Math.floor(viewport.height)}px` : "100dvh");
+    };
+    update();
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+    };
+  }, [pathname]);
 
   if (pathname?.startsWith("/time-card")) return null;
 
@@ -156,9 +179,9 @@ export default function SiteAnswers() {
     </button>
   );
 
-  return <div className="site-answers">
+  return <div ref={root} className="site-answers">
     <div className="site-answers-space" aria-hidden="true" />
-    <div className="site-answers-launcher">
+    <div className="site-answers-launcher" role="search" aria-label="Ask Relief Plus">
       {turns.length === 0 && suggestion}
       <div id="search-guidance" className="site-answers-guidance" aria-live="polite" aria-atomic="true">
         {hasQuestion && turns.length === 0 && <>{emergencyReminder} Leave out personal details.</>}
@@ -175,7 +198,7 @@ export default function SiteAnswers() {
           <h2 id="site-answers-title">Relief <span>+</span></h2>
           <button className="site-answers-close" type="button" aria-label="Close and clear search" onClick={() => dialog.current?.close()}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
         </header>
-        <div ref={content} className="site-answers-content" role="log" aria-live="polite" aria-busy={busy}>
+        <div ref={content} className="site-answers-content" role="log" aria-label="Questions and answers" tabIndex={0} aria-live="polite" aria-busy={busy}>
           {turns.map((turn, i) => <article className="site-answers-turn" key={i}>
             {turn.emergency ? (
               <div role="alert" className="site-answers-alert">

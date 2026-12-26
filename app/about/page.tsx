@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
-import SiteFooter from "@/app/components/SiteFooter";
-import SiteHeader from "@/app/components/SiteHeader";
+import PublicPage from "@/app/components/PublicPage";
 import { createBreadcrumbStructuredData, createPageMetadata } from "@/lib/seo";
 
 const path = "/about" as const;
@@ -16,9 +15,8 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#12233f]">
+    <PublicPage currentPath={path}>
       <JsonLd data={createBreadcrumbStructuredData(path, "About Relief Plus")} />
-      <SiteHeader currentPath={path} />
 
       <section className="px-6 py-16 lg:px-8 lg:py-24"><div className="mx-auto max-w-7xl"><Breadcrumbs currentPage="About Relief Plus" /><div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr]"><div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.28em] text-[#82601f]">About Relief Plus</p><h1 className="mt-6 font-serif text-5xl leading-[1.04] tracking-[-.035em] sm:text-6xl lg:text-7xl">Care Is Better When the Person Comes First</h1><p className="mt-8 max-w-2xl text-lg leading-8 text-[#12233f]/72">You deserve time to explain what hurts, an examination that takes your concerns seriously, and a clear explanation of your options.</p><p className="mt-5 max-w-2xl text-lg leading-8 text-[#12233f]/72">Chiropractic care is central to Relief Plus. Physical therapy and selected medical or regenerative services offer other options when they fit your needs. The clinicians have distinct roles, and not every patient sees every provider.</p></div><figure className="overflow-hidden rounded-[2rem] border border-[#12233f]/10"><div className="relative aspect-[4/5]"><Image src="/shawn-d-johnston-dc-relief-plus.webp" alt="Shawn D. Johnston, D.C., founder and chiropractor at Relief Plus" fill priority sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover object-top" /></div><figcaption className="bg-[#153e35] px-7 py-5 text-sm leading-6 text-white/72">Individualized care begins with listening, examination, and a clear explanation of reasonable options.</figcaption></figure></div></div></section>
 
@@ -31,7 +29,6 @@ export default function AboutPage() {
       <section className="bg-[#153e35] px-6 py-20 text-white lg:px-8 lg:py-24"><div className="mx-auto max-w-7xl text-center"><p className="text-xs font-semibold uppercase tracking-[.25em] text-[#d5b765]">One Clinical Team</p><h2 className="mt-5 font-serif text-4xl sm:text-5xl">Three Perspectives. One Patient.</h2><p className="mx-auto mt-7 max-w-3xl text-lg leading-8 text-white/72">Your plan may involve one clinician or several working together. Each should have a clear role based on your symptoms, examination, and goals.</p><div className="mx-auto mt-10 grid max-w-5xl gap-4 text-left md:grid-cols-3"><article className="rounded-2xl border border-white/12 bg-white/5 p-6"><h3 className="font-serif text-2xl">Dr. Johnston</h3><p className="mt-3 text-sm leading-6 text-white/68">Chiropractic and musculoskeletal evaluation, movement and mechanical function, and appropriate conservative care.</p></article><article className="rounded-2xl border border-white/12 bg-white/5 p-6"><h3 className="font-serif text-2xl">Jeanne Saucier, PT</h3><p className="mt-3 text-sm leading-6 text-white/68">Rehabilitation, progressive loading, strength, mobility, endurance, and restoring meaningful function.</p></article><article className="rounded-2xl border border-white/12 bg-white/5 p-6"><h3 className="font-serif text-2xl">Dr. Reed</h3><p className="mt-3 text-sm leading-6 text-white/68">Physician oversight of the regenerative medicine program and appropriate medical decision-making.</p></article></div><div className="mx-auto mt-8 grid max-w-4xl gap-4 text-left sm:grid-cols-3"><div className="rounded-2xl border border-white/12 bg-white/5 p-6"><p className="font-serif text-2xl">Understand the problem.</p></div><div className="rounded-2xl border border-white/12 bg-white/5 p-6"><p className="font-serif text-2xl">Choose the appropriate care.</p></div><div className="rounded-2xl border border-white/12 bg-white/5 p-6"><p className="font-serif text-2xl">Help the patient move forward.</p></div></div><div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row"><Link href="/clinical-standards-editorial-review" className="rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f]">Clinical Standards & Editorial Review</Link><Link href="/team" className="rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white">View the Team</Link></div></div></section>
 
       <section className="px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl rounded-[2rem] bg-[#12233f] px-8 py-14 text-white sm:px-12 lg:flex lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[.25em] text-[#d5b765]">Contact Relief Plus</p><h2 className="mt-4 font-serif text-4xl sm:text-5xl">Start With an Evaluation</h2><p className="mt-5 text-lg leading-8 text-white/70">If pain, an injury, or a movement problem is interfering with work, training, family activity, or daily life, the first step is understanding what is going on.</p></div><a href="tel:+13375654200" className="mt-8 inline-block rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f] lg:mt-0">Call (337) 565-4200</a></div></section>
-      <SiteFooter />
-    </main>
+    </PublicPage>
   );
 }

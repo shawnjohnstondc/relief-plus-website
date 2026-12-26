@@ -8,29 +8,33 @@ const legacyContinuityPaths = [
   "/blog/team",
 ] as const;
 
-// Keep Next.js hydration and inline styles working without turning cached
-// pages into dynamic pages. Production does not allow eval or off-site scripts.
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "frame-src 'none'",
-  "form-action 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "connect-src 'self'",
-].join("; ");
+function browserSecurityHeaders(scope: "public" | "staff") {
+  const isPublic = scope === "public";
+  const contentSecurityPolicy = [
+    "default-src 'self'",
+    isPublic ? "base-uri 'none'" : "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "frame-src 'none'",
+    "form-action 'self'",
+    // Cached Next.js pages use inline hydration scripts. Public pages can
+    // independently block inline HTML event handlers such as onclick.
+    `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+    ...(isPublic ? ["script-src-attr 'none'"] : []),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+  ].join("; ");
 
-const browserSecurityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-];
+  return [
+    { key: "Content-Security-Policy", value: contentSecurityPolicy },
+    { key: "X-Frame-Options", value: "DENY" },
+    { key: "X-Content-Type-Options", value: "nosniff" },
+    { key: "Referrer-Policy", value: isPublic ? "strict-origin-when-cross-origin" : "same-origin" },
+    { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  ];
+}
 
 function configuredLegacyPublicOrigin() {
   const value = process.env.LEGACY_PUBLIC_ORIGIN;
@@ -52,10 +56,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // The isolated dashboard route already supplies its own CSP and
-        // privacy headers; do not layer a second policy over its response.
-        source: "/((?!dashboard(?:/|$)).*)",
-        headers: browserSecurityHeaders,
+        // Dashboard supplies its own policy. Time cards retain the staff policy below.
+        source: "/((?!(?:dashboard|time-card)(?:/|$)).*)",
+        headers: browserSecurityHeaders("public"),
       },
       // Legacy continuity pages can come from an external origin with their
       // own assets. Keep framing/plugins blocked without changing asset loads.
@@ -70,9 +73,9 @@ const nextConfig: NextConfig = {
       {
         source: "/time-card/:path*",
         headers: [
+          ...browserSecurityHeaders("staff"),
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
-          { key: "Referrer-Policy", value: "same-origin" },
         ],
       },
     ];

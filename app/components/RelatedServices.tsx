@@ -21,7 +21,7 @@ export default function RelatedServices({ services }: RelatedServicesProps) {
           <p className="mt-4 leading-7 text-[#12233f]/65">
             {service.description}
           </p>
-          <p className="mt-8 text-sm font-semibold transition group-hover:text-[#9a7428]">
+          <p className="mt-8 text-sm font-semibold transition group-hover:text-[#82601f]">
             Learn more →
           </p>
         </Link>

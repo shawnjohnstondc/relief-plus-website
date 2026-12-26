@@ -28,7 +28,7 @@
   .contents { padding-top: 2.4rem; }
 }
 @media print {
-  .page > :not(article), .document nav, .page ~ :global(.site-answers) { display: none !important; }
+  .page > :not(main), .document nav, .page ~ :global(.site-answers) { display: none !important; }
   .page, .document, .body, .body section { padding: 0; border: 0; background: white; }
   .document, .document * { color: black !important; }
   .document h1 { font-size: 20pt; margin: 8pt 0; }

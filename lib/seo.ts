@@ -1,3 +1,4 @@
+import { clinicMap } from "./clinic-maps";
 import { articleImage } from "./article-images";
 import type { Metadata } from "next";
 
@@ -220,6 +221,7 @@ export const medicalBusinessJsonLd: Record<string, unknown> = {
   faxNumber: siteConfig.faxNumber,
   image: defaultSocialImage.url,
   address: { "@type": "PostalAddress", ...siteConfig.address },
+  hasMap: clinicMap,
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Wednesday"], opens: "07:00", closes: "16:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Tuesday", "Thursday"], opens: "08:30", closes: "16:00" },
@@ -368,12 +370,14 @@ export function createProviderProfileStructuredData({
 
 type ServiceStructuredDataInput = {
   name: string;
+  breadcrumbLabel?: string;
   description: string;
   path: `/${string}`;
 };
 
 export function createServiceStructuredData({
   name,
+  breadcrumbLabel = name,
   description,
   path,
 }: ServiceStructuredDataInput): Record<string, unknown> {
@@ -410,7 +414,7 @@ export function createServiceStructuredData({
           {
             "@type": "ListItem",
             position: 2,
-            name,
+            name: breadcrumbLabel,
             item: pageUrl,
           },
         ],
