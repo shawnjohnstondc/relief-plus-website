@@ -372,6 +372,7 @@ export function createProviderProfileStructuredData({
 type ServiceStructuredDataInput = {
   name: string;
   breadcrumbLabel?: string;
+  parent?: { href: `/${string}`; name: string };
   description: string;
   path: `/${string}`;
 };
@@ -379,6 +380,7 @@ type ServiceStructuredDataInput = {
 export function createServiceStructuredData({
   name,
   breadcrumbLabel = name,
+  parent,
   description,
   path,
 }: ServiceStructuredDataInput): Record<string, unknown> {
@@ -412,9 +414,15 @@ export function createServiceStructuredData({
             name: "Home",
             item: absoluteUrl("/"),
           },
-          {
+          ...(parent ? [{
             "@type": "ListItem",
             position: 2,
+            name: parent.name,
+            item: absoluteUrl(parent.href),
+          }] : []),
+          {
+            "@type": "ListItem",
+            position: parent ? 3 : 2,
             name: breadcrumbLabel,
             item: pageUrl,
           },

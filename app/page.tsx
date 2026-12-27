@@ -255,6 +255,12 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <Link
+            href="/services"
+            className="mt-6 inline-flex min-h-11 items-center text-base font-semibold text-[#12233f] underline decoration-[#b08d3b] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            View all treatments and services <span aria-hidden="true" className="ml-2">→</span>
+          </Link>
         </div>
       </section>
 

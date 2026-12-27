@@ -13,6 +13,7 @@ type ContentItem = {
 
 type FaqItem = {
   question: string;
+  searchAliases?: string[];
   answer: string;
 };
 
@@ -38,6 +39,8 @@ export type PillarPageData = {
   heroPoints: string[];
   overviewTitle: string;
   overviewParagraphs: string[];
+  /** Standalone definition for the FAQ when the page opens with a patient example. */
+  definitionParagraphs?: string[];
   serviceTitle: string;
   serviceSteps: ContentItem[];
   whoTitle: string;
@@ -81,13 +84,13 @@ export const chiropracticPage: PillarPageData = {
   bookingGuidance: chiropracticReferralGuidance,
   path: "/chiropractic-adjustments-lafayette",
   breadcrumbLabel: "Chiropractic Adjustments",
-  eyebrow: "Chiropractic Care in Lafayette, Louisiana",
-  h1: "Chiropractic care to help you move more comfortably.",
+  eyebrow: "Shawn D. Johnston, D.C.",
+  h1: "Chiropractic adjustments in Lafayette, LA",
   seoTitle: "Chiropractic Adjustments in Lafayette, LA",
   seoDescription:
-    "Chiropractic adjustments in Lafayette, LA at Relief Plus, with individualized musculoskeletal care for movement, joint function, and recovery.",
+    "Back or neck pain? Learn how Dr. Shawn Johnston examines you at Relief Plus in Lafayette, LA, when he may suggest an adjustment and what else you can try.",
   heroDescription:
-    "If back or neck pain is limiting your day, Dr. Shawn D. Johnston, D.C., begins with your symptoms, health history, and an examination. He explains whether chiropractic care fits, what other options may help, and when a referral is needed.",
+    "Dr. Johnston asks about your back or neck pain, checks how you move and explains your options before you decide on an adjustment.",
   heroPoints: [
     "Musculoskeletal examination before treatment decisions",
     "Specific care selected for the individual patient",
@@ -190,55 +193,60 @@ export const physicalTherapyPage: PillarPageData = {
   bookingGuidance: patientPhysicalTherapyReferralGuidance,
   path: "/physical-therapy-lafayette",
   breadcrumbLabel: "Physical Therapy",
-  eyebrow: "Physical Therapy in Lafayette, Louisiana",
-  h1: "Physical therapy for the movements you want back.",
+  eyebrow: "Jeanne Saucier, PT",
+  h1: "Physical therapy in Lafayette, LA",
   seoTitle: "Physical Therapy in Lafayette, LA",
   seoDescription:
-    "Physical therapy in Lafayette, LA at Relief Plus, with individualized rehabilitation for mobility, strength, function, and musculoskeletal recovery.",
+    "See Jeanne Saucier, PT, in Lafayette, LA for back, neck, shoulder or knee pain and sports injuries. Learn what to expect and when you need a referral.",
   heroDescription:
-    "Whether you want to climb stairs, return to work, or enjoy exercise again, physical therapy starts with what is difficult for you. Jeanne Saucier, PT, guides rehabilitation that builds movement, strength, and confidence at a pace your symptoms allow.",
+    "Does your knee hurt on stairs, or does shoulder pain make it hard to reach overhead? At Relief Plus, Jeanne Saucier, PT, starts with the activity you want to get back to and builds a plan around it.",
   heroPoints: [
-    "Evaluation of mobility, strength, control, and function",
-    "Exercise and progression matched to individual goals",
-    "Coordination with other care when clinically appropriate",
+    "Bring an example of a movement that bothers you.",
+    "Ask which exercises you can practice at home.",
+    "Decide with Jeanne how you’ll measure progress.",
   ],
   featureImage: {
     src: "/physical-therapy-reformer-relief-plus.png",
     alt: "Patient performing a controlled reformer exercise at Relief Plus",
     caption: "Rehabilitation can progress mobility, strength, control, and confidence around the activities that matter.",
   },
-  overviewTitle: "Recovery requires a plan that can progress with you.",
-  overviewParagraphs: [
+  overviewTitle: "How can physical therapy help with back or neck pain?",
+  definitionParagraphs: [
     "Physical therapy starts with a practical question: what do you want to do that is difficult right now? Your assessment may look at movement, strength, balance, and endurance to find a useful starting point.",
     "Your plan may include guided exercises, movement practice, education, and hands-on care. We adjust the challenge as your strength, comfort, and confidence change.",
   ],
-  serviceTitle: "What physical therapy involves.",
+  overviewParagraphs: [
+    "If your back starts hurting halfway through a drive, tell Jeanne how long you can sit and whether a break helps. If turning your head hurts, describe when you notice it most, such as checking your blind spot.",
+    "Jeanne can check how you move, test your strength and help you find a starting point for exercise. You can track changes in everyday terms, like how far you can travel before you need to stop.",
+  ],
+  serviceTitle: "What happens at your first physical therapy visit?",
   serviceSteps: [
     {
-      title: "Functional evaluation",
-      description: "The initial assessment considers movement, mobility, strength, symptoms, activity demands, and the goals that will guide rehabilitation.",
+      title: "Talk through your goals",
+      description: "Tell Jeanne when the problem started, what makes it better or worse and which tasks you miss most at home, at work or in your sport.",
     },
     {
-      title: "Guided rehabilitation",
-      description: "Treatment may include therapeutic exercise, movement retraining, hands-on care, and practical strategies selected for the individual.",
+      title: "Check your movement",
+      description: "Depending on your symptoms, Jeanne may check your balance, strength and range of motion or watch how you walk, reach or get up from a chair.",
     },
     {
-      title: "Measured progression",
-      description: "Exercises and activities are adjusted over time to build capacity and support a safe, useful return to daily life, work, or recreation.",
+      title: "Make a plan together",
+      description: "Your plan may include guided exercises, hands-on care and activities to practice between visits. Ask what to do if a movement hurts.",
     },
   ],
-  whoTitle: "Who may benefit from a rehabilitation evaluation?",
+  whoTitle: "When should you ask about physical therapy?",
   whoDescription:
-    "Physical therapy may be appropriate for pain, weakness, mobility loss, injury recovery, or difficulty returning to an important activity. The evaluation helps establish realistic priorities and progression.",
+    "An evaluation can help you understand what is limiting a movement and which activities to work on first. Here are a few examples you can bring up when you call.",
   considerations: [
-    { title: "Mobility limitations", description: "Restricted motion that affects daily tasks or activity." },
-    { title: "Strength or control deficits", description: "Reduced capacity, stability, or confidence with movement." },
-    { title: "Injury recovery", description: "A structured progression following a musculoskeletal injury." },
-    { title: "Return to activity", description: "Preparation for work, recreation, exercise, or everyday demands." },
+    { title: "Shoulder pain", description: "You have trouble washing your hair or lifting a plate into a cabinet." },
+    { title: "Knee or hip pain", description: "You avoid stairs or need help getting out of a low chair." },
+    { title: "Sports injuries", description: "Walking feels comfortable again, but you’re unsure when to try running or changing direction." },
+    { title: "Work injuries", description: "You can lift a light bag at home but struggle with the repeated lifting your job requires." },
   ],
   conditionsDescription:
-    "Physical therapy may be included in care for these concerns when the evaluation identifies rehabilitation needs. The plan and progression vary for every patient.",
+    "Choose the problem closest to yours to learn what an evaluation may involve and when to seek medical care.",
   conditions: [
+    { title: "Sports Injuries", href: "/sports-injuries-lafayette" },
     { title: "Shoulder Pain", href: "/shoulder-pain-lafayette" },
     { title: "Knee Pain", href: "/knee-pain-lafayette" },
     { title: "Hip Pain", href: "/hip-pain-lafayette" },
@@ -249,7 +257,7 @@ export const physicalTherapyPage: PillarPageData = {
     { title: "Car Accident Injuries", href: "/car-accident-injuries-lafayette" },
   ],
   approachDescription:
-    "Physical therapy may stand alone or work alongside chiropractic care when joint motion, strength, movement control, and activity tolerance all need attention. Advanced regenerative options remain a separate consideration based on clinical appropriateness.",
+    "You can see Jeanne for physical therapy on its own. If another type of care might help, you can discuss why, what it involves and whether you want to include it.",
   relatedServices: [
     { title: "Leg pain when walking that eases with sitting", href: "/blog/leg-pain-walking-spinal-stenosis", description: "How posture and rest can help you describe symptoms, and when circulation needs checking." },
     { title: "Achilles Pain: What to Do Next", href: "/blog/achilles-pain-back-of-heel", description: "Understand heel-pain warning signs and how assessment guides tendon rehabilitation." },
@@ -281,35 +289,53 @@ export const physicalTherapyPage: PillarPageData = {
   ],
   faqs: [
     { question: "Should I keep doing a PT exercise if it hurts?", answer: exerciseResponseAnswer },
+    {
+      question: "Can a physical therapist check my balance?",
+      searchAliases: ["balance tests", "balance testing", "do you do balance tests", "balance tests in Lafayette", "can PT check my balance"],
+      answer: "Yes. Tell Jeanne if you feel unsteady when you turn, walk or get up from a chair. During a physical therapy evaluation, she may watch you do those movements and check your strength and balance. Sudden loss of balance or sudden trouble walking can be a sign of stroke. Call 911 right away if that happens.",
+    },
     { question: "Do I need a referral for physical therapy?", answer: patientPhysicalTherapyReferralGuidance },
     {
-      question: "What happens during a physical therapy evaluation?",
-      answer: "The evaluation considers symptoms, movement, mobility, strength, activity demands, and personal goals. Those findings guide the initial rehabilitation plan.",
+      question: "What should I bring to my first PT appointment?",
+      answer: "Bring a list of medicines and any referral or instructions you received. Wear clothes you can move in. It helps to write down when symptoms started and one activity you want to work on.",
     },
     {
-      question: "Will the program change over time?",
-      answer: "Usually. Rehabilitation should progress in response to tolerance, function, goals, and clinical findings rather than remain the same throughout care.",
+      question: "How much will a physical therapy evaluation cost?",
+      answer: "Call 337-565-4200 and ask for an estimate for a physical therapy evaluation. Tell us whether you plan to use insurance or pay directly so we can explain what is included and what you may owe.",
     },
     {
       question: "Can physical therapy and chiropractic be used together?",
       answer: "They can be coordinated when appropriate. The decision depends on the condition, examination findings, response to care, and the needs of the individual patient.",
     },
   ],
-  ctaTitle: "Build a practical path back to function.",
+  ctaTitle: "Schedule a physical therapy evaluation.",
   ctaDescription:
-    "Call Relief Plus to discuss a physical therapy evaluation in Lafayette and an individualized approach to movement and recovery.",
+    "Call our Lafayette clinic and tell us what you’re having trouble doing. We can help you check referral requirements and plan your first visit.",
+  pageSources: [{
+    label: "Preparing for Your Visit with a Physical Therapist",
+    href: "https://www.choosept.com/why-physical-therapy/prepare",
+    note: "The American Physical Therapy Association explains what to bring and what your therapist may check at the first visit.",
+  }, {
+    label: "Physical Therapy Guide to Balance Problems",
+    href: "https://www.choosept.com/guide/physical-therapy-guide-balance-problems",
+    note: "Learn how physical therapists check balance and plan care around everyday activities.",
+  }, {
+    label: "Signs and Symptoms of Stroke",
+    href: "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+    note: "The CDC lists sudden problems with walking or balance among the warning signs of a stroke.",
+  }],
 };
 
 export const regenerativePage: PillarPageData = {
   path: "/regenerative-cellular-therapy-lafayette",
   breadcrumbLabel: "Regenerative Cellular Therapy",
-  eyebrow: "Regenerative Medicine in Lafayette, Louisiana",
-  h1: "Regenerative medicine: understand the option before you decide.",
+  eyebrow: "Medical oversight",
+  h1: "Regenerative medicine in Lafayette, LA",
   seoTitle: "Regenerative Cellular Therapy in Lafayette, LA",
   seoDescription:
-    "Regenerative cellular therapy in Lafayette, LA at Relief Plus, with advanced options considered through examination, goals, and clinical appropriateness.",
+    "Considering a regenerative treatment in Lafayette, LA? Compare PRP and cellular therapies, what the evidence shows, risks and alternatives to discuss.",
   heroDescription:
-    "If pain continues despite earlier care, you may have questions about regenerative treatments. At Relief Plus, this program has medical oversight from Ashton Reed, MD. We discuss the exact treatment, evidence, risks, and alternatives in relation to your condition.",
+    "Ashton Reed, MD, oversees this care. Ask what an injection contains, what evidence supports it for your condition and what risks it carries.",
   heroPoints: [
     "Advanced options evaluated for a defined musculoskeletal need",
     "Evidence and product details translated into a clear patient discussion",

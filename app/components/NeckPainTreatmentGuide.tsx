@@ -12,6 +12,8 @@ const options = [
   },
   {
     title: "Dry needling or Class IV laser",
+    href: "/class-iv-laser-therapy-lafayette",
+    label: "What happens during laser therapy",
     text: "These may be discussed as supporting options when muscle-related symptoms make it hard to move comfortably. They don’t replace exercise or treat a disc or irritated nerve directly.",
   },
   {
@@ -20,6 +22,8 @@ const options = [
   },
   {
     title: "Shockwave therapy",
+    href: "/shockwave-therapy-lafayette",
+    label: "How shockwave therapy works",
     text: "Shockwave has been studied for some types of upper-trap muscle pain. The evidence is limited, and we don’t present it as treatment for a pinched nerve or neck disc problem.",
   },
   {
@@ -35,10 +39,15 @@ export default function NeckPainTreatmentGuide() {
         <h2 id={guideHeading} className="scroll-mt-28 font-serif text-3xl tracking-tight sm:text-4xl">How do we decide what to try for your neck pain?</h2>
         <p className="mt-4 max-w-3xl leading-7 text-[#12233f]/80">You don’t have to pick a treatment before you call. We’ll ask what’s hard to do, see how your neck moves, and check for signs that an arm symptom may involve a nerve. Then we’ll explain what we’d start with and why.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {options.map(({ title, text }) => (
+          {options.map(({ title, text, href, label }) => (
             <div key={title} className="rounded-2xl border border-[#12233f]/10 bg-white p-5">
               <h3 className="font-semibold">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#12233f]/80">{text}</p>
+              {href && (
+                <Link href={href} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+                  {label}
+                </Link>
+              )}
             </div>
           ))}
         </div>

@@ -28,7 +28,7 @@ export default function NewPatientsPage() {
         <header className="mt-8 max-w-2xl sm:mt-12">
           <h1 className="font-serif text-4xl leading-tight tracking-tight sm:text-6xl">New Patients: Start Here</h1>
           <p className="mt-4 text-base leading-7 text-[#12233f]/80 sm:text-lg">
-            Not sure whether you need chiropractic care or physical therapy? You don’t have to decide before you call. Tell us what’s getting in your way, and we’ll help you figure out where to start.
+            Not sure whether you need chiropractic care or <Link href="/physical-therapy-lafayette" className={textLink}>physical therapy</Link>? You don’t have to decide before you call. Tell us what’s getting in your way, and we’ll help you figure out where to start.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href="tel:+13375654200" className={callButton}>Call to schedule: 337-565-4200</a>

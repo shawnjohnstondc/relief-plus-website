@@ -62,7 +62,10 @@ describe('patient search phrasing', () => {
     expect(searchSite(index, q)[0]?.heading).toBe('What is dry needling?');
   });
   it('keeps pricing and aftercare separate from general dry needling questions', () => {
-    expect(searchSite(index, 'dryneedling cost')[0]?.heading).toBe('How much does a visit cost?');
+    const price = searchSite(index, 'dryneedling cost')[0];
+    expect(price?.heading).toBe('How much does dry needling cost at Relief Plus?');
+    expect(price?.text).toContain('separate charge');
+    expect(price?.text).toContain('337-565-4200');
     expect(searchSite(index, 'dryneedling aftercare')[0]?.heading).toBe('What should I watch for after dry needling?');
   });
   it.each(['disc injury', 'Disc injuries', 'disk injury', 'disc injruy', 'disc injury symptoms', 'What is a disc injury?'])(

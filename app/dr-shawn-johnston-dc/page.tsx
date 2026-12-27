@@ -105,6 +105,9 @@ export default function DrShawnJohnstonPage() {
         related={[
           { title: "About Relief Plus", description: "Learn how the clinic’s complementary disciplines fit together.", href: "/about" },
           { title: "Chiropractic", description: "Explore individualized chiropractic and musculoskeletal care.", href: "/chiropractic-adjustments-lafayette" },
+          { title: "Dry Needling", description: "Learn how Dr. Johnston evaluates muscle pain and what to expect before and after dry needling.", href: "/dry-needling-lafayette" },
+          { title: "Class IV Laser Therapy", description: "See what a laser session feels like and why both you and Dr. Johnston wear protective eyewear.", href: "/class-iv-laser-therapy-lafayette" },
+          { title: "Spinal Decompression", description: "Learn how a traction table works and what to ask about the evidence for back and leg pain.", href: "/spinal-decompression-lafayette" },
           { title: "Physical Therapy", description: "See how rehabilitation may support strength, movement, and function.", href: "/physical-therapy-lafayette" },
           { title: "Sports Injuries", description: "Review diagnosis-led care and return-to-sport planning.", href: "/sports-injuries-lafayette" },
           { title: "Work Injuries", description: "Learn about evaluation and functional return-to-work care.", href: "/work-injury-lafayette" },

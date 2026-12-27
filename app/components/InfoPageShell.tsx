@@ -4,6 +4,7 @@ import Breadcrumbs from "./Breadcrumbs";
 import PublicPage from "./PublicPage";
 
 export type InfoSection = {
+  jumpLink?: { id: string; label: string };
   eyebrow: string;
   title: string;
   paragraphs?: string[];
@@ -23,17 +24,29 @@ type InfoPageShellProps = {
 };
 
 export default function InfoPageShell({ path, breadcrumbLabel, eyebrow, title, description, heroPoints, sections, cta, children }: InfoPageShellProps) {
+  const hasJumpLinks = sections.some(section => section.jumpLink);
   return (
     <PublicPage currentPath={path}>
-      <section className="px-6 py-16 lg:px-8 lg:py-20">
+      <section className={`px-6 lg:px-8 ${hasJumpLinks ? "py-6 lg:py-12" : "py-16 lg:py-20"}`}>
         <div className="mx-auto max-w-7xl">
           <Breadcrumbs currentPage={breadcrumbLabel} />
-          <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div className={`grid lg:grid-cols-[1.1fr_.9fr] lg:items-center ${hasJumpLinks ? "mt-6 gap-6 lg:gap-12" : "mt-12 gap-12"}`}>
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[.28em] text-[#82601f]">{eyebrow}</p>
-              <h1 className="mt-6 font-serif text-5xl leading-[1.04] tracking-[-.035em] sm:text-6xl lg:text-7xl">{title}</h1>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-[#12233f]/70">{description}</p>
+              <h1 className={`font-serif leading-[1.04] tracking-[-.035em] sm:text-6xl lg:text-7xl ${hasJumpLinks ? "mt-3 text-balance text-4xl" : "mt-6 text-5xl"}`}>{title}</h1>
+              <p className={`max-w-2xl text-[#12233f]/70 ${hasJumpLinks ? "mt-4 leading-6 sm:text-lg sm:leading-8" : "mt-8 text-lg leading-8"}`}>{description}</p>
             </div>
+            {hasJumpLinks && (
+              <nav aria-label="On this page" className="rounded-[2rem] bg-[#153e35] px-7 py-6 text-white sm:p-9">
+                <h2 className="mb-3 font-serif text-3xl">Find a service</h2>
+                {sections.map(({ jumpLink }) => jumpLink && (
+                  <a key={jumpLink.id} href={`#${jumpLink.id}`}
+                    className="flex min-h-12 items-center justify-between gap-4 border-t border-white/20 py-3 text-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    {jumpLink.label} <span aria-hidden="true" className="text-[#ecd69c]">↓</span>
+                  </a>
+                ))}
+              </nav>
+            )}
             {heroPoints && <aside className="rounded-[2rem] bg-[#153e35] p-8 text-white sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[.25em] text-[#d5b765]">Relief Plus</p>
               <h2 className="mt-5 font-serif text-3xl leading-tight">Care organized around what you need.</h2>
@@ -43,7 +56,7 @@ export default function InfoPageShell({ path, breadcrumbLabel, eyebrow, title, d
         </div>
       </section>
       {sections.map((section, index) => (
-        <section key={section.title} className={`px-6 py-20 lg:px-8 lg:py-24 ${index % 3 === 0 ? "bg-[#12233f] text-white" : index % 3 === 1 ? "bg-[#e8e5dc]" : "bg-[#f7f5ef]"}`}>
+        <section key={section.title} id={section.jumpLink?.id} className={`${section.jumpLink ? "scroll-mt-16 " : ""}px-6 py-20 lg:px-8 lg:py-24 ${index % 3 === 0 ? "bg-[#12233f] text-white" : index % 3 === 1 ? "bg-[#e8e5dc]" : "bg-[#f7f5ef]"}`}>
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.75fr_1.25fr]">
             <div><p className={`text-xs font-semibold uppercase tracking-[.25em] ${index % 3 === 0 ? "text-[#d5b765]" : "text-[#82601f]"}`}>{section.eyebrow}</p><h2 className="mt-5 font-serif text-4xl tracking-tight sm:text-5xl">{section.title}</h2></div>
             <div>

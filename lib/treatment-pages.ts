@@ -4,13 +4,13 @@ import type { PillarPageData } from "./pillar-pages";
 export const prpPage: PillarPageData = {
   path: "/prp-therapy-lafayette",
   breadcrumbLabel: "PRP Therapy",
-  eyebrow: "PRP Therapy in Lafayette, Louisiana",
-  h1: "PRP therapy: what to know before an injection.",
+  eyebrow: "Before an injection",
+  h1: "PRP therapy in Lafayette, LA",
   seoTitle: "PRP Therapy in Lafayette, LA",
   seoDescription:
-    "PRP therapy in Lafayette, LA at Relief Plus, with candidacy based on examination, diagnosis, goals, and clinical appropriateness.",
+    "Considering platelet-rich plasma (PRP) for joint or tendon pain in Lafayette, LA? Learn how PRP is prepared, why results vary and what risks to discuss.",
   heroDescription:
-    "Platelet-rich plasma (PRP) is prepared from a sample of your own blood and injected into a selected area. It may be considered for some joint or tendon problems, but benefit is uncertain and depends on the condition. An assessment comes first.",
+    "Platelet-rich plasma (PRP) is made from your own blood. Before deciding on an injection, ask how much it might help your particular joint or tendon problem. Results vary.",
   heroPoints: [
     "Prepared from the patient’s own blood",
     "Growing research base for selected diagnoses, especially knee osteoarthritis",
@@ -97,13 +97,13 @@ export const prpPage: PillarPageData = {
 export const ozonePage: PillarPageData = {
   path: "/ozone-injection-therapy-lafayette",
   breadcrumbLabel: "Ozone Injection Therapy",
-  eyebrow: "Ozone Injection Therapy in Lafayette, Louisiana",
-  h1: "Ozone injections: possible benefits, limits, and choices.",
+  eyebrow: "Evidence and safety",
+  h1: "Ozone injections in Lafayette, LA",
   seoTitle: "Ozone Injection Therapy in Lafayette, LA",
   seoDescription:
-    "Ozone injection therapy in Lafayette, LA at Relief Plus, considered individually for selected joint, muscle, tendon, and trigger-point concerns.",
+    "Considering ozone injections in Lafayette, LA? Learn what the research on knee arthritis can tell you, where evidence is limited and what risks to discuss.",
   heroDescription:
-    "Ozone therapy places an oxygen-ozone mixture into a selected treatment area. Some knee osteoarthritis studies report short-term pain and function benefits, but the evidence has limits. We discuss the target, risks, and alternatives before considering treatment.",
+    "An ozone injection uses a mixture of oxygen and ozone. Evidence is limited. Ask what the research shows for your condition, what the risks are and what other options you have.",
   heroPoints: [
     "A non-surgical option with growing clinical interest",
     "Diagnosis-specific selection and transparent evidence review",
@@ -197,13 +197,13 @@ export const ozonePage: PillarPageData = {
 export const triggerPointPage: PillarPageData = {
   path: "/trigger-point-injections-lafayette",
   breadcrumbLabel: "Trigger Point Injections",
-  eyebrow: "Trigger Point Injections in Lafayette, Louisiana",
-  h1: "Trigger-point injections for selected muscle pain.",
+  eyebrow: "Muscle pain",
+  h1: "Trigger point injections in Lafayette, LA",
   seoTitle: "Trigger Point Injections in Lafayette, LA",
   seoDescription:
-    "Trigger point injections in Lafayette, LA at Relief Plus, considered for selected localized muscle pain, tightness, and movement limitations.",
+    "Compare trigger point injections and dry needling in Lafayette, LA. Learn what a muscle exam involves and what to watch for after an injection.",
   heroDescription:
-    "A sensitive area in a muscle can contribute to pain nearby or elsewhere. A trigger-point injection places medication into a selected muscle area. We first assess whether muscle pain explains your symptoms and whether another option would fit better.",
+    "A trigger point injection delivers medicine into a tender area of a muscle. Your clinician examines you and discusses alternatives first.",
   heroPoints: [
     "Focused evaluation of the painful muscular area",
     "Use based on clinical findings rather than symptoms alone",
@@ -294,44 +294,48 @@ export const triggerPointPage: PillarPageData = {
 export const dryNeedlingPage: PillarPageData = {
   path: "/dry-needling-lafayette",
   breadcrumbLabel: "Dry Needling",
-  eyebrow: "Dry Needling in Lafayette, Louisiana",
-  h1: "Dry needling: a possible step toward easier movement.",
+  eyebrow: "Shawn D. Johnston, D.C.",
+  h1: "Dry needling in Lafayette, LA",
   seoTitle: "Dry Needling in Lafayette, LA",
   seoDescription:
-    "Dry needling in Lafayette, LA at Relief Plus for selected muscular pain, trigger points, and movement restrictions within an individualized care plan.",
+    "Considering dry needling for muscle pain in Lafayette, LA? Learn how Dr. Shawn Johnston evaluates trigger points, what needling feels like and what to expect.",
   heroDescription:
-    "Dry needling uses a thin, solid needle in selected muscle or connective tissue; no medicine is injected. It may help some muscle-related symptoms. We assess the cause, discuss risks, and explain how it could fit with movement and exercise.",
+    "Does a tender spot in your neck or shoulder hurt when you turn or reach? At Relief Plus, Dr. Shawn Johnston checks whether a muscle is contributing to your pain before discussing dry needling with you.",
   heroPoints: [
-    "Targeted to clinically evaluated muscular findings",
-    "Often paired with movement or rehabilitation strategies",
-    "Selected according to tolerance, goals, and appropriateness",
+    "A thin, solid needle targets a sensitive area in a muscle.",
+    "No medicine is injected.",
+    "Some people get short-term pain relief. Your response can vary.",
   ],
   provider: {
     name: "Dr. Shawn Johnston",
     href: "/dr-shawn-johnston-dc",
-    description: "Shawn D. Johnston, D.C., provides dry needling within a musculoskeletal evaluation and movement-focused care plan. His provider page describes his owner-verified training and clinical interests.",
+    description: "Shawn D. Johnston, D.C., provides dry needling at Relief Plus in Lafayette. He trained in dry needling through the American Dry Needling Association.",
   },
   featureImage: {
     src: "/dry-needling-shoulder-relief-plus.png",
     alt: "Shawn D. Johnston, D.C., performing dry needling for a patient’s shoulder at Relief Plus",
     caption: "Dry needling may be considered for selected muscular pain and movement limitations after evaluation.",
   },
-  overviewTitle: "A focused technique can create a useful window for active recovery.",
-  overviewParagraphs: [
+  overviewTitle: "What is a trigger point?",
+  definitionParagraphs: [
     "Dry needling uses a thin, solid filament needle placed into selected muscular or connective-tissue areas identified during an examination. No medication is injected.",
     "Dry needling and acupuncture both use thin needles, but they are distinct practices with different evaluation frameworks, treatment goals, and professional contexts. Dry needling at Relief Plus is used as a musculoskeletal technique alongside movement-focused care when appropriate.",
   ],
-  serviceTitle: "What a dry needling visit may involve.",
+  overviewParagraphs: [
+    "A trigger point is a tender spot in a tight band of muscle. Pressing on it may bring on a familiar ache right there or in another area. For example, you might feel an ache near your shoulder when a nearby muscle is pressed.",
+    "Tenderness alone can’t tell you what’s causing your pain. Dr. Johnston also looks at how you move and when the pain occurs. You can discuss other options, including exercises, before deciding whether to try dry needling.",
+  ],
+  serviceTitle: "What happens at a dry needling appointment?",
   serviceSteps: [
     {
-      title: "Musculoskeletal evaluation",
-      description: "The clinician reviews symptoms, movement, muscle sensitivity, relevant history, and whether dry needling fits the presentation." },
+      title: "Describe the movement",
+      description: "Tell Dr. Johnston which activity brings on the pain. He’ll ask about your health history and medications, check your movement and discuss risks and alternatives." },
     {
-      title: "Targeted technique",
-      description: "If appropriate, thin needles are applied to selected areas. The number and location depend on the individual findings." },
+      title: "Know what you may feel",
+      description: "If dry needling is appropriate and you choose it, Dr. Johnston places a thin needle into the selected muscle. You may feel pressure, a brief ache or a twitch. You can ask to stop." },
     {
-      title: "Movement integration",
-      description: "Exercise, mobility work, physical therapy, or chiropractic care may follow to address function beyond the treated area." },
+      title: "Recheck the movement",
+      description: "You may try the same reach or turn again. Discuss what changed, what to watch for afterward and which movements to practice at home." },
   ],
   whoTitle: "When may dry needling be considered?",
   whoDescription:
@@ -354,7 +358,7 @@ export const dryNeedlingPage: PillarPageData = {
     { title: "Tendonitis", href: "/tendonitis-treatment-lafayette" },
   ],
   approachDescription:
-    "Dry needling may support either the chiropractic or physical therapy pillar when muscular pain and movement restriction are part of a broader plan. It is not a substitute for determining why the problem is present.",
+    "If dry needling makes it easier to move, you may be able to practice an exercise more comfortably. Depending on your goals, Dr. Johnston can discuss chiropractic care or coordinate with Jeanne Saucier, PT, for rehabilitation.",
   relatedServices: [
     {
       title: "Chiropractic Care",
@@ -363,7 +367,7 @@ export const dryNeedlingPage: PillarPageData = {
     },
     {
       title: "Physical Therapy",
-      description: "Progressive rehabilitation for mobility, strength, and function.",
+      description: "See how Jeanne Saucier, PT, evaluates your movement and helps you plan exercises for daily activities, work or sport.",
       href: "/physical-therapy-lafayette",
     },
     {
@@ -375,8 +379,13 @@ export const dryNeedlingPage: PillarPageData = {
   faqs: [
     { question: "What should I watch for after dry needling?", answer: dryNeedlingAftercareAnswer },
     {
+      question: "How much does dry needling cost at Relief Plus?",
+      searchAliases: ["Dry needling cost", "How much does dry needling cost?", "dry needling price"],
+      answer: "Call 337-565-4200 before your visit. Ask what the evaluation costs, whether dry needling would be a separate charge and what your insurance plan may cover.",
+    },
+    {
       question: "Is dry needling the same as acupuncture?",
-      answer: "No. Although both use thin needles, they are distinct practices with different assessment frameworks, treatment goals, and professional contexts.",
+      answer: "They are different techniques that both use thin needles. At Relief Plus, Dr. Johnston selects a muscle based on your symptoms and movement exam. You can ask him why he would target a particular spot.",
     },
     {
       question: "Does dry needling include an injection?",
@@ -399,24 +408,29 @@ export const dryNeedlingPage: PillarPageData = {
 export const laserPage: PillarPageData = {
   path: "/class-iv-laser-therapy-lafayette",
   breadcrumbLabel: "Class IV Laser Therapy",
-  eyebrow: "Class IV Laser Therapy in Lafayette, Louisiana",
-  h1: "Class IV laser therapy: light treatment with clear limits.",
+  eyebrow: "Shawn D. Johnston, D.C.",
+  h1: "Class IV laser therapy in Lafayette, LA",
   seoTitle: "Class IV Laser Therapy in Lafayette, LA",
   seoDescription:
-    "Class IV laser therapy in Lafayette, LA at Relief Plus, considered as a non-invasive option within individualized musculoskeletal care.",
+    "Considering Class IV laser therapy in Lafayette, LA? Learn what a session feels like, why you wear eye protection and what to ask about cost.",
   heroDescription:
-    "Laser therapy applies light from outside the body to a selected area. It may support care for some pain or soft-tissue problems, but results vary. We discuss why it may fit your condition, safety precautions, and how to judge its benefit.",
+    "Dr. Johnston moves a handheld laser over the treatment area. You may feel warmth or very little. You and your clinician wear protective eyewear.",
   heroPoints: [
-    "Non-invasive application to a clinically selected area",
-    "Used as a supporting modality rather than a guaranteed solution",
-    "Considered alongside movement and function when appropriate",
+    "Ask why your clinician would use a laser for your symptoms.",
+    "Ask what change you might notice and how to track it.",
+    "Results vary. Discuss whether you also need exercises.",
   ],
   featureImage: {
     src: "/class-iv-laser-therapy-relief-plus.png",
     alt: "Shawn D. Johnston, D.C., providing Class IV laser therapy to a patient’s upper shoulder and lower neck area",
     caption: "Both clinician and patient wear laser safety eyewear during treatment.",
   },
-  overviewTitle: "Photobiomodulation can help selected patients participate more comfortably in recovery.",
+  provider: {
+    name: "Dr. Shawn Johnston",
+    href: "/dr-shawn-johnston-dc",
+    description: "Shawn D. Johnston, D.C., trained in Class IV laser therapy through LightForce. Ask him how he would measure any change in your pain or movement.",
+  },
+  overviewTitle: "How does Class IV laser therapy work?",
   overviewParagraphs: [
     "Class IV laser therapy is a form of photobiomodulation, a term used for the application of specific wavelengths of light to tissue. The device is applied externally over a selected musculoskeletal area.",
     "The treatment may be considered for certain pain or soft-tissue presentations, but response varies and the biological effects should not be treated as a guaranteed outcome. The underlying condition, examination, and broader recovery needs remain central.",
@@ -474,12 +488,17 @@ export const laserPage: PillarPageData = {
   ],
   faqs: [
     {
+      question: "How much does Class IV laser therapy cost?",
+      searchAliases: ["What is the cost of laser therapy?", "laser therapy cost", "Class 4 laser price", "how much is laser therapy"],
+      answer: "Call 337-565-4200 for an estimate. Ask about the evaluation fee, the cost of each laser session and what your insurance plan may cover.",
+    },
+    {
       question: "What is photobiomodulation?",
       answer: "It is a term used for applying selected wavelengths of light to tissue. Class IV laser therapy is one device-based form used in musculoskeletal care.",
     },
     {
       question: "What does treatment feel like?",
-      answer: "The applicator is used externally, and sensation can vary by device settings, treatment area, and individual. The clinician can explain what to expect for a specific plan.",
+      answer: "You may feel mild warmth or very little as the clinician moves the applicator over your skin. Tell the clinician if you feel uncomfortable.",
     },
     {
       question: "Does laser therapy replace rehabilitation?",
@@ -494,17 +513,17 @@ export const laserPage: PillarPageData = {
 export const shockwavePage: PillarPageData = {
   path: "/shockwave-therapy-lafayette",
   breadcrumbLabel: "Shockwave Therapy",
-  eyebrow: "Shockwave Therapy in Lafayette, Louisiana",
-  h1: "Shockwave therapy for some persistent tendon and heel pain.",
+  eyebrow: "Shawn D. Johnston, D.C.",
+  h1: "Shockwave therapy in Lafayette, LA",
   seoTitle: "Shockwave Therapy in Lafayette, LA",
   seoDescription:
-    "Shockwave therapy in Lafayette, LA at Relief Plus, using acoustic-wave treatment for selected persistent tendon and soft-tissue concerns.",
+    "Heel or tendon pain? Learn how Dr. Johnston evaluates you for shockwave therapy in Lafayette, LA, what a visit feels like and how exercise fits.",
   heroDescription:
-    "Musculoskeletal shockwave therapy—also called extracorporeal shock wave therapy or ESWT—uses an applicator on the skin to deliver acoustic-wave energy to a selected area. It may be considered for certain persistent tendon or heel problems. An assessment helps determine whether it fits alongside exercise and activity changes.",
+    "If heel or tendon pain keeps you from walking or running comfortably, Dr. Johnston can assess the cause and explain whether shockwave therapy fits your exercise plan.",
   heroPoints: [
-    "Non-surgical acoustic-wave treatment delivered externally",
-    "Focused on selected persistent musculoskeletal concerns",
-    "Combined with progressive loading or rehabilitation when appropriate",
+    "A handheld device delivers sound waves through your skin.",
+    "You may feel rapid tapping during treatment.",
+    "Ask how to build back up to walking, work or sports.",
   ],
   provider: {
     name: "Dr. Shawn Johnston",

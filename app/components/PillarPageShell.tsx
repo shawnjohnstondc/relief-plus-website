@@ -5,7 +5,11 @@ import Breadcrumbs from "./Breadcrumbs";
 import RelatedServices from "./RelatedServices";
 import RelatedReading from "./RelatedReading";
 import type { PillarPageData } from "@/lib/pillar-pages";
+import JsonLd from "./JsonLd";
+import { createServiceStructuredData, siteConfig } from "@/lib/seo";
 import PublicPage from "./PublicPage";
+
+const services = { name: "Services", href: "/services" } as const;
 
 const pillars = [
   {
@@ -25,9 +29,10 @@ const pillars = [
   },
 ] as const;
 
-export default function PillarPageShell({ data, showNewPatientLink, afterHero, procedureSafety, children }: {
+export default function PillarPageShell({ data, serviceName, showNewPatientLink, afterHero, procedureSafety, children }: {
   children?: ReactNode;
   data: PillarPageData;
+  serviceName?: string;
   showNewPatientLink?: boolean;
   afterHero?: ReactNode;
   procedureSafety?: ReactNode;
@@ -37,31 +42,41 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
   const safetySection = educationSections?.find((section) => /More Evaluation|Additional Evaluation|Medical Evaluation|Urgent|Prompt Care|Escalate|Feels Like|Dose and Clinical Fit|Patient Experience|Preparation,|Evidence Is Still|Treatment and Follow|Product-Specific Clarity/.test(section.eyebrow ?? ""));
 
   const safetyId = procedureSafety ? "injection-safety" : safetySection?.id;
+  const { streetAddress, addressLocality, addressRegion, postalCode } = siteConfig.address;
 
   return (
     <PublicPage currentPath={data.path} footer={<PillarFooter />}>
+      {serviceName && (
+        <JsonLd data={createServiceStructuredData({
+          name: serviceName,
+          path: data.path,
+          description: data.seoDescription,
+          breadcrumbLabel: data.breadcrumbLabel,
+          parent: services,
+        })} />
+      )}
 
-      <section className="overflow-hidden px-6 py-16 lg:px-8 lg:py-20">
+      <section className={`overflow-hidden px-6 lg:px-8 ${serviceName ? "py-8 max-[375px]:pt-4 lg:py-12" : "py-16 lg:py-20"}`}>
         <div className="mx-auto max-w-7xl">
-          <Breadcrumbs currentPage={data.breadcrumbLabel} />
+          <Breadcrumbs currentPage={data.breadcrumbLabel} parent={serviceName ? services : undefined} />
 
-          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
-            <div className="min-w-0 max-w-3xl">
+          <div className={`grid gap-12 lg:grid-cols-[1.1fr_.9fr] ${serviceName ? "mt-7 items-start max-[375px]:mt-4 lg:mt-10" : "mt-12 items-center"}`}>
+            <div className={`min-w-0 max-w-3xl${serviceName ? " lg:pt-5" : ""}`}>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#82601f]">
                 {data.eyebrow}
               </p>
-              <h1 className="mt-6 break-words font-serif text-5xl leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
+              <h1 className={`break-words font-serif leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-7xl ${serviceName ? "mt-4 text-[min(11vw,3rem)] text-balance" : "mt-6 text-5xl"}`}>
                 {data.h1}
               </h1>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-[#12233f]/70">
+              <p className={`max-w-2xl text-[#12233f]/70 ${serviceName ? "mt-5 text-base leading-7 max-[375px]:mt-3 max-[375px]:leading-6 sm:text-lg sm:leading-8" : "mt-8 text-lg leading-8"}`}>
                 {data.heroDescription}
               </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <div className={`flex flex-col gap-4 sm:flex-row ${serviceName ? "mt-6 max-[375px]:mt-4" : "mt-10"}`}>
                 <a
                   href="tel:+13375654200"
                   className="rounded-full bg-[#12233f] px-7 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#1a3156]"
                 >
-                  Call to Schedule
+                  {serviceName ? "Call 337-565-4200" : "Call to Schedule"}
                 </a>
                 <a
                   href="#what-to-expect"
@@ -70,8 +85,16 @@ export default function PillarPageShell({ data, showNewPatientLink, afterHero, p
                   {data.path === "/physical-therapy-lafayette" ? "See how a PT evaluation works" : "What happens at a visit"}
                 </a>
               </div>
-              {procedureSafety && (
-                <a href="#injection-safety" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+              {serviceName && (
+                <div className="mt-4 text-sm leading-6">
+                  <p>{`${streetAddress}, ${addressLocality}, ${addressRegion} ${postalCode}`}</p>
+                  <Link href="/#hours-directions" className="inline-flex min-h-11 items-center font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                    Hours &amp; Directions
+                  </Link>
+                </div>
+              )}
+              {safetyId && (procedureSafety || data.path === "/dry-needling-lafayette") && (
+                <a href={`#${safetyId}`} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#6b4e17] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
                   Aftercare and warning signs
                 </a>
               )}

@@ -6,7 +6,21 @@ type TreatmentAnswerBlock = NonNullable<PillarPageData["answerBlock"]>;
 
 const dryNeedling: EducationSection[] = [
   { eyebrow: "What Dry Needling May Help", title: "A focused way to reduce muscular sensitivity and make movement easier.", paragraphs: ["Dry needling gives the clinician direct access to selected muscular and trigger-point presentations using a thin, solid filament needle, without injecting medication. For the right patient, a short-term reduction in pain or guarding can make it easier to turn, reach, walk, train, or begin the exercise that builds lasting capacity.", "A 2023 umbrella review found short-term pain reduction across body regions and reported that dry needling can add value when combined with physical-therapy interventions. Functional findings were more variable, so Relief Plus connects symptom change to a meaningful movement goal rather than treating soreness as success.", "That makes dry needling especially useful as a bridge: creating a more comfortable window for mobility work, physical therapy, chiropractic care, or progressive loading."], items: [{ title: "Direct and targeted", description: "Muscular findings should reproduce the patient’s familiar pattern." }, { title: "Useful before active care", description: "Reduced sensitivity may improve tolerance for exercise and movement progression." }, { title: "No injected medication", description: "The technique is distinct from trigger-point injection." }, { title: "Diagnosis still leads", description: "A muscle can contribute to pain without being the whole condition." }] },
-  { eyebrow: "What Treatment Feels Like", title: "Brief, precise input followed by a useful movement reassessment.", paragraphs: ["After evaluation, the clinician selects location, depth, and technique. Patients may feel pressure, an ache, a brief cramp-like sensation, or a local twitch response—an involuntary contraction that sometimes occurs when the needle reaches a responsive area.", "A twitch is not required and does not prove the session worked. The more useful question is whether familiar pain, motion, or task tolerance changes and helps rehabilitation move forward. Dry needling and acupuncture both use thin needles but are distinct practices; here it is used in a musculoskeletal framework.", "Temporary soreness, bruising, fatigue, or a short-lived increase in familiar symptoms can occur. Screening considers anatomy, pregnancy, infection, skin condition, sensation, needle tolerance, and bleeding risk. Serious complications are uncommon but possible, which is why training and appropriate technique matter.", dryNeedlingAftercareAnswer], items: [{ title: "How many sessions?", description: "There is no universal number; continued use depends on response and function." }, { title: "Does soreness mean it worked?", description: "No. Soreness is a possible response, not the goal." }, { title: "What comes next?", description: "Movement, strengthening, or joint care may help turn symptom relief into durable progress." }] },
+  {
+    id: "care-detail-2",
+    eyebrow: "When to Seek Prompt Care",
+    title: "What to watch for after dry needling",
+    paragraphs: [
+      dryNeedlingAftercareAnswer,
+      "You may feel pressure, a brief ache, a cramp or a twitch during treatment. Some people feel tired or notice a short increase in their usual symptoms afterward.",
+      "Before treatment, tell your clinician about pregnancy, medicines that affect bleeding, changes in sensation, infection or skin problems. Ask how the location of the muscle affects the risks and what other options you have.",
+    ],
+    items: [
+      { title: "How many sessions?", description: "There is no universal number. Discuss whether the activity you want to do is getting easier before deciding on another session." },
+      { title: "Does soreness mean it worked?", description: "Soreness can happen even if your symptoms don’t improve. You don’t need to feel a muscle twitch for the treatment to help." },
+      { title: "What comes next?", description: "Ask which exercises or activities to try and how to adjust them if your symptoms change." },
+    ],
+  },
 ];
 
 const laser: EducationSection[] = [
@@ -49,10 +63,11 @@ export const treatmentEducation: Partial<Record<PillarPageData["path"], Educatio
 
 export const treatmentAnswerBlocks: Partial<Record<PillarPageData["path"], TreatmentAnswerBlock>> = {
   "/dry-needling-lafayette": {
+    title: "Can dry needling help with muscle pain?",
     supportedTitle: "What dry needling may support",
-    supportedText: "Dry needling may provide short-term symptom relief for selected muscular pain and trigger-point presentations. When it helps, the useful goal is often a more comfortable opportunity to move, exercise, and progress rehabilitation.",
+    supportedText: "Some people feel less pain for a short time. If reaching overhead becomes easier, for example, you may be able to practice a shoulder exercise more comfortably.",
     limitsTitle: "What dry needling does not prove or guarantee",
-    limitsText: "Dry needling is not acupuncture, does not inject medication, and is not automatically appropriate for every painful or tight muscle. A temporary twitch or soreness does not prove success, and the technique does not replace diagnosis, screening, or active rehabilitation when those are needed.",
+    limitsText: "Longer-term benefits and changes in daily function are less certain. A twitch or soreness after treatment doesn’t tell you whether it worked. You still need an evaluation and may need exercise or other care.",
   },
   "/prp-therapy-lafayette": {
     supportedTitle: "What PRP may be used for",

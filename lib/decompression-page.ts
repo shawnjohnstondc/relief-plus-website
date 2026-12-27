@@ -3,11 +3,13 @@ import type { PillarPageData } from "./pillar-pages";
 export const decompressionPage: PillarPageData = {
   path: "/spinal-decompression-lafayette",
   breadcrumbLabel: "Spinal Decompression",
-  eyebrow: "Spinal Decompression in Lafayette, Louisiana",
-  h1: "More comfortable movement starts here.",
+  eyebrow: "Shawn D. Johnston, D.C.",
+  h1: "Spinal decompression in Lafayette, LA",
   seoTitle: "Spinal Decompression in Lafayette, LA",
-  seoDescription: "Explore nonsurgical spinal decompression at Relief Plus in Lafayette. Learn how treatment works, what to expect on the table, and how it may support back and leg pain relief.",
-  heroDescription: "Get back to focusing on your day. Nonsurgical spinal decompression uses controlled stretching on a supportive treatment table to help ease back and leg symptoms in suitable patients. At Relief Plus, Dr. Shawn Johnston guides your care with your comfort, movement, and goals in mind.",
+  seoDescription:
+    "Considering nonsurgical spinal decompression in Lafayette, LA? See how Dr. Johnston assesses back and leg pain, what traction feels like and its limits.",
+  heroDescription:
+    "Spinal decompression uses a table to gently stretch your lower back. Dr. Johnston checks your back and leg symptoms before discussing whether to try traction.",
   heroPoints: [
     "A nonsurgical approach to back and leg pain care",
     "Supported positioning and adjustable treatment settings",
@@ -25,11 +27,11 @@ export const decompressionPage: PillarPageData = {
     description: "Dr. Johnston takes time to understand your symptoms and the activities you want to enjoy again. Your examination helps him determine whether decompression fits your needs and shape a plan around you.",
   },
   answerBlock: {
-    title: "Support for relief. A plan for movement.",
+    title: "Is spinal decompression right for my back pain?",
     supportedTitle: "A focused approach",
     supportedText: "Decompression applies a measured stretching force through a specialized table. The goal is to ease symptoms and help you move more comfortably as part of your care plan.",
-    limitsTitle: "Care that adapts to you",
-    limitsText: "Your positioning, treatment settings, and follow-up are tailored to your needs. We use your feedback and progress to guide each next step.",
+    limitsTitle: "What the evidence can tell you",
+    limitsText: "Traction is not routine care for back pain. Studies have found mixed results. Ask about other options, including exercise and physical therapy, before deciding whether to try it.",
   },
   overviewTitle: "How spinal decompression works.",
   overviewParagraphs: [
@@ -72,8 +74,8 @@ export const decompressionPage: PillarPageData = {
   educationSections: [
     {
       id: "evidence",
-      eyebrow: "Encouraging Research",
-      title: "Research points to benefits for some patients.",
+      eyebrow: "Research on traction",
+      title: "What do studies of traction for leg pain show?",
       paragraphs: [
         "In a 2022 randomized study of 60 people with nerve-related low-back symptoms, adding nonsurgical decompression to physical therapy led to greater improvements in pain, back movement, and daily function than physical therapy alone after four weeks.",
         "A 2021 research review also found short-term improvements in pain and function when traction performed lying on the back was added to physical therapy for lumbar radiculopathy—leg symptoms related to an irritated nerve in the lower back. That finding came from lower-quality studies; results across the wider research are mixed. Your examination and response help Dr. Johnston put the research into context for your care.",

@@ -9,7 +9,7 @@ import { createBreadcrumbStructuredData, createFaqStructuredData, createPageMeta
 const path = "/faq-lafayette" as const;
 const categories = [
   { eyebrow: "Getting Started", title: "Planning your first conversation.", items: [
-    { question: "Do I need to know which treatment I need?", answer: "No. Tell us what hurts, what is difficult, and what you want to get back to. An assessment helps determine whether chiropractic, physical therapy, a selected medical option, or a referral fits your needs." },
+    { question: "Do I need to know which treatment I need?", answer: "No. Tell us what hurts, what is difficult, and what you want to get back to. An assessment helps determine whether chiropractic, physical therapy, a selected medical option, or a referral fits your needs.", href: "/services", actionLabel: "Compare services at Relief Plus" },
     { question: "What should I bring or be ready to discuss?", answer: "Be prepared to discuss symptom history, relevant health information, medications, prior care, imaging you already have, and the activities you want to improve. Call the clinic for current paperwork instructions." },
     { question: "Which insurance plans does Relief Plus accept?", answer: "Insurance benefits and network participation vary by your exact plan, provider and service. Call Relief Plus before your visit to verify current participation, referral or authorization requirements, and expected patient responsibility. A carrier name alone does not establish in-network status or guarantee coverage or payment." },
     { question: "Do I need a referral for chiropractic care?", answer: chiropracticReferralGuidance, href: vaCommunityCareFaqAnchor, actionLabel: "Using VA Community Care? See referral steps" },
@@ -20,26 +20,26 @@ const categories = [
     { question: "Does Dr. Reed perform every advanced procedure?", answer: "No. Dr. Reed provides medical oversight and clinical decision-making for the regenerative medicine program, but this does not mean he sees every advanced-care patient or performs every procedure. The clinic can explain the responsible provider and process for a specific service." },
   ] },
   { eyebrow: "Chiropractic", title: "Questions about chiropractic care.", items: [
-    { question: "Does every chiropractic visit include an adjustment?", answer: "No. Treatment should follow the examination, clinical appropriateness, patient preference, and response. Education, exercise, physical therapy, referral, or another approach may be more appropriate." },
+    { question: "Does every chiropractic visit include an adjustment?", answer: "No. Treatment should follow the examination, clinical appropriateness, patient preference, and response. Education, exercise, physical therapy, referral, or another approach may be more appropriate.", href: "/chiropractic-adjustments-lafayette", actionLabel: "How Dr. Johnston evaluates you" },
     { question: "Is chiropractic only for the spine?", answer: "No. An assessment may include the spine, arms, legs, and the way you move when those areas are relevant to your symptoms." },
   ] },
   { eyebrow: "Physical Therapy", title: "Questions about rehabilitation.", items: [
-    { question: "What does physical therapy focus on?", answer: "Physical therapy helps you build movement, strength, and endurance for activities such as walking, lifting, working, or playing a sport. The starting point and pace depend on your needs." },
+    { question: "What does physical therapy focus on?", answer: "Physical therapy helps you build movement, strength, and endurance for activities such as walking, lifting, working, or playing a sport. The starting point and pace depend on your needs.", href: "/physical-therapy-lafayette", actionLabel: "What to expect at your first PT visit" },
     { question: "Can physical therapy work alongside chiropractic?", answer: "Yes, when each has a clear role. They may also be used independently depending on the condition and examination." },
   ] },
   { eyebrow: "Dry Needling", title: "Questions about needling.", items: [
-    { question: "Is dry needling an injection?", answer: "No. Dry needling uses a thin, solid filament needle and does not inject medication." },
-    { question: "Does dry needling replace exercise?", answer: "Usually not when the goal requires greater strength, movement, or load tolerance. It may create a more comfortable opportunity for active care." },
+    { question: "Is dry needling an injection?", answer: "No. Dry needling uses a thin, solid filament needle and does not inject medication.", href: "/trigger-point-injections-lafayette", actionLabel: "Compare dry needling and trigger point injections" },
+    { question: "Does dry needling replace exercise?", answer: "Usually not when the goal requires greater strength, movement, or load tolerance. It may create a more comfortable opportunity for active care.", href: "/dry-needling-lafayette", actionLabel: "What to expect from dry needling" },
   ] },
   { eyebrow: "Laser", title: "Questions about Class IV laser.", items: [
-    { question: "What does laser treatment feel like?", answer: "Patients commonly report little sensation or comfortable warmth. The experience depends on the device settings, area, and protocol, and eye protection is required." },
+    { question: "What does laser treatment feel like?", answer: "Patients commonly report little sensation or comfortable warmth. The experience depends on the device settings, area, and protocol, and eye protection is required.", href: "/class-iv-laser-therapy-lafayette", actionLabel: "Explore Class IV laser therapy" },
   ] },
   { eyebrow: "Shockwave", title: "Questions about acoustic-wave care.", items: [
-    { question: "What is shockwave commonly considered for?", answer: "It is commonly studied for persistent plantar-fascia and selected tendon problems. Diagnosis, symptom duration, equipment, and loading plan matter." },
+    { question: "What is shockwave commonly considered for?", answer: "It is commonly studied for persistent plantar-fascia and selected tendon problems. Diagnosis, symptom duration, equipment, and loading plan matter.", href: "/shockwave-therapy-lafayette", actionLabel: "How shockwave therapy works" },
   ] },
   { eyebrow: "Advanced Options", title: "PRP, ozone, and regenerative medicine.", items: [
-    { question: "Are PRP, ozone, and cellular therapies the same?", answer: "No. They are distinct procedures with different evidence, risks, product questions, and regulatory considerations." },
-    { question: "Is every patient a candidate for regenerative medicine?", answer: "No. Candidacy depends on the exact option, diagnosis, examination, health context, evidence, goals, risks, and reasonable alternatives." },
+    { question: "Are PRP, ozone, and cellular therapies the same?", answer: "No. They are distinct procedures with different evidence, risks, product questions, and regulatory considerations.", href: "/prp-therapy-lafayette", actionLabel: "What to ask before a PRP injection" },
+    { question: "Is every patient a candidate for regenerative medicine?", answer: "No. Candidacy depends on the exact option, diagnosis, examination, health context, evidence, goals, risks, and reasonable alternatives.", href: "/regenerative-cellular-therapy-lafayette", actionLabel: "Review evidence, risks and alternatives" },
   ] },
   { eyebrow: "Neck Pain", title: "Questions about neck collars and MRI.", items: neckImagingFaqs },
   { eyebrow: "Scheduling + Location", title: "Visiting Relief Plus.", items: [
