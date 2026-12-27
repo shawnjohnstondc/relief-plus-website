@@ -455,7 +455,7 @@ function HomeFooter() {
             </p>
             <div className="mt-5 space-y-3 text-sm text-white/75">
               <p>Relief Plus</p>
-              <p><a href={directions} aria-label="Get directions to Relief Plus at 112 Arabian Drive in Lafayette">112 Arabian Dr.<br />Lafayette, LA 70507</a></p>
+              <p><a href={directions} aria-label="Get directions to Relief Plus at 112 Arabian Dr. Lafayette, LA 70507">112 Arabian Dr.<br />Lafayette, LA 70507</a></p>
               <p><Link href="/chiropractor-carencro-la">Serving Lafayette and the Carencro area</Link></p>
               <p>
                 <a href="tel:+13375654200" aria-label="Call Relief Plus at 337-565-4200">(337) 565-4200</a>
