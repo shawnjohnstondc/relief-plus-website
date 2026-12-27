@@ -1,3 +1,4 @@
+import { clinicHours } from "@/lib/clinic-hours";
 import { directions } from "@/lib/clinic-maps";
 import { chiropracticReferralGuidance, physicalTherapyReferralGuidance } from "@/lib/referral-guidance";
 import InfoPageShell from "@/app/components/InfoPageShell";
@@ -14,11 +15,7 @@ export default function Page() { return <><JsonLd data={createBreadcrumbStructur
     { title: "Referral Fax", description: "(337) 565-4201" },
     { title: "Care for patients in Carencro", description: "Learn more about Relief Plus care for patients traveling from the Carencro area.", href: "/chiropractor-carencro-la" },
   ], paragraphs: ["Please do not use ordinary email for urgent concerns or assume it is a secure way to transmit medical information. Call the clinic for scheduling and instructions about records or referrals."] },
-  { eyebrow: "Published Hours", title: "Current hours listed by the clinic.", items: [
-    { title: "Monday & Wednesday", description: "7:00 AM–4:00 PM" },
-    { title: "Tuesday & Thursday", description: "8:30 AM–4:00 PM" },
-    { title: "Friday–Sunday", description: "Closed" },
-  ], paragraphs: ["These are the clinic’s public hours. Relief Plus remains open through lunch. Patients should call to confirm holiday schedules or temporary changes."] },
+  { eyebrow: "Published Hours", title: "Current hours listed by the clinic.", items: clinicHours, paragraphs: ["These are the clinic’s public hours. Relief Plus remains open through lunch. Patients should call to confirm holiday schedules or temporary changes."] },
   { eyebrow: "Insurance", title: "Verify your plan before your visit.", paragraphs: ["Insurance benefits and network participation vary by your exact plan, provider and service. Call Relief Plus before your visit to verify current participation, referral or authorization requirements, and expected patient responsibility. A carrier name alone does not establish in-network status or guarantee coverage or payment."] },
   { eyebrow: "Referrals", title: "Referral requirements depend on the type of care.", paragraphs: [chiropracticReferralGuidance, physicalTherapyReferralGuidance] },
   { eyebrow: "Scheduling", title: "You do not need to choose a treatment before calling.", paragraphs: ["Tell us what hurts and which activities are difficult. You can ask for an assessment without knowing the diagnosis or choosing a treatment first."] },

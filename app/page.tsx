@@ -1,8 +1,9 @@
+import { clinicHours } from "@/lib/clinic-hours";
 import { directions } from "@/lib/clinic-maps";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { createPageMetadata, websiteJsonLd } from "@/lib/seo";
+import { createPageMetadata, siteConfig, websiteJsonLd } from "@/lib/seo";
 import JsonLd from "./components/JsonLd";
 import ReviewCarousel from "./components/ReviewCarousel";
 import BrandMark from "./components/BrandMark";
@@ -69,19 +70,21 @@ const conditions = [
 ] as const;
 
 export default function Home() {
+  const { streetAddress, addressLocality, addressRegion, postalCode } = siteConfig.address;
+
   return (
     <PublicPage currentPath="/" footer={<HomeFooter />}>
       <JsonLd data={websiteJsonLd} />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-10 sm:py-14 lg:min-h-[690px] lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-8 lg:py-20">
-          <div className="max-w-3xl">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-8 sm:py-12 lg:min-h-[690px] lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-8">
+          <div className="flex max-w-3xl flex-col">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#82601f] sm:mb-6 sm:text-xs sm:tracking-[0.28em]">
               Chiropractic · Physical Therapy · Regenerative Medicine
             </p>
 
-            <h1 className="max-w-4xl font-serif text-[2.65rem] leading-[1.02] tracking-[-0.035em] text-[#12233f] sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl font-serif text-[min(11.5vw,2.65rem)] leading-[1.02] tracking-[-0.035em] text-[#12233f] sm:text-6xl xl:text-7xl">
               Chiropractic care &amp;
               <br />
               physical therapy
@@ -89,24 +92,36 @@ export default function Home() {
               <span className="text-[#9a7428]">in Lafayette.</span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#12233f]/70 sm:mt-8 sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#12233f]/70 max-sm:order-last sm:mt-8 sm:text-lg sm:leading-8">
               Back, neck, or joint pain making your day harder? We help adults
               across Lafayette, Carencro, and Acadiana understand their symptoms
               and explore chiropractic care, physical therapy, or selected
               regenerative treatments. Call our Lafayette clinic to arrange a visit.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <a
-                href="tel:+13375654200"
-                className="rounded-full bg-[#12233f] px-7 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#1a3156]"
-              >
-                Call 337-565-4200
-              </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-8 xl:gap-x-6">
+              <div className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 min-[360px]:gap-x-3 sm:w-auto sm:gap-x-5">
+                <a
+                  href="tel:+13375654200"
+                  className="grow rounded-full bg-[#12233f] px-2 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#1a3156] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12233f] min-[360px]:px-4 sm:grow-0 sm:px-7"
+                >
+                  Call 337-565-4200
+                </a>
+                <a
+                  href="#hours-directions"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[#b08d3b] underline-offset-4 hover:text-[#6b4e17] focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  <svg aria-hidden="true" className="max-[360px]:hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.75" />
+                  </svg>
+                  Hours &amp; Directions
+                </a>
+              </div>
 
               <Link
                 href="#new-patient-questions"
-                className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#6b4e17] focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="w-full rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#6b4e17] focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto"
               >
                 New here? Start here
               </Link>
@@ -358,15 +373,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Scheduling and clinic information */}
       <section className="px-6 pb-24 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#153e35] px-7 py-14 text-white sm:px-12 lg:flex lg:items-center lg:justify-between lg:px-16 lg:py-16">
+        <div className="mx-auto max-w-7xl rounded-[2rem] bg-[#153e35] px-5 py-10 text-white sm:px-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-12 lg:py-14 xl:gap-16 xl:px-16">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#d5b765]">
               Ready to Begin?
             </p>
 
-            <h2 className="mt-4 font-serif text-4xl sm:text-5xl">
+            <h2 className="mt-4 font-serif text-4xl text-balance sm:text-5xl">
               Let’s find the right next step.
             </h2>
 
@@ -374,14 +389,44 @@ export default function Home() {
               Call Relief Plus to schedule an appointment or speak with our
               team.
             </p>
+
+            <a
+              href="tel:+13375654200"
+              className="mt-6 inline-block rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Call 337-565-4200
+            </a>
           </div>
 
-          <a
-            href="tel:+13375654200"
-            className="mt-8 inline-block rounded-full bg-[#d5b765] px-7 py-4 text-sm font-semibold text-[#12233f] lg:mt-0"
-          >
-            Call 337-565-4200
-          </a>
+          <div className="mt-9 border-t border-white/20 pt-8 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12 xl:pl-16">
+            <h2
+              id="hours-directions"
+              tabIndex={-1}
+              className="scroll-mt-8 font-serif text-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[360px]:text-2xl sm:text-4xl lg:scroll-mt-20"
+            >
+              Hours &amp; Directions
+            </h2>
+            <ul className="mt-4 divide-y divide-white/15 text-sm sm:text-base">
+              {clinicHours.map(({ title, description }) => (
+                <li key={title} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2">
+                  <span>{title}</span>{" "}
+                  <span className="font-semibold tabular-nums">{description}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm leading-6 text-balance text-white/80">
+              Open through lunch. Call to confirm holiday hours.
+            </p>
+            <a
+              href={directions}
+              className="mt-5 inline-block text-base leading-6 text-balance hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {streetAddress}, {addressLocality}, {addressRegion} {postalCode}
+              <span className="mt-1 block font-semibold text-[#e2c77d] underline underline-offset-4">
+                Get directions <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
         </div>
       </section>
     </PublicPage>
