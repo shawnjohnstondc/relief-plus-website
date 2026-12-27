@@ -421,7 +421,7 @@ export default function Home() {
               href={directions}
               className="mt-5 inline-block text-base leading-6 text-balance hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              {streetAddress}, {addressLocality}, {addressRegion} {postalCode}
+              {`${streetAddress}, ${addressLocality}, ${addressRegion} ${postalCode}`}
               <span className="mt-1 block font-semibold text-[#e2c77d] underline underline-offset-4">
                 Get directions <span aria-hidden="true">→</span>
               </span>
