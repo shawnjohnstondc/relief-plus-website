@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import { describe, expect, it } from "vitest";
 import { blogPosts, blogPostsBySlug } from "./blog-posts";
 import { physicalTherapyPage } from "./pillar-pages";
@@ -11,7 +12,8 @@ describe("approved November patient-facing updates", () => {
     expect(blogPosts.filter(p => p.slug === post?.slug)).toHaveLength(1);
     expect(post?.sections).toHaveLength(6);
     expect(post?.sources).toHaveLength(6);
-    expect(post?.reviewedBy).toBeUndefined();
+    expect(post?.reviewedBy).toEqual(johnstonReviewer);
+    expect(post?.lastReviewed).toBeUndefined();
     expect(JSON.stringify(post?.sections)).toContain("call 911");
     expect(JSON.stringify(post?.sections)).toContain("some people can still walk flat-footed");
     expect(JSON.stringify(post?.sections)).toContain("specifically about midportion tendinopathy");

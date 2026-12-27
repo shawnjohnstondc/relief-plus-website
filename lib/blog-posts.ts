@@ -37,6 +37,7 @@ export type BlogPost = {
 };
 
 
+import { johnstonReviewer } from "./article-review";
 import { phaseNineCBlogPosts } from "./phase-nine-c-blog-posts";
 import { phaseNineDBlogPosts } from "./phase-nine-d-blog-posts";
 import { phaseNineFBlogPosts } from "./phase-nine-f-blog-posts";
@@ -61,6 +62,7 @@ const phaseNineBBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "If jaw pain affects eating or speaking, note when it occurs and whether your jaw locks before arranging an assessment.",
     takeaway: "Jaw pain can involve the joint, chewing muscles, or both. Painless clicking alone is common and usually does not need treatment.",
+    reviewedBy: johnstonReviewer,
     slug: "why-your-jaw-hurts-tmj-pain-guide-for-lafayette-la",
     path: "/blog/why-your-jaw-hurts-tmj-pain-guide-for-lafayette-la",
     title: "Why Your Jaw Hurts: A Practical Guide to TMJ Pain",
@@ -90,6 +92,7 @@ const phaseNineBBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask which daily habits or movements are worth changing and whether a dentist should be part of your care.",
     takeaway: "Care for jaw disorders often starts with simple, reversible steps. The right plan depends on whether the main concern involves your muscles, joints, teeth, or a combination.",
+    reviewedBy: johnstonReviewer,
     slug: "treating-temporomandibular-joint-dysfunction-with-conservative-care",
     path: "/blog/treating-temporomandibular-joint-dysfunction-with-conservative-care",
     title: "Conservative Care for Temporomandibular Disorders",
@@ -121,6 +124,7 @@ const phaseNineBBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Bring examples of the movements you have lost and how long soreness lasts after exercise to your visit.",
     takeaway: "Gentle movement and forceful stretching are not the same thing. Frozen-shoulder exercises should match how easily your symptoms flare and how you respond afterward.",
+    reviewedBy: johnstonReviewer,
     slug: "frozen-shoulder-effective-exercises-for-regaining-your-range-of-motion",
     path: "/blog/frozen-shoulder-effective-exercises-for-regaining-your-range-of-motion",
     title: "Frozen Shoulder Exercises: Matching Movement to the Stage",
@@ -151,6 +155,7 @@ const phaseNineBBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Review your previous elbow treatments and ask what benefit would justify the risks and cost of PRP in your case.",
     takeaway: "PRP is not a guaranteed fix for tennis elbow. Weigh the diagnosis, previous rehabilitation, risks, cost, and other options before deciding.",
+    reviewedBy: johnstonReviewer,
     slug: "discover-the-power-of-prp-therapy-for-tennis-elbow-at-relief-plus",
     path: "/blog/discover-the-power-of-prp-therapy-for-tennis-elbow-at-relief-plus",
     title: "PRP for Tennis Elbow: Evidence, Candidacy, and Alternatives",
@@ -182,6 +187,7 @@ const phaseNineBBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "If elbow pain is limiting work or exercise, ask how any needling treatment would support a plan to rebuild strength.",
     takeaway: "Dry needling may ease symptoms for some people with tennis elbow. It does not replace an assessment or exercises that help the elbow handle gripping and lifting.",
+    reviewedBy: johnstonReviewer,
     slug: "dry-needling-a-game-changer-in-treating-tennis-elbow-at-relief-plus-with-dr-shawn-johnston-1",
     path: "/blog/dry-needling-a-game-changer-in-treating-tennis-elbow-at-relief-plus-with-dr-shawn-johnston-1",
     title: "Dry Needling for Tennis Elbow: Where It May Fit",

@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const sciaticaPeripheralNerveBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "sciatica-peripheral-nerve-entrapment-hip-leg",
   "path": "/blog/sciatica-peripheral-nerve-entrapment-hip-leg",
   "title": "Is Your Sciatica Really Coming From Your Back?",

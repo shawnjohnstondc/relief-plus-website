@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const ankleInstabilityBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "ankle-keeps-giving-way-after-sprain",
   "path": "/blog/ankle-keeps-giving-way-after-sprain",
   "title": "Why Does My Ankle Keep Giving Way After a Sprain?",

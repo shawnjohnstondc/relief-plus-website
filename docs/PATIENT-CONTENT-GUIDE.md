@@ -17,6 +17,13 @@ This repository stores public copy in `app/**/page.tsx` and typed data in `lib/*
 - Preserve `slug`, `path`, original `datePublished`, inline links, citations, and their anchors. Improve titles only while retaining topic intent and updating SEO titles consistently.
 - Set `dateModified` for substantive edits. Do not change `lastReviewed`, add a reviewer, or assign clinician authorship unless an actual review/authorship is documented. An editorial date is not a new clinical-review date.
 
+## Dr. Johnston’s clinical review
+
+- Dr. Shawn D. Johnston confirmed reviewing the 62 patient education articles in the December 25, 2026 collection before publication. The confirmation establishes his role. Keep the existing September 3 review on the epidural article and omit dates for the other 61 until a subsequent review is confirmed.
+- For new or revised articles, wait for Dr. Johnston’s explicit publication approval. When he says “publish it” or gives equivalent approval, record the timestamp of that message as the clinical review time for the article versions he is approving. A batch approval covers only the articles in that batch. A change to the site design or an unrelated deployment leaves those records alone.
+- Set `reviewedBy: johnstonReviewer` and store the exact approval instant in `lastReviewed` as ISO 8601 with the Lafayette (America/Chicago) offset or UTC. If the message time is unavailable, leave it unrecorded until verified. Never substitute a build time, commit time, or publication date. Keep authorship, contributor roles, publication and update dates separate.
+- Apply credits per article. A draft copied from a previous article must not inherit its clinical review, date or review note. Check the visible credit, biography link and WebPage metadata before release.
+
 ## Review before release
 
 1. Read the complete page in context. Check meaningful differences across neighboring topics and shared templates.

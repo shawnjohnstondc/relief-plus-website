@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 const aanReview = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12289388/";
@@ -25,7 +26,7 @@ export const authorityBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     readTime: "15 min read",
     author: { name: "Relief Plus Editorial", href: "/clinical-standards-editorial-review" },
-    reviewedBy: { name: "Shawn D. Johnston, D.C.", href: "/dr-shawn-johnston-dc" },
+    reviewedBy: johnstonReviewer,
     lastReviewed: "2026-09-03T09:00:00-05:00",
     scopeNote: "Relief Plus does not perform lumbar epidural steroid injections. Dr. Johnston evaluates and treats musculoskeletal patients and may coordinate or refer for an outside injection or surgical consultation when appropriate.",
     sections: [

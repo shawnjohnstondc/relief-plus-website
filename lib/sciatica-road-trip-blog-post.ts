@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const sciaticaRoadTripPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "sciatica-road-trip-driving",
   "path": "/blog/sciatica-road-trip-driving",
   "title": "Sciatica on a Road Trip: What to Do When Leg Pain Flares in the Car",

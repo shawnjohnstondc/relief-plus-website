@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import { describe, expect, it } from "vitest";
 import { blogPosts, blogPostsBySlug } from "./blog-posts";
 import { physicalTherapyPage } from "./pillar-pages";
@@ -11,7 +12,7 @@ describe("approved October 26 patient education", () => {
     expect(post?.category).toBe("Injury & Recovery");
     expect(post?.sources).toHaveLength(4);
     expect(post?.datePublished).toMatch(/^2026-10-26/);
-    expect(post?.reviewedBy).toBeUndefined();
+    expect(post?.reviewedBy).toEqual(johnstonReviewer);
     expect(post?.lastReviewed).toBeUndefined();
     expect(JSON.stringify(post?.sections)).toContain("emergency department");
     expect(JSON.stringify(post?.sections)).toContain("not a do-it-yourself clearance test");

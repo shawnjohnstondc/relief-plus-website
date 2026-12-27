@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { blogPosts } from './blog-posts';
@@ -13,7 +14,8 @@ describe('approved November 9 article and booking guidance', () => {
     const post = posts[0];
     expect(post.sections).toHaveLength(7);
     expect(post.sources).toHaveLength(6);
-    expect(post.reviewedBy).toBeUndefined();
+    expect(post.reviewedBy).toEqual(johnstonReviewer);
+    expect(post.lastReviewed).toBeUndefined();
     const text = JSON.stringify(post.sections);
     for (const phrase of ['inability to empty your bladder', 'New loss of bladder or bowel control', 'circulation problem', 'acute loss of blood flow', 'not a promise to reverse narrowing']) expect(text.toLowerCase()).toContain(phrase.toLowerCase());
     expect(post.description).toContain('when circulation needs a check');

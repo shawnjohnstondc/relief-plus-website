@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 const lowBackGuideline = { title: "Low Back Pain Clinical Practice Guideline", organization: "Academy of Orthopaedic Physical Therapy", href: "https://www.orthopt.org/content/practice/clinical-practice-guidelines/low-back-pain" };
@@ -7,6 +8,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Bring details of your instrument, rehearsal schedule, and the parts of playing that provoke symptoms.",
     takeaway: "Musicians need options for handling repeated work, not a single perfect posture. Practice time, setup, travel, and recovery all belong in the discussion.",
+    reviewedBy: johnstonReviewer,
     slug: "the-rhythm-of-recovery-why-acadianas-musicians-are-turning-to-chiropractic-care", path: "/blog/the-rhythm-of-recovery-why-acadianas-musicians-are-turning-to-chiropractic-care",
     title: "The Rhythm of Recovery: Musculoskeletal Care for Acadiana’s Musicians", seoTitle: "Musculoskeletal Care for Acadiana Musicians | Relief Plus", description: "A practical guide to load, recovery, movement, and individualized chiropractic or rehabilitation care for musicians across Acadiana.", category: "Local & Acadiana", summary: "Rehearsal runs long, your instrument feels heavier, or discomfort follows you home from a gig. This guide looks at the physical demands of music and how care can support a return to playing.", datePublished: "2026-04-02T14:45:08-05:00", readTime: "7 min read",
     sections: [
@@ -20,6 +22,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Choose a daily task you want to improve and ask how to build toward it at a manageable pace.",
     takeaway: "Useful movement fits your goals and current ability. No one exercise style is required for every body.",
+    reviewedBy: johnstonReviewer,
     slug: "unlocking-the-bodys-potential-the-science-of-natural-movement", path: "/blog/unlocking-the-bodys-potential-the-science-of-natural-movement",
     title: "Natural Movement: Useful Variety, Capacity, and Context", seoTitle: "Natural Movement, Variety, and Physical Capacity | Relief Plus", description: "Explore what natural movement can reasonably mean, why movement variety matters, and how individualized progression supports function.", category: "Movement & Function", summary: "You want everyday movement to feel easier, whether you are gardening, walking, or getting up from the floor. Learn how variety and gradual practice can help without following a single “natural movement” program.", datePublished: "2024-10-18T09:53:00-05:00", readTime: "7 min read",
     sections: [
@@ -33,6 +36,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask how a movement finding relates to the task you want to do and whether changing it makes that task easier.",
     takeaway: "Movement models can suggest questions to test. They cannot diagnose the cause of pain or assign every joint one fixed job.",
+    reviewedBy: johnstonReviewer,
     slug: "exploring-the-mobile-stable-complex-by-janda-insights-into-functional-injuries", path: "/blog/exploring-the-mobile-stable-complex-by-janda-insights-into-functional-injuries",
     title: "Mobility and Stability: Using Movement Models Without Overdiagnosis", seoTitle: "Mobility, Stability, and Functional Assessment | Relief Plus", description: "Learn how mobility and stability models can organize an examination without turning movement differences into fixed diagnoses.", category: "Movement & Function", summary: "You have heard that one joint needs mobility and another needs stability. This guide explains those ideas in plain language and why the body is more adaptable than a simple joint-by-joint chart.", datePublished: "2024-04-24T08:26:05-05:00", readTime: "8 min read",
     sections: [
@@ -46,6 +50,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask what an exercise is helping you practice and how it will progress toward a daily activity that matters to you.",
     takeaway: "Developmental positions are exercise options. Adults do not need to repeat a fixed childhood sequence to move well.",
+    reviewedBy: johnstonReviewer,
     slug: "integrating-developmental-kinesiology-into-everyday-life", path: "/blog/integrating-developmental-kinesiology-into-everyday-life",
     title: "Developmental Movement Concepts in Everyday Rehabilitation", seoTitle: "Developmental Movement Concepts in Rehabilitation | Relief Plus", description: "Understand how rolling, reaching, crawling, breathing, and transitions may be adapted as rehabilitation tools without universal claims.", category: "Movement & Function", summary: "An exercise on your side or on hands and knees may look simple. Learn why a clinician might choose these positions to adjust support and difficulty, and how they connect to daily movement.", datePublished: "2024-10-20T09:54:00-05:00", readTime: "7 min read",
     sections: [
@@ -59,6 +64,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "For posture-related discomfort, describe the task and how long symptoms take to appear; seek medical care for the breathing warning signs below.",
     takeaway: "There is no one posture that prevents pain. Comfortable movement and breathing options are more useful than trying to hold a perfect position all day.",
+    reviewedBy: johnstonReviewer,
     slug: "breathing-and-posture-foundations-of-optimal-health", path: "/blog/breathing-and-posture-foundations-of-optimal-health",
     title: "Breathing and Posture: Adaptability Over Perfection", seoTitle: "Breathing, Posture, and Movement Adaptability | Relief Plus", description: "A balanced guide to breathing, posture, position changes, and why no single posture guarantees pain relief or optimal health.", category: "Movement & Function", summary: "You catch yourself slouching or holding your breath while working. Does that mean something is wrong? Learn how breathing and posture change with the task, and which breathing symptoms need medical attention.", datePublished: "2024-10-17T09:52:00-05:00", readTime: "7 min read",
     sections: [
@@ -72,6 +78,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask what each clinician would contribute and how the team will measure progress toward your goals.",
     takeaway: "Some people benefit from coordinated care; others need one service or a referral. Each treatment should have a clear purpose and be reassessed.",
+    reviewedBy: johnstonReviewer,
     slug: "integrating-chiropractic-care-and-physical-therapy-for-comprehensive-pain-management", path: "/blog/integrating-chiropractic-care-and-physical-therapy-for-comprehensive-pain-management",
     title: "How Chiropractic and Physical Therapy May Work Together", seoTitle: "Combining Chiropractic and Physical Therapy | Relief Plus", description: "Learn when chiropractic and physical therapy may complement one another—and why every patient does not need both.", category: "Rehabilitation & Function", summary: "You are unsure whether you need chiropractic care, physical therapy, or both. Learn the possible roles of each and how a clear goal helps avoid treatment that adds little value.", datePublished: "2024-05-09T08:17:57-05:00", readTime: "8 min read",
     sections: [
@@ -85,6 +92,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "List the work tasks you struggle with and any changes your workplace can reasonably support.",
     takeaway: "Back care should fit the work you actually do. Gradually building strength and activity options is more useful than fearing ordinary movement.",
+    reviewedBy: johnstonReviewer,
     slug: "the-carencro-workers-guide-to-lumbar-health-keeping-acadiana-strong", path: "/blog/the-carencro-workers-guide-to-lumbar-health-keeping-acadiana-strong",
     title: "A Carencro Worker’s Guide to Back Capacity and Recovery", seoTitle: "Back Health for Workers in Carencro and Acadiana | Relief Plus", description: "Practical guidance for building back capacity, varying work demands, responding to symptoms, and returning to work across Acadiana.", category: "Work & Function", summary: "Your workday may involve driving, lifting, standing, or caring for someone else. This guide helps you think through those demands and build practical options when your back becomes sore.", datePublished: "2026-04-04T14:14:20-05:00", readTime: "8 min read",
     sections: [
@@ -98,6 +106,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask what change you are looking for after hands-on care and which activities will help you build on it.",
     takeaway: "Manual therapy may ease symptoms or movement for a time. It does not remove toxins or put tissues back into place, and its benefit should be reassessed.",
+    reviewedBy: johnstonReviewer,
     slug: "the-healing-touch-manual-therapy-techniques-for-soft-tissue-mobilization", path: "/blog/the-healing-touch-manual-therapy-techniques-for-soft-tissue-mobilization",
     title: "Manual Therapy and Soft-Tissue Techniques: A Measured Role", seoTitle: "Manual Therapy and Soft-Tissue Care | Relief Plus", description: "Understand what manual therapy may offer, its limits, and why movement and progressive loading remain central to recovery.", category: "Rehabilitation & Function", summary: "Hands-on treatment may leave you moving more comfortably. What should happen next? Learn what manual therapy can offer, its limits, and how exercise can build on a short-term change.", datePublished: "2024-04-04T11:22:04-05:00", readTime: "8 min read",
     sections: [
@@ -111,6 +120,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Discuss which exercises you tolerate now and what response would mean you should adjust or stop.",
     takeaway: "Start with an amount of exercise you can manage. Build time and control gradually, then connect that work to everyday tasks.",
+    reviewedBy: johnstonReviewer,
     slug: "back-to-basics-core-strengthening-exercises-for-lower-back-pain-relief", path: "/blog/back-to-basics-core-strengthening-exercises-for-lower-back-pain-relief",
     title: "Back to Basics: Trunk Endurance for Lower-Back Pain", seoTitle: "Trunk Endurance Exercise for Lower-Back Pain | Relief Plus", description: "Learn how trunk endurance, graded exercise, symptom response, and task-specific progression may support lower-back recovery.", category: "Back & Spine", summary: "You want your back to handle a walk, a lift, or a long day more comfortably. This guide explains how to build trunk endurance without bracing rigidly or chasing one “best” core exercise.", datePublished: "2024-04-02T11:51:53-05:00", readTime: "8 min read",
     sections: [
@@ -124,6 +134,7 @@ export const phaseNineHBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask how the muscle target was identified, what substance would be injected, and how the procedure would support your activity goals.",
     takeaway: "Trigger-point injections target a muscle-related pain component. They do not repair discs, release pressure on a spinal nerve, or guarantee lasting relief.",
+    reviewedBy: johnstonReviewer,
     slug: "the-strategic-use-of-trigger-point-injections-at-relief-plus", path: "/blog/the-strategic-use-of-trigger-point-injections-at-relief-plus",
     title: "Trigger-Point Injections: A Focused Option for Myofascial Pain", seoTitle: "Trigger-Point Injections for Myofascial Pain | Relief Plus", description: "Learn where trigger-point injections may fit for selected muscular pain, what they do not treat, and why candidacy and rehabilitation matter.", category: "Treatment Education", summary: "A sore muscle area keeps limiting movement, and an injection has been suggested. Learn what trigger-point injections target, what they cannot treat, and which risks and alternatives to discuss.", datePublished: "2024-03-26T08:11:00-05:00", readTime: "9 min read",
     sections: [

@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const meniscusShockwavePost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "shockwave-therapy-meniscus-tear",
   "path": "/blog/shockwave-therapy-meniscus-tear",
   "title": "Can Shockwave Therapy Help a Meniscus Tear? What the Research Actually Shows",

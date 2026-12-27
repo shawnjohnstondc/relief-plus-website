@@ -1,5 +1,6 @@
 import { clinicMap } from "./clinic-maps";
 import { articleImage } from "./article-images";
+import { clinicalReviewTime } from "./article-review";
 import type { Metadata } from "next";
 
 export const siteConfig = {
@@ -168,9 +169,9 @@ export function createBlogPostingStructuredData({
         url: pageUrl,
         name: headline,
         ...(image && { primaryImageOfPage: { "@id": image["@id"] } }),
-        ...(reviewedBy && lastReviewed && {
+        ...(reviewedBy && {
           reviewedBy: articlePerson(reviewedBy),
-          lastReviewed: lastReviewed.slice(0, 10),
+          ...(lastReviewed && { lastReviewed: clinicalReviewTime(lastReviewed).date }),
         }),
         isPartOf: { "@id": `${absoluteUrl("/blog")}#webpage` },
       },

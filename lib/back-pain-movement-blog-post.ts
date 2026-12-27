@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const backPainMovementBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "back-pain-better-with-movement",
   "path": "/blog/back-pain-better-with-movement",
   "title": "Why Does My Back Feel Better When I Move—and Hurt When I Stop?",

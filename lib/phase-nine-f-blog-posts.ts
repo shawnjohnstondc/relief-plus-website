@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 const lowBackGuideline = { title: "Low Back Pain Clinical Practice Guideline", organization: "Academy of Orthopaedic Physical Therapy", href: "https://www.orthopt.org/content/practice/clinical-practice-guidelines/low-back-pain" };
@@ -8,6 +9,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Note how long you can stand and what happens when you sit, walk, or change position.",
     takeaway: "Standing is not inherently harmful. Small position changes and a gradual increase in standing time may help, while changing leg symptoms need assessment.",
+    reviewedBy: johnstonReviewer,
     slug: "why-your-back-hurts-when-you-stand-too-long-lafayette-la-guide", path: "/blog/why-your-back-hurts-when-you-stand-too-long-lafayette-la-guide",
     title: "Why Your Back May Hurt When You Stand Too Long", seoTitle: "Why Back Pain Can Worsen With Standing | Relief Plus", description: "Learn why prolonged standing can aggravate back pain, how movement variability and load tolerance matter, and when symptoms need evaluation.", category: "Back & Spine", summary: "Standing at a counter, cooking, or waiting in line brings on back pain. Learn how time in one position, leg and hip endurance, and movement options may affect your symptoms.", datePublished: "2026-06-09T11:16:51-05:00", readTime: "7 min read",
     sections: [
@@ -22,6 +24,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask which starting exercise fits your symptoms and how to progress toward the lifting or activity you want to do.",
     takeaway: "Back stability means adjusting to a task, not keeping your spine rigid. Choose exercises you can control and change them if symptoms respond poorly.",
+    reviewedBy: johnstonReviewer,
     slug: "strengthening-your-foundation-top-three-exercises-for-low-back-stability", path: "/blog/strengthening-your-foundation-top-three-exercises-for-low-back-stability",
     title: "Three Ways to Explore Low-Back Stability—Without a One-Size-Fits-All Program", seoTitle: "Low-Back Stability Exercise Principles | Relief Plus", description: "Learn what trunk stability means and how breathing, coordination, graded exercise, and symptom response guide safe low-back training.", category: "Rehabilitation & Function", summary: "You want a stronger back, but exercise lists leave you unsure where to start. Explore three ways to practice trunk control and connect them to bending and lifting.", datePublished: "2024-04-24T09:13:45-05:00", readTime: "8 min read",
     sections: [
@@ -36,6 +39,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Bring details about the shoes, distances, and activities that trigger burning or tingling in your forefoot.",
     takeaway: "Morton’s neuroma involves irritation around a nerve in the forefoot. Similar pain can have other causes, so footwear clues alone cannot confirm it.",
+    reviewedBy: johnstonReviewer,
     slug: "understanding-and-managing-mortons-neuroma-a-comprehensive-guide", path: "/blog/understanding-and-managing-mortons-neuroma-a-comprehensive-guide",
     title: "Morton’s Neuroma: Understanding Burning Forefoot Pain", seoTitle: "Morton’s Neuroma and Forefoot Pain Guide | Relief Plus", description: "Understand interdigital nerve irritation, forefoot loading, footwear considerations, differential diagnoses, and when specialist evaluation may help.", category: "Hip & Lower Extremity", summary: "It feels as though a pebble is under the ball of your foot, or your toes burn during a walk. Learn how Morton’s neuroma can cause these symptoms and what else needs consideration.", datePublished: "2024-05-15T09:17:41-05:00", readTime: "8 min read",
     sections: [
@@ -50,6 +54,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Keep a headache and medication record, including changes from your usual pattern, to discuss with your clinician.",
     takeaway: "Recurring headaches should not automatically be blamed on posture, stress, or the neck. A clear history helps identify the right kind of care.",
+    reviewedBy: johnstonReviewer,
     slug: "headaches-that-wont-go-away-it-might-not-be-what-you-think", path: "/blog/headaches-that-wont-go-away-it-might-not-be-what-you-think",
     title: "When Headaches Keep Returning: Classification Before Assumption", seoTitle: "Persistent Headaches: Patterns and Red Flags | Relief Plus", description: "Learn why persistent headaches require classification, how migraine, tension-type, cervicogenic, TMJ, and medication-overuse patterns differ, and when to seek care.", category: "Headache", summary: "The headaches keep coming back, and the explanation still feels unclear. Learn which patterns, medicines, and associated symptoms help guide an assessment and when you need urgent care.", datePublished: "2026-03-27T10:41:03-05:00", readTime: "9 min read",
     sections: [
@@ -64,6 +69,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Discuss new or changing pain with your obstetric team and share any activity restrictions before starting musculoskeletal care.",
     takeaway: "Pain during pregnancy should not simply be dismissed as normal. Medical and obstetric concerns must be considered before treating it as a muscle or joint problem.",
+    reviewedBy: johnstonReviewer,
     slug: "pregnancy-pain-whats-normal-whats-not-and-how-to-find-relief-safely", path: "/blog/pregnancy-pain-whats-normal-whats-not-and-how-to-find-relief-safely",
     title: "Musculoskeletal Pain During Pregnancy: What Deserves Attention", seoTitle: "Back and Pelvic Pain During Pregnancy | Relief Plus", description: "A conservative guide to pregnancy-related back and pelvic discomfort, movement, sleep, activity tolerance, and when obstetric evaluation comes first.", category: "Rehabilitation & Function", summary: "Back or pelvic pain is making daily tasks harder during pregnancy. Learn which comfort and movement options may fit and which symptoms should go to your obstetric team first.", datePublished: "2026-03-28T10:44:31-05:00", readTime: "9 min read",
     sections: [
@@ -78,6 +84,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Describe where symptoms travel and report any changes in leg strength, walking, or sensation during your assessment.",
     takeaway: "Neither buttock pain nor a disc bulge on a scan confirms the cause of sciatica. Strength, sensation, and the full symptom pattern help guide the diagnosis.",
+    reviewedBy: johnstonReviewer,
     slug: "piriformis-syndrome-and-l5-s1-disc-bulge-a-comparative-insight-by-dr-shawn-johnston-at-relief-plus", path: "/blog/piriformis-syndrome-and-l5-s1-disc-bulge-a-comparative-insight-by-dr-shawn-johnston-at-relief-plus",
     title: "Piriformis-Like Pain vs. Lumbar Nerve-Root Symptoms", seoTitle: "Piriformis vs. Lumbar Disc and Sciatica Symptoms | Relief Plus", description: "Learn how buttock and leg symptoms may differ between deep-gluteal irritation and lumbar nerve-root problems—and why symptom maps or MRI alone are insufficient.", category: "Back & Spine", summary: "Pain starts in your buttock and travels into your leg. Is it a spinal nerve, the piriformis area, or something else? Learn why similar symptoms can need different care.", datePublished: "2024-03-20T08:17:57-05:00", readTime: "9 min read",
     sections: [
@@ -92,6 +99,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Record which part of the arm or hand is affected and tell your clinician about weakness or symptoms that are spreading.",
     takeaway: "The area of numbness is only one clue. Strength, reflexes, circulation, and how symptoms began can change the next step.",
+    reviewedBy: johnstonReviewer,
     slug: "understanding-arm-numbness-differentiating-causes-by-symptoms", path: "/blog/understanding-arm-numbness-differentiating-causes-by-symptoms",
     title: "Arm Numbness: Why Distribution Alone Is Not a Diagnosis", seoTitle: "Arm Numbness: Neck, Nerve, and Medical Patterns | Relief Plus", description: "Understand cervical radiculopathy, peripheral nerve entrapment, task and position effects, vascular concerns, and urgent signs associated with arm numbness.", category: "Spine & Nerve", summary: "Your arm tingles or feels numb during sleep, driving, or desk work. Learn how the neck, nerves farther down the arm, and medical causes can produce overlapping symptoms.", datePublished: "2024-03-27T11:07:27-05:00", readTime: "9 min read",
     sections: [
@@ -106,6 +114,7 @@ export const phaseNineFBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask how leg or arm symptoms will be monitored and what changes would call for imaging or referral.",
     takeaway: "Traction and hands-on care do not pull a disc back into place. Their usefulness depends on your symptoms, nerve function, and progress with active recovery.",
+    reviewedBy: johnstonReviewer,
     slug: "easing-the-grip-of-disc-bulge-with-radicular-pain-traction-and-adjusting-at-relief-plus", path: "/blog/easing-the-grip-of-disc-bulge-with-radicular-pain-traction-and-adjusting-at-relief-plus",
     title: "Disc-Related Radicular Pain: Traction, Manual Care, and Active Recovery", seoTitle: "Disc Bulge, Radicular Pain, and Traction | Relief Plus", description: "A balanced guide to disc findings, radicular symptoms, neurological screening, traction evidence, manual care, rehabilitation, imaging, and referral.", category: "Back & Spine", summary: "A disc problem may be irritating a nerve, and you are considering traction or hands-on care. Learn what these options may change, what they cannot do, and why nerve checks come first.", datePublished: "2024-03-14T16:06:04-05:00", readTime: "9 min read",
     sections: [

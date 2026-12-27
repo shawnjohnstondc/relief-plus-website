@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import { describe, expect, it } from 'vitest';
 import { blogPosts } from './blog-posts';
 import { physicalTherapyPage } from './pillar-pages';
@@ -11,7 +12,8 @@ describe('approved November 16 content', () => {
  it('registers a sourced MRI article and incoming link', () => {
   const posts = blogPosts.filter(p => p.slug === 'when-back-pain-needs-mri');
   expect(posts).toHaveLength(1); expect(posts[0].sources).toHaveLength(4);
-  expect(posts[0].reviewedBy).toBeUndefined();
+  expect(posts[0].reviewedBy).toEqual(johnstonReviewer);
+  expect(posts[0].lastReviewed).toBeUndefined();
   expect(JSON.stringify(backPainPage)).toContain(posts[0].path);
  });
  it('shares approved answers across pages and Ask Anything', () => {

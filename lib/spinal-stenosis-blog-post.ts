@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const spinalStenosisBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "leg-pain-walking-spinal-stenosis",
   "path": "/blog/leg-pain-walking-spinal-stenosis",
   "title": "Why Do My Legs Hurt When I Walk but Feel Better When I Sit?",

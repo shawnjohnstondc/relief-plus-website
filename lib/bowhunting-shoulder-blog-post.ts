@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 const reference = (number: number) => ({ text: `[${number}]`, href: `#reference-${number}` });
@@ -6,6 +7,7 @@ export const bowhuntingShoulderBlogPost: BlogPost = {
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Bring questions about your draw, practice volume, and any pain or weakness to an assessment.",
     takeaway: "A smooth draw depends on coordinated movement, not just stronger arms. A shrug alone does not prove an injury or tell you which muscle needs work.",
+  reviewedBy: johnstonReviewer,
   slug: "bowhunting-shoulder-mechanics-acadiana",
   path: "/blog/bowhunting-shoulder-mechanics-acadiana",
   title: "Bowhunting Without the Shrug: Better Shoulder Mechanics for Acadiana Hunters",

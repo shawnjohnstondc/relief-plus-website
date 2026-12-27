@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 const sources = {
@@ -15,6 +16,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask what tissue or symptom each proposed treatment targets and how progress toward your activity goals will be measured.",
     takeaway: "PRP and dry needling have different aims, evidence, and risks. Rehabilitation still connects any symptom change to a return to activity.",
+    reviewedBy: johnstonReviewer,
     slug: "prp-and-dry-needling-complementary-approaches-to-muscle-injury-treatment-at-relief-plus", path: "/blog/prp-and-dry-needling-complementary-approaches-to-muscle-injury-treatment-at-relief-plus",
     title: "PRP and Dry Needling for Muscle Injuries: Different Roles", seoTitle: "PRP and Dry Needling for Muscle Injury | Relief Plus", description: "Learn how PRP and dry needling differ, where each may fit in selected muscle injuries, and why diagnosis and progressive rehabilitation remain central.", category: "Advanced Treatment Education", summary: "A muscle injury is keeping you from activity, and you are comparing PRP with dry needling. Learn how these treatments differ and why neither automatically belongs in every recovery plan.", datePublished: "2024-03-25T07:58:35-05:00", readTime: "8 min read",
     sections: [
@@ -29,6 +31,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Discuss your standing and walking demands and ask how a needling trial would fit with your exercise plan.",
     takeaway: "Dry needling may help some people with plantar heel pain, but it does not replace gradually building the foot and calf’s ability to handle activity.",
+    reviewedBy: johnstonReviewer,
     slug: "the-effectiveness-of-dry-needling-for-plantar-fasciitis-insights-by-dr-shawn-d-johnston-at-relief-plus", path: "/blog/the-effectiveness-of-dry-needling-for-plantar-fasciitis-insights-by-dr-shawn-d-johnston-at-relief-plus",
     title: "Dry Needling for Plantar Heel Pain: Evidence and Context", seoTitle: "Dry Needling for Plantar Fasciitis | Relief Plus", description: "Learn how dry needling may fit into plantar heel pain care, what evidence shows, and why exercise and load management remain important.", category: "Treatment Education", summary: "Heel pain makes standing or walking uncomfortable, and dry needling has been suggested. Learn what the evidence supports, what remains uncertain, and how foot and calf exercises fit into care.", datePublished: "2024-03-21T08:14:39-05:00", readTime: "8 min read",
     sections: [
@@ -43,6 +46,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Bring examples of painful thumb and wrist tasks, along with any swelling, numbness, or recent injury.",
     takeaway: "Thumb-side wrist pain is not always de Quervain tenosynovitis. An assessment helps separate tendon irritation from joint, nerve, or injury-related problems.",
+    reviewedBy: johnstonReviewer,
     slug: "unraveling-dequervains-syndrome-innovative-treatments-at-relief-plus", path: "/blog/unraveling-dequervains-syndrome-innovative-treatments-at-relief-plus",
     title: "De Quervain Tenosynovitis: Understanding Thumb-Side Wrist Pain", seoTitle: "De Quervain Tenosynovitis: Care Options | Relief Plus", description: "Understand de Quervain tenosynovitis, load-related thumb-side wrist pain, assessment, rehabilitation, and when medical options may be discussed.", category: "Shoulder & Upper Extremity", summary: "Lifting a child, gripping, or using your thumb brings on pain near the wrist. Learn what de Quervain tenosynovitis means, what can feel similar, and how care may progress.", datePublished: "2024-04-19T10:04:19-05:00", readTime: "7 min read",
     sections: [
@@ -57,6 +61,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Ask how your clinician reached the working diagnosis and which changes in daily activity would show that care is helping.",
     takeaway: "A painful movement or tender spot cannot prove that a facet joint is the source. Your symptom pattern and response to care help guide the plan.",
+    reviewedBy: johnstonReviewer,
     slug: "facet-syndrome-how-chiropractic-adjustments-and-dry-needling-bring-relief", path: "/blog/facet-syndrome-how-chiropractic-adjustments-and-dry-needling-bring-relief",
     title: "Facet-Related Back Pain: What Examination Can—and Cannot—Tell Us", seoTitle: "Facet-Related Back Pain and Conservative Care | Relief Plus", description: "Learn why facet-related pain is a clinical hypothesis, how movement and neurological findings guide care, and where manual care or dry needling may fit.", category: "Back & Spine", summary: "You have been told your back pain may come from a facet joint. What does that label tell you? This article explains the limits of an examination and how treatment can still focus on meaningful progress.", datePublished: "2024-03-22T08:17:34-05:00", readTime: "7 min read",
     sections: [
@@ -71,6 +76,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "If you rely on a brace, discuss which tasks it helps and how to judge when you can use less support.",
     takeaway: "A brace does not repair a disc. If used, it should serve a clear purpose alongside a plan to rebuild movement and activity.",
+    reviewedBy: johnstonReviewer,
     slug: "when-to-wear-a-back-brace-for-disc-pain-a-balanced-approach", path: "/blog/when-to-wear-a-back-brace-for-disc-pain-a-balanced-approach",
     title: "When a Back Brace May—and May Not—Help Disc-Related Pain", seoTitle: "Back Braces for Disc-Related Pain: A Balanced Guide | Relief Plus", description: "Learn when short-term back-brace use may be reasonable, its limitations, and why active rehabilitation remains important for disc-related symptoms.", category: "Back & Spine", summary: "A back brace may feel reassuring when your back hurts. Learn when temporary support might be useful, what it cannot do for a disc, and how to keep moving safely.", datePublished: "2024-03-25T07:23:48-05:00", readTime: "7 min read",
     sections: [
@@ -85,6 +91,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Note which grips and lifting positions hurt, and mention any tingling or neck symptoms at your visit.",
     takeaway: "Elbow pain with lifting may involve a tendon, joint, muscle, or nerve. Gradual exercise should follow an assessment of the likely cause.",
+    reviewedBy: johnstonReviewer,
     slug: "why-your-elbow-hurts-when-you-lift-lafayette-la-guide", path: "/blog/why-your-elbow-hurts-when-you-lift-lafayette-la-guide",
     title: "Why Your Elbow May Hurt When You Lift", seoTitle: "Why Elbow Pain Appears During Lifting | Relief Plus", description: "Explore common lifting-related elbow pain patterns, load tolerance, neck and nerve contributions, and practical rehabilitation principles.", category: "Shoulder & Upper Extremity", summary: "Picking up a grocery bag or using a tool makes your elbow hurt. The location, grip, and wrist position can offer clues. Learn what an assessment may check and how strength is rebuilt over time.", datePublished: "2026-07-14T11:20:04-05:00", readTime: "7 min read",
     sections: [
@@ -99,6 +106,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Notice whether support or a different position helps and tell your clinician about daytime weakness or worsening night pain.",
     takeaway: "Night pain alone does not identify a shoulder condition. Position changes may help comfort, while ongoing pain or weakness needs assessment.",
+    reviewedBy: johnstonReviewer,
     slug: "why-your-shoulder-hurts-when-you-sleep-lafayette-la-guide", path: "/blog/why-your-shoulder-hurts-when-you-sleep-lafayette-la-guide",
     title: "Why Shoulder Pain Can Feel Worse at Night", seoTitle: "Why Your Shoulder Hurts During Sleep | Relief Plus", description: "Understand why shoulder symptoms may worsen at night, how positioning and daytime load interact, and when weakness or trauma needs evaluation.", category: "Shoulder & Upper Extremity", summary: "You settle into bed, then your shoulder starts aching. Learn how pressure, daytime activity, stiffness, and neck symptoms can affect night pain—and when it needs closer attention.", datePublished: "2026-06-02T11:15:48-05:00", readTime: "7 min read",
     sections: [
@@ -113,6 +121,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Track the exact pain location and how it changes after walking so your clinician can help choose the right next step.",
     takeaway: "First-step heel pain is common with plantar fasciitis, but not every sore heel has that cause. Injury, swelling, and nerve symptoms change the assessment.",
+    reviewedBy: johnstonReviewer,
     slug: "why-your-foot-hurts-when-you-first-wake-up-lafayette-la-guide", path: "/blog/why-your-foot-hurts-when-you-first-wake-up-lafayette-la-guide",
     title: "Why Your Foot May Hurt on the First Steps of the Day", seoTitle: "Morning Foot Pain and First-Step Symptoms | Relief Plus", description: "Learn why first-step heel or foot pain occurs, what else can resemble plantar fasciitis, and how progressive loading supports recovery.", category: "Hip & Lower Extremity", summary: "The first steps out of bed hurt, even though your foot felt better the night before. Learn why plantar heel pain can behave this way and which signs point toward another cause.", datePublished: "2026-07-01T11:18:51-05:00", readTime: "7 min read",
     sections: [
@@ -127,6 +136,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Describe whether going up or down is harder and whether your knee swells, locks, or gives way.",
     takeaway: "Stair pain does not automatically mean joint damage. The knee, hip, and ankle share the task, and practice should build gradually from what you can manage.",
+    reviewedBy: johnstonReviewer,
     slug: "why-your-knee-hurts-when-going-up-stairs-lafayette-la-guide", path: "/blog/why-your-knee-hurts-when-going-up-stairs-lafayette-la-guide",
     title: "Why Your Knee May Hurt When Going Up Stairs", seoTitle: "Why Knee Pain Appears on Stairs | Relief Plus", description: "Understand stair-related knee pain, patellofemoral load, hip and ankle contributions, and how strength and task progression guide recovery.", category: "Knee & Lower Extremity", summary: "Going upstairs brings on knee pain that you barely notice on level ground. Learn why stairs ask more of the knee and how strength, movement, and symptom location guide care.", datePublished: "2026-05-27T11:14:51-05:00", readTime: "7 min read",
     sections: [
@@ -141,6 +151,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Keep an accurate record of new or changing symptoms and arrange the level of care they require; use emergency care for the warning signs below.",
     takeaway: "Symptoms can develop or change after a collision. A delay alone does not show that damage is worsening, but new warning signs need prompt action.",
+    reviewedBy: johnstonReviewer,
     slug: "delayed-pain-after-a-car-accident-in-lafayette-la-why-symptoms-show-up-later", path: "/blog/delayed-pain-after-a-car-accident-in-lafayette-la-why-symptoms-show-up-later",
     title: "Why Symptoms Can Change After a Car Accident", seoTitle: "Delayed Symptoms After a Car Accident | Relief Plus", description: "Learn why pain, stiffness, headache, or dizziness may evolve after a collision and which changes require urgent or routine evaluation.", category: "Injury & Recovery", summary: "You felt one way just after a crash and different the next day. This guide explains why symptoms may change, what to record, and which warning signs need urgent care.", datePublished: "2026-04-13T10:54:50-05:00", readTime: "7 min read",
     sections: [
@@ -155,6 +166,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "For non-emergency follow-up, bring details of the collision, any medical assessment, and how your symptoms have changed.",
     takeaway: "There is no single deadline for a chiropractic visit after a crash. Emergency or medical assessment comes first when the symptoms or injury call for it.",
+    reviewedBy: johnstonReviewer,
     slug: "how-long-after-a-car-accident-should-you-see-a-chiropractor-in-lafayette-la", path: "/blog/how-long-after-a-car-accident-should-you-see-a-chiropractor-in-lafayette-la",
     title: "When Should You Seek Care After a Car Accident?", seoTitle: "When to Seek Care After a Car Accident | Relief Plus", description: "A calm guide to urgent signs, early evaluation, symptom monitoring, and where chiropractic or rehabilitation may fit after a collision.", category: "Injury & Recovery", summary: "After a crash, you may wonder whether to call a chiropractor, your doctor, or emergency services. This guide explains how symptoms and the seriousness of the collision shape that decision.", datePublished: "2026-04-15T10:55:55-05:00", readTime: "7 min read",
     sections: [
@@ -169,6 +181,7 @@ export const phaseNineDBlogPosts: BlogPost[] = [
     dateModified: "2026-09-07T12:00:00-05:00",
     nextStep: "Bring the weights, positions, driving time, and repeated tasks your job requires so the plan can address them.",
     takeaway: "Your back can often adapt to physical work. Build toward the demands of the job with manageable activity, strength, rest, and a plan that accounts for symptoms.",
+    reviewedBy: johnstonReviewer,
     slug: "the-carencro-commute-and-the-industrial-athlete-is-your-job-winning-the-war-on-your-spine", path: "/blog/the-carencro-commute-and-the-industrial-athlete-is-your-job-winning-the-war-on-your-spine",
     title: "The Carencro Commute and Building Capacity for Physical Work", seoTitle: "Carencro Commute and Physical Work Recovery | Relief Plus", description: "Practical guidance for Acadiana workers balancing driving, lifting, reaching, repetition, recovery, and a progressive return to job demands.", category: "Work & Function", summary: "A long drive to work is followed by hours of lifting, carrying, or tool use. Learn how to prepare for those demands and make a return-to-work plan that reflects your actual job.", datePublished: "2026-04-01T13:40:50-05:00", readTime: "8 min read",
     sections: [

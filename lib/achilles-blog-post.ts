@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 const aaos = "https://www.orthoinfo.org/diseases--conditions/achilles-tendinitis/";
@@ -8,6 +9,7 @@ const tear = "https://www.orthoinfo.org/diseases--conditions/achilles-tendon-rup
 const guideline = "https://www.jospt.org/doi/10.2519/jospt.2024.0302";
 
 export const achillesBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   slug: "achilles-pain-back-of-heel",
   path: "/blog/achilles-pain-back-of-heel",
   title: "Achilles Pain at the Back of Your Heel: What to Do Next",

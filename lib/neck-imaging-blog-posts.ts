@@ -1,3 +1,4 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const neckImagingBlogPosts: BlogPost[] = [
@@ -10,6 +11,7 @@ export const neckImagingBlogPosts: BlogPost[] = [
       "href": "/clinical-standards-editorial-review"
     },
     "disclaimer": "General education, not a diagnosis or individualized treatment plan.",
+    reviewedBy: johnstonReviewer,
     "slug": "cervical-collar-herniated-disc",
     "path": "/blog/cervical-collar-herniated-disc",
     "title": "Should I Wear a Cervical Collar for a Herniated Disc?",
@@ -109,6 +111,7 @@ export const neckImagingBlogPosts: BlogPost[] = [
       "href": "/clinical-standards-editorial-review"
     },
     "disclaimer": "General education, not a diagnosis or individualized treatment plan.",
+    reviewedBy: johnstonReviewer,
     "slug": "when-to-get-mri-neck-pain",
     "path": "/blog/when-to-get-mri-neck-pain",
     "title": "When Do You Need an MRI for Neck Pain?",

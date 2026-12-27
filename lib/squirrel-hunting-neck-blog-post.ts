@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const squirrelHuntingNeckPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "neck-pain-after-squirrel-hunting",
   "path": "/blog/neck-pain-after-squirrel-hunting",
   "title": "Neck Pain After Squirrel Hunting: Why Looking Up Leaves You Sore",

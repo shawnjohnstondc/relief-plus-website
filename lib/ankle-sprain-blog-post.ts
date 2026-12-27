@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const ankleSprainBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "ankle-sprain-when-to-get-checked",
   "path": "/blog/ankle-sprain-when-to-get-checked",
   "title": "Ankle Sprain: When to Get Checked and How to Start Moving Again",

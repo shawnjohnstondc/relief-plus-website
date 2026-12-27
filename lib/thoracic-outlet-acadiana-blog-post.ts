@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const thoracicOutletAcadianaBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   slug: "thoracic-outlet-syndrome-acadiana-fiddle-players-painters-hairstylists",
   path: "/blog/thoracic-outlet-syndrome-acadiana-fiddle-players-painters-hairstylists",
   title: "When Your Hands Go Numb: Thoracic Outlet Syndrome in Acadiana",

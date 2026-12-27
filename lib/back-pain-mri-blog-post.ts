@@ -1,6 +1,8 @@
+import { johnstonReviewer } from "./article-review";
 import type { BlogPost } from "./blog-posts";
 
 export const backPainMriBlogPost: BlogPost = {
+  reviewedBy: johnstonReviewer,
   "slug": "when-back-pain-needs-mri",
   "path": "/blog/when-back-pain-needs-mri",
   "title": "Do I Need an MRI for Back Pain? When Imaging Changes the Plan",

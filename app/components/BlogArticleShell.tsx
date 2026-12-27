@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { defaultArticleDisclaimer } from "@/lib/article-reading-time";
+import { clinicalReviewTime, johnstonReviewer } from "@/lib/article-review";
 import type { BlogParagraph, BlogPost } from "@/lib/blog-posts";
 import { createBlogPostingStructuredData } from "@/lib/seo";
 import ArticleCover from "./ArticleCover";
@@ -27,6 +28,9 @@ function RichText({ content }: { content: BlogParagraph }) {
 }
 
 export default function BlogArticleShell({ post }: { post: BlogPost }) {
+  const reviewer = post.reviewedBy;
+  const sameAuthor = reviewer && post.author?.href === reviewer.href;
+  const reviewed = reviewer && post.lastReviewed ? clinicalReviewTime(post.lastReviewed) : null;
   return (
     <PublicPage currentPath={post.path}>
       <JsonLd
@@ -59,15 +63,22 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[.28em] text-[#82601f]">{post.category}</p>
               <h1 className="mt-6 break-words font-serif text-4xl leading-[1.08] tracking-[-.035em] sm:text-5xl xl:text-6xl">{post.title}</h1>
+              {reviewer && (
+                <p className="mt-5 border-l-2 border-[#b08d3b] pl-4 text-sm leading-6">
+                  {sameAuthor ? "Written and clinically reviewed by " : "Clinically reviewed by "}
+                  <Link href={reviewer.href} className="font-semibold underline decoration-[#b08d3b] underline-offset-4 hover:text-[#82601f]">{reviewer.name}</Link>
+                  {reviewer.href === johnstonReviewer.href && (
+                    <span className="block text-[#12233f]/75">Founder of Relief Plus · Lafayette, Louisiana</span>
+                  )}
+                </p>
+              )}
               <p className="mt-5 max-w-3xl text-lg leading-8 sm:text-xl text-[#12233f]/75">{post.summary}</p>
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#12233f]/10 pt-4 text-sm leading-6 text-[#12233f]/80">
-                {post.author ? <span>Written by <Link href={post.author.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.author.name}</Link></span> : <span>By <Link href="/clinical-standards-editorial-review" className="underline decoration-[#b08d3b] underline-offset-4">Relief Plus Editorial</Link></span>}
+                {!sameAuthor && <span>By <Link href={post.author?.href ?? "/clinical-standards-editorial-review"} className="underline decoration-[#b08d3b] underline-offset-4">{post.author?.name ?? "Relief Plus Editorial"}</Link></span>}
                 {post.contributor && <span>{post.contributor.role}: <Link href={post.contributor.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.contributor.name}</Link></span>}
-                {post.reviewedBy && post.lastReviewed && (
-                  <span>Clinically reviewed by <Link href={post.reviewedBy.href} className="underline decoration-[#b08d3b] underline-offset-4">{post.reviewedBy.name}</Link> on <time dateTime={post.lastReviewed}>{dateFormatter.format(new Date(post.lastReviewed))}</time></span>
-                )}
                 <span>Published <time dateTime={post.datePublished}>{dateFormatter.format(new Date(post.datePublished))}</time></span>
                 {post.dateModified && <span>Updated <time dateTime={post.dateModified}>{dateFormatter.format(new Date(post.dateModified))}</time></span>}
+                {reviewed && <span>Clinically reviewed <time dateTime={post.lastReviewed} title={reviewed.clock}>{reviewed.label}</time></span>}
                 <span>{post.readTime}</span>
                 <Link href="/clinical-standards-editorial-review" className="underline decoration-[#b08d3b] underline-offset-4">Our review process</Link>
               </div>
@@ -148,12 +159,12 @@ export default function BlogArticleShell({ post }: { post: BlogPost }) {
               <Link href="/contact" className="mt-5 inline-block font-semibold underline decoration-[#b08d3b] underline-offset-4">Contact Relief Plus about an evaluation →</Link>
             </section>
 
-            {post.reviewedBy && post.lastReviewed && (
+            {post.reviewedBy && reviewed && post.reviewNote && (
               <section className="mt-16 rounded-[2rem] bg-[#12233f] p-7 text-white sm:p-9" aria-labelledby="clinical-review-heading">
                 <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#d5b765]">Clinical review</p>
                 <h2 id="clinical-review-heading" className="mt-3 font-serif text-3xl">Clinically reviewed by <Link href={post.reviewedBy.href} className="underline decoration-[#d5b765] underline-offset-4">{post.reviewedBy.name}</Link></h2>
-                <p className="mt-3 text-sm font-semibold text-[#d5b765]">Reviewed <time dateTime={post.lastReviewed}>{dateFormatter.format(new Date(post.lastReviewed))}</time></p>
-                {post.reviewNote && <p className="mt-5 max-w-3xl leading-7 text-white/75">{post.reviewNote}</p>}
+                <p className="mt-3 text-sm font-semibold text-[#d5b765]">Reviewed <time dateTime={post.lastReviewed} title={reviewed.clock}>{reviewed.label}</time></p>
+                <p className="mt-5 max-w-3xl leading-7 text-white/75">{post.reviewNote}</p>
                 <Link href={post.reviewedBy.href} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 py-2 text-sm font-semibold hover:border-[#d5b765] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d5b765]">Reviewer profile →</Link>
               </section>
             )}
