@@ -76,6 +76,13 @@ describe('the answers shown to patients', () => {
       expect(text(q)).toContain('337-565-4200');
       expect(answers(q)[0].path).not.toBe('/#first-visit-cost');
     });
+  it('distinguishes cash prices and insurance for combined dry needling visits', () => {
+    const cost = text('What does dry needling cost with other treatments?');
+    for (const price of ['$145', '$65', '$74']) expect(cost).toContain(price);
+    expect(cost).toMatch(/insurance/i);
+    expect(cost).toMatch(/coverage|depends on|your plan/i);
+    expect([cost, text('How long is a dry needling session?')].join(' ')).not.toMatch(/most visits/i);
+  });
   it('preserves the numbered treatment links for pricing', () => {
     expect(answers('Dry needling cost')[0].path).toBe(libraryPath + '#treatments-34');
     expect(answers('Laser therapy cost')[0].path).toBe(libraryPath + '#treatments-35');

@@ -1,4 +1,4 @@
-import { dryNeedlingOnlyPrice, firstVisitPrice } from "@/lib/dry-needling-visit";
+import { dryNeedlingOnlyPrice, firstVisitPrice, standardFollowUpPrice } from "@/lib/dry-needling-visit";
 import { clinicHours } from "@/lib/clinic-hours";
 import { directions } from "@/lib/clinic-maps";
 import type { Metadata } from "next";
@@ -175,7 +175,7 @@ export default function Home() {
             </article>
             <article className="flex flex-col rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-6">
               <h3 id="first-visit-cost" data-answer-section="" className="scroll-mt-16 font-serif text-2xl leading-tight">What will the first visit cost?</h3>
-              <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Cash prices</strong> are {`$${firstVisitPrice}`} for a first visit, $74 for a standard follow-up and $45 for an adjustment only. A <Link href="/dry-needling-lafayette#visit-pricing" className="font-semibold underline underline-offset-4">follow-up for dry needling only</Link> costs {`$${dryNeedlingOnlyPrice}`}.</p>
+              <p className="mt-3 leading-7 text-white/85"><strong className="text-white">Cash prices</strong> are {`$${firstVisitPrice}`} for a first visit, {`$${standardFollowUpPrice}`} for a standard follow-up and $45 for an adjustment only. A <Link href="/dry-needling-lafayette#visit-pricing" className="font-semibold underline underline-offset-4">dry needling follow-up</Link> costs {`$${dryNeedlingOnlyPrice}`} for dry needling alone or {`$${standardFollowUpPrice}`} total with other treatments.</p>
               <p className="mt-2 leading-7 text-white/85"><strong className="text-white">Using insurance?</strong> If your deductible applies and you haven’t met it, a first visit is typically $121–$161 and follow-ups are typically $67–$89 each. Your actual cost depends on your plan and services.</p>
               <p className="mt-2 leading-7 text-white/85">For a physical therapy evaluation, injection or other specific service, <a href="tel:+13375654200" className="font-semibold underline underline-offset-4">call 337-565-4200</a> to confirm the fee and what it includes.</p>
               <a href="#visit-cost-details" className="mt-3 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d58a] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">See how insurance costs work</a>

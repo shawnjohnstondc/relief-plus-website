@@ -1,4 +1,7 @@
-import { dryNeedlingCostFaq, dryNeedlingExperience, dryNeedlingOnlyPrice, firstVisitPrice } from "./dry-needling-visit";
+import {
+  dryNeedlingCostFaq, dryNeedlingDuration, dryNeedlingExperience, dryNeedlingOnlyPrice,
+  firstVisitPrice, insuranceCostNote, standardFollowUpPrice,
+} from "./dry-needling-visit";
 import { dryNeedlingAftercareAnswer } from "./patient-care-answers";
 import type { PillarPageData } from "./pillar-pages";
 
@@ -299,15 +302,16 @@ export const dryNeedlingPage: PillarPageData = {
   h1: "Dry needling in Lafayette, LA",
   seoTitle: "Dry Needling in Lafayette, LA",
   seoDescription:
-    `Dry needling in Lafayette, LA with Dr. Shawn Johnston. Cash prices are $${firstVisitPrice} for your first visit and $${dryNeedlingOnlyPrice} for dry needling only at follow-up. No referral needed.`,
+    `Dry needling in Lafayette, LA. Your first visit is $${firstVisitPrice} cash. Follow-ups are $${dryNeedlingOnlyPrice} for dry needling alone or $${standardFollowUpPrice} with other treatments. No referral needed.`,
   heroDescription:
     "You don’t need a referral. If dry needling is right for you, Dr. Johnston can start treatment at your first visit.",
   visitPricing: {
     rates: [
       { name: "First visit", price: firstVisitPrice },
       { name: "Follow-up for dry needling only", price: dryNeedlingOnlyPrice },
+      { name: "Follow-up with other treatments", price: standardFollowUpPrice },
     ],
-    note: "Plan on about 15 minutes for dry needling alone. Most visits include other care and take longer.",
+    note: `${dryNeedlingDuration} ${insuranceCostNote}`,
   },
   heroPoints: [
     "A thin, solid needle targets a sensitive area in a muscle.",
@@ -390,7 +394,7 @@ export const dryNeedlingPage: PillarPageData = {
     {
       question: "How long does a dry needling appointment take?",
       searchAliases: ["How long does dry needling take?", "How long is a dry needling session?", "Dry needling appointment length"],
-      answer: "If you’re coming in for dry needling alone, plan on about 15 minutes. Most visits also include other treatments and take longer. Allow extra time for the exam at your first visit.",
+      answer: `${dryNeedlingDuration} Allow extra time for your first exam or any other treatments.`,
     },
     {
       question: "Do I need a referral for dry needling?",
