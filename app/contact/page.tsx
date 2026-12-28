@@ -11,7 +11,7 @@ export default function Page() { return <><JsonLd data={createBreadcrumbStructur
   { eyebrow: "Clinic Information", title: "Call or visit Relief Plus.", items: [
     { title: "Phone", description: "(337) 565-4200", href: "tel:+13375654200", actionLabel: "Call Relief Plus" },
     { title: "Address", description: "112 Arabian Dr.\nLafayette, LA 70507", href: directions, actionLabel: "Get directions" },
-    { title: "Email", description: "myreliefplus@gmail.com", href: "mailto:myreliefplus@gmail.com", actionLabel: "Email Relief Plus" },
+    { title: "Email", description: "info@myreliefplus.com", href: "mailto:info@myreliefplus.com", actionLabel: "Email Relief Plus" },
     { title: "Referral Fax", description: "(337) 565-4201" },
     { title: "Care for patients in Carencro", description: "Learn more about Relief Plus care for patients traveling from the Carencro area.", href: "/chiropractor-carencro-la" },
   ], paragraphs: ["Please do not use ordinary email for urgent concerns or assume it is a secure way to transmit medical information. Call the clinic for scheduling and instructions about records or referrals."] },

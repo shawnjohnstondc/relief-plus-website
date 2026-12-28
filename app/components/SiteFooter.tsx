@@ -37,7 +37,7 @@ export default function SiteFooter() {
             <span>Relief Plus</span>
             <a href={directions} className="hover:text-white" aria-label="Get directions to Relief Plus at 112 Arabian Dr. Lafayette, LA 70507"><span>112 Arabian Dr.<br />Lafayette, LA 70507</span></a>
             <a href="tel:+13375654200" className="hover:text-white" aria-label="Call Relief Plus at 337-565-4200">(337) 565-4200</a>
-            <a href="mailto:myreliefplus@gmail.com" className="break-all hover:text-white">myreliefplus@gmail.com</a>
+            <a href="mailto:info@myreliefplus.com" className="break-all hover:text-white">info@myreliefplus.com</a>
           </address>
         </div>
       </div>

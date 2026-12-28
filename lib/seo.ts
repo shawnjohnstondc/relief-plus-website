@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Relief Plus",
   url: "https://www.myreliefplus.com",
   telephone: "+1-337-565-4200",
-  email: "myreliefplus@gmail.com",
+  email: "info@myreliefplus.com",
   faxNumber: "+1-337-565-4201",
   address: {
     streetAddress: "112 Arabian Dr.",

@@ -512,7 +512,7 @@ function HomeFooter() {
               <p>
                 <a href="tel:+13375654200" aria-label="Call Relief Plus at 337-565-4200">(337) 565-4200</a>
               </p>
-              <p><a href="mailto:myreliefplus@gmail.com">myreliefplus@gmail.com</a></p>
+              <p><a href="mailto:info@myreliefplus.com">info@myreliefplus.com</a></p>
               <p>
                 <Link href="/contact">Contact Relief Plus</Link>
               </p>
