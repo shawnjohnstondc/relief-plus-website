@@ -18,6 +18,14 @@ export const libraryPath = '/faq-lafayette/patient-questions' as const;
 export type LibraryAnswer = { question: string; answer: string; aliases: string[]; source: string; extraLink?: { href: string; label: string } };
 const item = (question: string, answer: string, aliases: string[] = [], source = '/contact', extraLink?: LibraryAnswer['extraLink']): LibraryAnswer => ({ question, answer, aliases, source, extraLink });
 
+// The first searchable FAQ on each page already has a numbered link.
+// Keep these together so new questions come after all three original links.
+const treatmentQuestions = [physicalTherapyPage, dryNeedlingPage, laserPage].map(page =>
+  page.faqs.flatMap(faq => faq.searchAliases
+    ? [item(faq.question, faq.answer, faq.searchAliases, page.path + '#common-questions')]
+    : []),
+);
+
 // Clinic policies are maintained here; clinical summaries below reuse the same
 // source data as the condition and treatment pages so edits stay in sync.
 export const answerGroups = [
@@ -99,12 +107,8 @@ export const answerGroups = [
     item('Are PRP and ozone the same?', 'No. PRP, ozone and cellular therapies are distinct procedures with different evidence, risks and candidacy requirements.', ['Are all regenerative treatments the same?'], '/faq-lafayette'),
     item('Does Dr. Johnston perform epidural injections?', 'No. Dr. Johnston does not perform epidural injections. When appropriate, he coordinates or refers patients to a qualified medical specialist for that decision and procedure.', ['Do you do epidural injections?', 'Do you give epidural steroid shots?'], '/blog/when-does-an-epidural-steroid-injection-work-for-sciatica'),
     item('What services do you offer?', 'Relief Plus offers chiropractic care, physical therapy and regenerative medicine. Other options include dry needling, laser therapy and shockwave therapy. You can tell us what hurts without choosing a treatment first.', ['What do y’all do?', 'What treatments are available?', 'List of services'], '/services'),
-    // Append these so existing question links keep their original numbers.
-    ...[physicalTherapyPage, dryNeedlingPage, laserPage].flatMap(page =>
-      page.faqs.flatMap(faq => faq.searchAliases
-        ? [item(faq.question, faq.answer, faq.searchAliases, page.path + '#common-questions')]
-        : []),
-    ),
+    ...treatmentQuestions.flatMap(questions => questions.slice(0, 1)),
+    ...treatmentQuestions.flatMap(questions => questions.slice(1)),
   ] },
   { id: 'walking-leg-pain', title: 'Leg pain that comes on when walking', items: walkingLegPainAnswers },
   { id: 'ankle-instability', title: 'An ankle that keeps giving way', items: ankleInstabilityAnswers },

@@ -1,3 +1,4 @@
+import { dryNeedlingExperience } from "@/lib/dry-needling-visit";
 import type { Metadata } from "next";
 import JsonLd from "@/app/components/JsonLd";
 import ProviderPageShell from "@/app/components/ProviderPageShell";
@@ -68,7 +69,8 @@ export default function DrShawnJohnstonPage() {
             eyebrow: "Selected Training",
             title: "Continuing study across movement and musculoskeletal care.",
             paragraphs: [
-              "Dr. Johnston’s owner-verified training includes Dry Needling through the American Dry Needling Association, Class IV Laser Therapy through LightForce, Titleist Performance Institute Level I, Selective Functional Movement Assessment training, and Motion Palpation Institute coursework.",
+              dryNeedlingExperience,
+              "His other training includes Class IV Laser Therapy through LightForce, Titleist Performance Institute Level I, Selective Functional Movement Assessment training, and Motion Palpation Institute coursework.",
               "His continuing education has included spinal and extremity assessment, rehabilitation, gait, whiplash-associated disorders, TMJ and orofacial rehabilitation, movement, and related musculoskeletal topics. He has also presented on Selective Functional Movement Assessment for other healthcare professionals. This presentation history is described narrowly and is not intended to imply a broader academic appointment.",
             ],
           },

@@ -63,6 +63,9 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
       has(/^(?:(?:what is|whats|can i (?:get|have)|give me|where is|please|send me|your|yalls|the|office|physical|clinic|relief plus) )*(?:address|location|map|lafayette|locations)$/))
     return address();
 
+  const dryNeedling = has(/\bdry needl(?:ing|e)\b/);
+  if (dryNeedling && has(/\b(?:blood thinners?|pregnant|safe for me|aftercare|sore(?:ness)?|bruising|side effects?|risks?)\b/)) return;
+
   // Distinguish a doctor's order for therapy from a general coverage question.
   if (has(/\b(?:referral|prescription|order) for therapy\b/)) return faq('Do I need a referral for physical therapy?');
   const referral = has(/\b(?:referral|referred|refer me|prescription|doctors? (?:order|note|script)|order for pt|direct access|self refer|need (?:my |a )?doctor(?:s)? (?:first|to)|doctor before)\b/);
@@ -70,6 +73,7 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
     return faq('Do I need a VA referral for chiropractic care through VA Community Care?');
   if (referral && !has(/\b(?:surgery|surgeon|drug|medication|meds|injection|pain pills|prescribe|mri|x ray|specialist)\b/)) {
     if (pt) return faq('Do I need a referral for physical therapy?');
+    if (dryNeedling) return faq('Do I need a referral for dry needling?');
     if (chiropractic || has(/\breferral\b|\bself refer\b/)) return faq('Do I need a referral for chiropractic care?');
   }
   if (estimate) return faq('Can I get a good faith estimate?');
@@ -84,6 +88,7 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
   if (cost && !has(/\bhow much (?:water|pain|exercise|weight|time|sleep|walking|rest|ice|activity|pressure|longer|should i|can i|do i need|can you lift)\b/)) {
     if (pt) return faq('What does a physical therapy evaluation cost?');
     if (has(/\b(?:mri|x rays?|xrays?|imaging|scans?)\b/)) return faq('How much does a visit cost?');
+    if (dryNeedling) return faq('How much does dry needling cost at Relief Plus?');
     if (chiropractic || (!service && (first || has(/\b(?:cash|self pay|follow up|without insurance|no insurance|uninsured|out of pocket)\b/))))
       return index.chunks.find(p => p.path === '/#first-visit-cost') ?? faq('How much does a visit cost?');
     if (visit || service || has(/\b(?:prices?|pricing|costs?|fees?|rates?|charges?|how much do you charge)\b|^how much$/))
@@ -110,9 +115,15 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
   if (has(/\b(?:how many (?:visits|sessions|treatments|appointment|times (?:do|will) i (?:need to |have to )?come)|how often (?:will|do|should) i (?:need to come|have to come|come|visit)|number of visits)\b/))
     return faq('How many visits will I need?');
   if (has(/\b(?:adjust\w*|crack\w*)\b/) && has(/\b(?:(?:every|each) (?:visit|appointment|time)|always)\b/)) return faq('Will I be adjusted at every visit?');
+  const duration = has(/\b(?:how long|duration|length|minutes|time should i (?:plan|allow))\b/);
+  if (dryNeedling && !has(/\b(?:book|schedule|make|change|cancel|reschedule|after|before|until)\b/)) {
+    if ((visit && duration) || has(/^(?:how (?:long|much time|many minutes) does dry needling (?:(?:usually|typically) )?take|dry needling duration)$/))
+      return faq('How long does a dry needling appointment take?');
+    if (!insurance && ((first && visit) || has(/\bnew patients?\b/))) return faq('Can I get dry needling on my first visit?');
+  }
   if ((first || has(/\bsame day\b/)) && has(/\b(?:adjust\w*|crack\w*|(?:be|get) treated|treat me|start (?:care|treatment)|receive treatment)\b/))
     return faq('Do you adjust on the first visit?');
-  if (visit && has(/\b(?:how long|duration|length|minutes|time should i (?:plan|allow))\b/))
+  if (visit && duration)
     return faq('How long does a visit take?') ?? phone();
   if ((first && visit && !has(/\b(?:book|schedule|make|change|cancel|reschedule)\b/)) ||
       has(/\b(?:what (?:happens|to expect) (?:when i|at my|on my)|first time (?:here|there|patient|i come|i visit)|first time coming)\b/))

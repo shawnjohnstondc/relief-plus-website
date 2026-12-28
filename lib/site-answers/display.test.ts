@@ -44,7 +44,9 @@ describe('the answers shown to patients', () => {
     ['Balance testing', 'Tell Jeanne'],
     ['How much is laser therapy?', 'cost of each laser session'],
     ['Class 4 laser price', 'cost of each laser session'],
-    ['Dry needling cost', 'separate charge'],
+    ['Dry needling cost', '$145'],
+    ['What do you charge for dry needling?', '$65'],
+    ['How long is a dry needling session?', '15 minutes'],
     ['My knee hurts', 'knee'],
     ['aching right knee', 'knee'],
     ['stiff lower back', 'back'],
@@ -53,7 +55,7 @@ describe('the answers shown to patients', () => {
   ])('answers %s', (query, expected) => expect(text(query)).toContain(expected));
 
   it.each(['Do you treat a broken collarbone?', 'Do you do massage therapy?', 'do you have massage?', 'Do yall accept Cigna insurance?',
-    'Can you do dry needling with blood thinners?', 'Is physical therapy safe for me while pregnant?'])(
+    'Can you do dry needling with blood thinners?', 'Can I get dry needling on my first visit while pregnant?', 'Is physical therapy safe for me while pregnant?'])(
     'avoids a speculative answer to %s', q => expect(answers(q)).toEqual([]));
 
   it.each(['Friday morning appointments', 'Can I get in Friday?', 'Any openings on Fri?', 'Do you have walk ins on Friday?'])(
@@ -74,6 +76,10 @@ describe('the answers shown to patients', () => {
       expect(text(q)).toContain('337-565-4200');
       expect(answers(q)[0].path).not.toBe('/#first-visit-cost');
     });
+  it('preserves the numbered treatment links for pricing', () => {
+    expect(answers('Dry needling cost')[0].path).toBe(libraryPath + '#treatments-34');
+    expect(answers('Laser therapy cost')[0].path).toBe(libraryPath + '#treatments-35');
+  });
   it('leaves published words alone', () => {
     const words = new Set(index.chunks.flatMap(p => (p.text + ' ' + p.heading).toLowerCase().match(/[a-z]+/g) ?? []));
     expect([...words].filter(w => correctSearchSpelling(w) !== w)).toEqual([]);

@@ -64,7 +64,8 @@ describe('patient search phrasing', () => {
   it('keeps pricing and aftercare separate from general dry needling questions', () => {
     const price = searchSite(index, 'dryneedling cost')[0];
     expect(price?.heading).toBe('How much does dry needling cost at Relief Plus?');
-    expect(price?.text).toContain('separate charge');
+    expect(price?.text).toContain('$145');
+    expect(price?.text).toContain('$65');
     expect(price?.text).toContain('337-565-4200');
     expect(searchSite(index, 'dryneedling aftercare')[0]?.heading).toBe('What should I watch for after dry needling?');
   });

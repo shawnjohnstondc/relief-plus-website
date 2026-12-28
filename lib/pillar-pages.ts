@@ -36,6 +36,10 @@ export type PillarPageData = {
   seoDescription: string;
   heroDescription: string;
   bookingGuidance?: string;
+  visitPricing?: {
+    rates: { name: string; price: number }[];
+    note: string;
+  };
   heroPoints: string[];
   overviewTitle: string;
   overviewParagraphs: string[];

@@ -1,3 +1,4 @@
+import { dryNeedlingCostFaq } from "@/lib/dry-needling-visit";
 import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "@/lib/referral-guidance";
 import Link from "next/link";
 import { neckImagingFaqs } from "@/lib/neck-imaging-answers";
@@ -27,7 +28,8 @@ const categories = [
     { question: "What does physical therapy focus on?", answer: "Physical therapy helps you build movement, strength, and endurance for activities such as walking, lifting, working, or playing a sport. The starting point and pace depend on your needs.", href: "/physical-therapy-lafayette", actionLabel: "What to expect at your first PT visit" },
     { question: "Can physical therapy work alongside chiropractic?", answer: "Yes, when each has a clear role. They may also be used independently depending on the condition and examination." },
   ] },
-  { eyebrow: "Dry Needling", title: "Questions about needling.", items: [
+  { eyebrow: "Dry Needling", title: "Questions about dry needling.", items: [
+    { ...dryNeedlingCostFaq, href: "/dry-needling-lafayette#visit-pricing", actionLabel: "See prices and how long to plan for your visit" },
     { question: "Is dry needling an injection?", answer: "No. Dry needling uses a thin, solid filament needle and does not inject medication.", href: "/trigger-point-injections-lafayette", actionLabel: "Compare dry needling and trigger point injections" },
     { question: "Does dry needling replace exercise?", answer: "Usually not when the goal requires greater strength, movement, or load tolerance. It may create a more comfortable opportunity for active care.", href: "/dry-needling-lafayette", actionLabel: "What to expect from dry needling" },
   ] },

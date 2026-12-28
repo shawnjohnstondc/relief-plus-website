@@ -370,6 +370,7 @@ export function createProviderProfileStructuredData({
 }
 
 type ServiceStructuredDataInput = {
+  cashRates?: { name: string; price: number }[];
   name: string;
   breadcrumbLabel?: string;
   parent?: { href: `/${string}`; name: string };
@@ -378,6 +379,7 @@ type ServiceStructuredDataInput = {
 };
 
 export function createServiceStructuredData({
+  cashRates,
   name,
   breadcrumbLabel = name,
   parent,
@@ -398,6 +400,15 @@ export function createServiceStructuredData({
         provider: {
           "@id": `${siteConfig.url}/#medical-business`,
         },
+        ...(cashRates?.length && {
+          offers: cashRates.map(rate => ({
+            "@type": "Offer",
+            name: `${rate.name} (cash price)`,
+            price: rate.price,
+            priceCurrency: "USD",
+            url: `${pageUrl}#visit-pricing`,
+          })),
+        }),
         areaServed: [
           "Lafayette, Louisiana",
           "Carencro, Louisiana",

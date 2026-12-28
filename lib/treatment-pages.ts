@@ -1,3 +1,4 @@
+import { dryNeedlingCostFaq, dryNeedlingExperience, dryNeedlingOnlyPrice, firstVisitPrice } from "./dry-needling-visit";
 import { dryNeedlingAftercareAnswer } from "./patient-care-answers";
 import type { PillarPageData } from "./pillar-pages";
 
@@ -298,9 +299,16 @@ export const dryNeedlingPage: PillarPageData = {
   h1: "Dry needling in Lafayette, LA",
   seoTitle: "Dry Needling in Lafayette, LA",
   seoDescription:
-    "Considering dry needling for muscle pain in Lafayette, LA? Learn how Dr. Shawn Johnston evaluates trigger points, what needling feels like and what to expect.",
+    `Dry needling in Lafayette, LA with Dr. Shawn Johnston. Cash prices are $${firstVisitPrice} for your first visit and $${dryNeedlingOnlyPrice} for dry needling only at follow-up. No referral needed.`,
   heroDescription:
-    "Does a tender spot in your neck or shoulder hurt when you turn or reach? At Relief Plus, Dr. Shawn Johnston checks whether a muscle is contributing to your pain before discussing dry needling with you.",
+    "You don’t need a referral. If dry needling is right for you, Dr. Johnston can start treatment at your first visit.",
+  visitPricing: {
+    rates: [
+      { name: "First visit", price: firstVisitPrice },
+      { name: "Follow-up for dry needling only", price: dryNeedlingOnlyPrice },
+    ],
+    note: "Plan on about 15 minutes for dry needling alone. Most visits include other care and take longer.",
+  },
   heroPoints: [
     "A thin, solid needle targets a sensitive area in a muscle.",
     "No medicine is injected.",
@@ -309,12 +317,12 @@ export const dryNeedlingPage: PillarPageData = {
   provider: {
     name: "Dr. Shawn Johnston",
     href: "/dr-shawn-johnston-dc",
-    description: "Shawn D. Johnston, D.C., provides dry needling at Relief Plus in Lafayette. He trained in dry needling through the American Dry Needling Association.",
+    description: `Shawn D. Johnston, D.C., provides dry needling at Relief Plus in Lafayette. ${dryNeedlingExperience}`,
   },
   featureImage: {
     src: "/dry-needling-shoulder-relief-plus.png",
     alt: "Shawn D. Johnston, D.C., performing dry needling for a patient’s shoulder at Relief Plus",
-    caption: "Dry needling may be considered for selected muscular pain and movement limitations after evaluation.",
+    caption: "Dr. Shawn Johnston has performed dry needling at more than 40,000 visits since his training in 2015.",
   },
   overviewTitle: "What is a trigger point?",
   definitionParagraphs: [
@@ -378,10 +386,21 @@ export const dryNeedlingPage: PillarPageData = {
   ],
   faqs: [
     { question: "What should I watch for after dry needling?", answer: dryNeedlingAftercareAnswer },
+    dryNeedlingCostFaq,
     {
-      question: "How much does dry needling cost at Relief Plus?",
-      searchAliases: ["Dry needling cost", "How much does dry needling cost?", "dry needling price"],
-      answer: "Call 337-565-4200 before your visit. Ask what the evaluation costs, whether dry needling would be a separate charge and what your insurance plan may cover.",
+      question: "How long does a dry needling appointment take?",
+      searchAliases: ["How long does dry needling take?", "How long is a dry needling session?", "Dry needling appointment length"],
+      answer: "If you’re coming in for dry needling alone, plan on about 15 minutes. Most visits also include other treatments and take longer. Allow extra time for the exam at your first visit.",
+    },
+    {
+      question: "Do I need a referral for dry needling?",
+      searchAliases: ["Dry needling referral", "Can I schedule dry needling without a referral?"],
+      answer: "No. You can call Relief Plus directly to schedule dry needling with Dr. Johnston. If you plan to use insurance, check whether your plan requires a referral or prior approval for coverage.",
+    },
+    {
+      question: "Can I get dry needling on my first visit?",
+      searchAliases: ["Dry needling first visit", "Can new patients get dry needling at their first appointment?"],
+      answer: "Yes. Dr. Johnston will ask about your symptoms and check which movements hurt. If dry needling is appropriate and you want to try it, he can treat you during that visit.",
     },
     {
       question: "Is dry needling the same as acupuncture?",
@@ -400,9 +419,9 @@ export const dryNeedlingPage: PillarPageData = {
       answer: "Yes, when appropriate. Movement and rehabilitation often remain important for building capacity and addressing contributing factors.",
     },
   ],
-  ctaTitle: "Find out whether dry needling fits your plan.",
+  ctaTitle: "Schedule a dry needling visit in Lafayette.",
   ctaDescription:
-    "Call Relief Plus to schedule an evaluation for muscular pain, trigger points, or movement restriction in Lafayette.",
+    "Call Relief Plus and tell us if you’re coming in for dry needling alone or would like to discuss other care. We’ll help you set aside enough time.",
 };
 
 export const laserPage: PillarPageData = {
