@@ -1,11 +1,15 @@
 import {
-  dryNeedlingCostFaq, dryNeedlingDuration, dryNeedlingExperience, dryNeedlingOnlyPrice,
-  firstVisitPrice, insuranceCostNote, standardFollowUpPrice,
+  dryNeedlingCostFaq, dryNeedlingDuration, dryNeedlingExperience,
 } from "./dry-needling-visit";
+import { dryNeedlingOnlyPrice, firstVisitPrice, insuranceCostNote, standardFollowUpPrice } from "./visit-pricing";
 import { dryNeedlingAftercareAnswer } from "./patient-care-answers";
 import type { PillarPageData } from "./pillar-pages";
 
 export const prpPage: PillarPageData = {
+  visitDetails: {
+    heading: "Before a PRP consultation",
+    note: "Ask who will evaluate your joint or tendon and how much time to set aside. Request an estimate that covers the exam, blood draw, preparation and injection so you know which costs are included.",
+  },
   path: "/prp-therapy-lafayette",
   breadcrumbLabel: "PRP Therapy",
   eyebrow: "Before an injection",
@@ -99,6 +103,10 @@ export const prpPage: PillarPageData = {
 };
 
 export const ozonePage: PillarPageData = {
+  visitDetails: {
+    heading: "Before an ozone consultation",
+    note: "Ask who will examine you and what alternatives you can discuss at that visit. Confirm how long the consultation takes and whether the quoted fee includes an injection.",
+  },
   path: "/ozone-injection-therapy-lafayette",
   breadcrumbLabel: "Ozone Injection Therapy",
   eyebrow: "Evidence and safety",
@@ -199,6 +207,10 @@ export const ozonePage: PillarPageData = {
 };
 
 export const triggerPointPage: PillarPageData = {
+  visitDetails: {
+    heading: "Planning your first visit",
+    note: "Ashton Reed, M.D., oversees selected injection care. When you call, confirm who will examine you, how long to allow and whether an injection would carry a separate fee.",
+  },
   path: "/trigger-point-injections-lafayette",
   breadcrumbLabel: "Trigger Point Injections",
   eyebrow: "Muscle pain",
@@ -305,7 +317,8 @@ export const dryNeedlingPage: PillarPageData = {
     `Dry needling in Lafayette, LA. Your first visit is $${firstVisitPrice} cash. Follow-ups are $${dryNeedlingOnlyPrice} for dry needling alone or $${standardFollowUpPrice} with other treatments. No referral needed.`,
   heroDescription:
     "You don’t need a referral. If dry needling is right for you, Dr. Johnston can start treatment at your first visit.",
-  visitPricing: {
+  visitDetails: {
+    heading: "Cash prices and visit length",
     rates: [
       { name: "First visit", price: firstVisitPrice },
       { name: "Follow-up for dry needling only", price: dryNeedlingOnlyPrice },
@@ -429,6 +442,10 @@ export const dryNeedlingPage: PillarPageData = {
 };
 
 export const laserPage: PillarPageData = {
+  visitDetails: {
+    heading: "Your first laser appointment",
+    note: "Dr. Johnston trained in Class IV laser therapy through LightForce. He’ll examine the area first. When booking, ask how much time to allow for the exam and laser session and what each costs.",
+  },
   path: "/class-iv-laser-therapy-lafayette",
   breadcrumbLabel: "Class IV Laser Therapy",
   eyebrow: "Shawn D. Johnston, D.C.",
@@ -534,6 +551,10 @@ export const laserPage: PillarPageData = {
 };
 
 export const shockwavePage: PillarPageData = {
+  visitDetails: {
+    heading: "Your first shockwave appointment",
+    note: "Dr. Johnston has practiced chiropractic in Lafayette since 2008. Bring a list of exercises or treatments you’ve tried. Ask about the exam fee, the cost per session and how long to allow for each.",
+  },
   path: "/shockwave-therapy-lafayette",
   breadcrumbLabel: "Shockwave Therapy",
   eyebrow: "Shawn D. Johnston, D.C.",

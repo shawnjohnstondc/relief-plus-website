@@ -4,6 +4,10 @@ export const decompressionPage: PillarPageData = {
   path: "/spinal-decompression-lafayette",
   breadcrumbLabel: "Spinal Decompression",
   eyebrow: "Shawn D. Johnston, D.C.",
+  visitDetails: {
+    heading: "Planning your first visit",
+    note: "Dr. Johnston has practiced chiropractic in Lafayette since 2008. Tell him which positions change your symptoms. When you call, ask how long the exam takes and what you’d pay for the exam and a traction session.",
+  },
   h1: "Spinal decompression in Lafayette, LA",
   seoTitle: "Spinal Decompression in Lafayette, LA",
   seoDescription:

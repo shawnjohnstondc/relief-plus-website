@@ -13,6 +13,10 @@ import { chiropracticPage, physicalTherapyPage, regenerativePage } from '../pill
 import { laserPage, dryNeedlingPage, shockwavePage, prpPage, ozonePage, triggerPointPage } from '../treatment-pages';
 import { conflictingAddressFaq, outsideRecordsFaq, sciaticaDrivingFaq, sciaticaRoadTripPath, vaCommunityCareFaq } from "../nov23-patient-answers";
 import { decompressionPage } from '../decompression-page';
+import {
+  carencroSciaticaAnswer, chiropracticCostQuestion, combinedCareAnswer,
+  generalCostAnswer, lafayetteShockwaveAnswer, noReferralAnswer,
+} from '../visit-pricing';
 
 export const libraryPath = '/faq-lafayette/patient-questions' as const;
 export type LibraryAnswer = { question: string; answer: string; aliases: string[]; source: string; extraLink?: { href: string; label: string } };
@@ -74,11 +78,29 @@ export const answerGroups = [
   { id: 'insurance', title: 'Insurance & costs', items: [
     item('Which insurance plans do you accept?', 'Insurance benefits and network participation vary by your exact plan, provider and service. Call 337-565-4200 with your insurance card handy. We can check your network, any referral or approval requirements and what you may owe. A carrier name alone does not establish in-network status or guarantee coverage or payment.', ['Do you take insurance?', 'What insurance do you take?']),
     ...['Medicare', 'Blue Cross and Blue Shield', 'UnitedHealthcare', 'VA', 'Verity', 'Healthy Blue'].map(name => name === 'VA' ? item(vaCommunityCareFaq.question, vaCommunityCareFaq.answer, ['Do you accept VA?', 'VA referral', 'Veterans Community Care', 'VA authorization', 'can I use VA benefits for chiropractic'], 'https://www.va.gov/resources/how-to-get-community-care-referrals-and-schedule-appointments/') : item(`Do you accept ${name}?`, `Insurance benefits and network participation vary by your exact plan, provider and service. Call 337-565-4200 with your insurance card handy. We can check your network, any referral or approval requirements and what you may owe. A carrier name alone does not establish in-network status or guarantee coverage or payment.`, name === 'Blue Cross and Blue Shield' ? ['Do you take BCBS?', 'Do you take Blue Cross?'] : [])),
-    item('How much does a visit cost?', 'Your cost depends on the visit, treatment and any insurance benefits you use. Call 337-565-4200 to confirm the price for your service and ask what it includes.', [], '/new-patients#costs', { href: '/#first-visit-cost', label: 'See cash prices and insurance examples' }),
+    item('How much does a visit cost?', generalCostAnswer,
+      [chiropracticCostQuestion, 'How much is a chiropractic visit without insurance?', 'Cash price for a chiropractor in Lafayette'],
+      '/new-patients#costs', { href: '/#first-visit-cost', label: 'See cash prices and insurance examples' }),
     item('Does insurance cover every treatment?', 'Coverage and prior approval vary by service and policy. Call 337-565-4200 to check your benefits and expected cost before treatment.', ['Will my insurance pay for laser therapy?', 'Is PRP covered by insurance?', 'Is shockwave covered?']),
     item('Can I get a good faith estimate?', 'Uninsured or self-pay patients may request a Good Faith Estimate of expected charges. See our Good Faith Estimate page or call the clinic for details.', ['Do you provide a good faith estimate?'], '/good-faith-estimate'),
     item('What does a physical therapy evaluation cost?', 'Call 337-565-4200 for the cost of a physical therapy evaluation. Ask what the evaluation includes and whether treatment that day costs extra. If you’re using insurance, have your card handy so we can check your plan.', ['How much is physical therapy?', 'How much does a PT evaluation cost?', 'What is the cash price for a physical therapy evaluation?', 'PT eval cost', 'How much is the first physical therapy visit?'], '/new-patients#costs'),
     item('What payment methods do you accept?', 'Call 337-565-4200 to check payment options for your visit. If you’re paying out of pocket, ask what the fee includes before scheduling.', ['Can I pay by card?', 'Can I use my HSA?', 'How can I pay my bill?'], '/new-patients#costs'),
+    item('How do I get a price for a service that isn’t listed?', 'Call 337-565-4200 and name the service you’re considering. Ask what the price includes, whether there’s a separate evaluation fee and what your insurance may cover.', [], '/new-patients#costs'),
+  ] },
+  { id: 'local-care', title: 'Finding care near Lafayette and Carencro', items: [
+    item('Who offers dry needling in Lafayette without a referral?', noReferralAnswer,
+      ['Where can I get dry needling without a referral in Lafayette?', 'Can I get dry needling in Lafayette without a referral?', 'Dry needling in Lafayette without a referral'],
+      dryNeedlingPage.path),
+    item('Where can I get chiropractic care and physical therapy under one roof?', combinedCareAnswer,
+      ['Where can I get chiropractic and PT in Lafayette?', 'Where can I get chiropractic care and physical therapy under one roof in Lafayette?',
+        'Chiropractor and physical therapist in the same office', 'Chiropractic and PT under one roof'],
+      chiropracticPage.path, { href: physicalTherapyPage.path, label: 'Physical therapy' }),
+    item('Who treats sciatica near Carencro?', carencroSciaticaAnswer,
+      ['Sciatica treatment near Carencro', 'Sciatica near Carencro', 'Where can I get help for sciatica near Carencro?', 'Do you treat sciatica near Carencro?'],
+      sciaticaPage.path, { href: '/chiropractor-carencro-la', label: 'Visiting from Carencro' }),
+    item('Which Lafayette clinics offer shockwave therapy?', lafayetteShockwaveAnswer,
+      ['Who offers shockwave therapy in Lafayette?', 'Which clinics in Lafayette offer shockwave therapy?', 'Where can I get shockwave therapy in Lafayette?', 'Shock wave therapy in Lafayette'],
+      shockwavePage.path),
   ] },
   { id: 'treatments', title: 'Treatments explained', items: [
     ...[

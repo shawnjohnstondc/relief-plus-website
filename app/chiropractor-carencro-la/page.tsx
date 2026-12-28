@@ -1,3 +1,4 @@
+import { carencroSciaticaAnswer } from "@/lib/visit-pricing";
 import { directions } from "@/lib/clinic-maps";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,6 +23,7 @@ const concerns = [
   ["Car accident injuries", "/car-accident-injuries-lafayette"], ["Work injuries", "/work-injury-lafayette"],
 ];
 const faqs = [
+  { question: "Who treats sciatica near Carencro?", answer: carencroSciaticaAnswer },
   { question: "Is Relief Plus in Carencro or Lafayette?", answer: "Our address is 112 Arabian Dr., Lafayette, LA 70507. Carencro is directly across the street, so we are located right by the Lafayette–Carencro boundary and serve patients from both communities. Use the Arabian Drive address when getting directions." },
   { question: "Do I need to choose a treatment before calling?", answer: "No. Tell us what hurts, when it began, and which activities are difficult. Your history and examination help determine whether chiropractic care, physical therapy, a selected medical option, or a referral is appropriate." },
   { question: "Do I need a referral?", answer: "No referral is needed to see Dr. Johnston or Dr. Reed. For physical therapy, Relief Plus can coordinate the referral or plan-of-care process when required. Insurance authorization and other payer requirements vary; call before your visit to confirm what applies." },

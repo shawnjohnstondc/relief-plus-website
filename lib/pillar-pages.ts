@@ -1,3 +1,7 @@
+import {
+  adjustmentOnlyPrice, chiropracticCostAnswer, chiropracticCostQuestion,
+  firstVisitPrice, insuranceCostNote, standardFollowUpPrice,
+} from "./visit-pricing";
 import { exerciseResponseAnswer } from "./patient-care-answers";
 import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "./referral-guidance";
 export type PillarLink = {
@@ -36,8 +40,9 @@ export type PillarPageData = {
   seoDescription: string;
   heroDescription: string;
   bookingGuidance?: string;
-  visitPricing?: {
-    rates: { name: string; price: number }[];
+  visitDetails?: {
+    heading: string;
+    rates?: { name: string; price: number }[];
     note: string;
   };
   heroPoints: string[];
@@ -92,9 +97,23 @@ export const chiropracticPage: PillarPageData = {
   h1: "Chiropractic adjustments in Lafayette, LA",
   seoTitle: "Chiropractic Adjustments in Lafayette, LA",
   seoDescription:
-    "Back or neck pain? Learn how Dr. Shawn Johnston examines you at Relief Plus in Lafayette, LA, when he may suggest an adjustment and what else you can try.",
+    `Chiropractic care in Lafayette, LA with Dr. Shawn Johnston. Cash prices are $${firstVisitPrice} for the first visit, $${standardFollowUpPrice} for a standard follow-up and $${adjustmentOnlyPrice} for an adjustment only.`,
   heroDescription:
-    "Dr. Johnston asks about your back or neck pain, checks how you move and explains your options before you decide on an adjustment.",
+    "Dr. Shawn Johnston has practiced chiropractic in Lafayette since 2008. He’ll examine you and explain your options. Treatment can start at your first visit if it’s safe, appropriate and you agree.",
+  visitDetails: {
+    heading: "Chiropractic cash prices",
+    rates: [
+      { name: "First visit", price: firstVisitPrice },
+      { name: "Standard follow-up", price: standardFollowUpPrice },
+      { name: "Adjustment only", price: adjustmentOnlyPrice },
+    ],
+    note: `${insuranceCostNote} When scheduling, ask how much time to allow for your exam.`,
+  },
+  provider: {
+    name: "Dr. Shawn Johnston",
+    href: "/dr-shawn-johnston-dc",
+    description: "Shawn D. Johnston, D.C., founded Relief Plus in 2014. He checks how your joints move and discusses which activities you want to get back to before you decide on care.",
+  },
   heroPoints: [
     "Musculoskeletal examination before treatment decisions",
     "Specific care selected for the individual patient",
@@ -174,6 +193,7 @@ export const chiropracticPage: PillarPageData = {
     },
   ],
   faqs: [
+    { question: chiropracticCostQuestion, answer: chiropracticCostAnswer },
     { question: "Do I need a referral for chiropractic care?", answer: chiropracticReferralGuidance },
     {
       question: "Does every chiropractic visit include an adjustment?",
@@ -195,6 +215,10 @@ export const chiropracticPage: PillarPageData = {
 
 export const physicalTherapyPage: PillarPageData = {
   bookingGuidance: patientPhysicalTherapyReferralGuidance,
+  visitDetails: {
+    heading: "Your first physical therapy visit",
+    note: "Jeanne Saucier, PT, has worked in physical therapy since 1993. She’ll check your movement and strength and help you choose a starting point. Ask how long the evaluation takes, what it costs and whether treatment that day costs extra.",
+  },
   path: "/physical-therapy-lafayette",
   breadcrumbLabel: "Physical Therapy",
   eyebrow: "Jeanne Saucier, PT",
@@ -332,6 +356,10 @@ export const physicalTherapyPage: PillarPageData = {
 
 export const regenerativePage: PillarPageData = {
   path: "/regenerative-cellular-therapy-lafayette",
+  visitDetails: {
+    heading: "Planning a consultation",
+    note: "Start with a review of your diagnosis and the care you’ve already tried. When scheduling, confirm who will see you, how long the consultation takes and what it costs. Ask for a separate estimate for any proposed procedure.",
+  },
   breadcrumbLabel: "Regenerative Cellular Therapy",
   eyebrow: "Medical oversight",
   h1: "Regenerative medicine in Lafayette, LA",

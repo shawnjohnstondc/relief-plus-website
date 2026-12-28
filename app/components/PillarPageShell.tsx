@@ -42,6 +42,7 @@ export default function PillarPageShell({ data, serviceName, showNewPatientLink,
   const safetySection = educationSections?.find((section) => /More Evaluation|Additional Evaluation|Medical Evaluation|Urgent|Prompt Care|Escalate|Feels Like|Dose and Clinical Fit|Patient Experience|Preparation,|Evidence Is Still|Treatment and Follow|Product-Specific Clarity/.test(section.eyebrow ?? ""));
 
   const safetyId = procedureSafety ? "injection-safety" : safetySection?.id;
+  const visitId = data.visitDetails?.rates ? "visit-pricing" : "plan-your-visit";
   const { streetAddress, addressLocality, addressRegion, postalCode } = siteConfig.address;
 
   return (
@@ -49,7 +50,7 @@ export default function PillarPageShell({ data, serviceName, showNewPatientLink,
       {serviceName && (
         <JsonLd data={createServiceStructuredData({
           name: serviceName,
-          cashRates: data.visitPricing?.rates,
+          cashRates: data.visitDetails?.rates,
           path: data.path,
           description: data.seoDescription,
           breadcrumbLabel: data.breadcrumbLabel,
@@ -72,7 +73,7 @@ export default function PillarPageShell({ data, serviceName, showNewPatientLink,
               <p className={`max-w-2xl text-[#12233f]/70 ${serviceName ? "mt-5 text-base leading-7 max-[375px]:mt-3 max-[375px]:leading-6 sm:text-lg sm:leading-8" : "mt-8 text-lg leading-8"}`}>
                 {data.heroDescription}
               </p>
-              <div className={`flex sm:flex-row ${data.visitPricing ? "flex-row gap-2 max-sm:[&>a]:grow max-sm:[&>a]:px-2 sm:gap-4" : "flex-col gap-4"} ${serviceName ? "mt-6 max-[375px]:mt-4" : "mt-10"}`}>
+              <div className={`flex sm:flex-row ${data.visitDetails?.rates ? "flex-row gap-2 max-sm:[&>a]:grow max-sm:[&>a]:px-2 sm:gap-4" : "flex-col gap-4"} ${serviceName ? "mt-6 max-[375px]:mt-4" : "mt-10"}`}>
                 <a
                   href="tel:+13375654200"
                   className="rounded-full bg-[#12233f] px-7 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#1a3156]"
@@ -83,21 +84,23 @@ export default function PillarPageShell({ data, serviceName, showNewPatientLink,
                   href="#what-to-expect"
                   className="rounded-full border border-[#12233f]/20 px-7 py-4 text-center text-sm font-semibold transition hover:border-[#b08d3b] hover:text-[#82601f]"
                 >
-                  {data.visitPricing ? "Visit steps" : data.path === "/physical-therapy-lafayette" ? "See how a PT evaluation works" : "What happens at a visit"}
+                  {data.visitDetails?.rates ? "Visit steps" : data.path === "/physical-therapy-lafayette" ? "See how a PT evaluation works" : "What happens at a visit"}
                 </a>
               </div>
-              {data.visitPricing && (
-                <section id="visit-pricing" aria-labelledby="visit-pricing-title" className="mt-6 max-w-xl scroll-mt-24 border-y border-[#12233f]/15 py-5 max-sm:mt-4 max-sm:py-4">
-                  <h2 id="visit-pricing-title" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#82601f]">Cash prices and visit length</h2>
-                  <dl className="mt-3 space-y-2">
-                    {data.visitPricing.rates.map(({ name, price }) => (
-                      <div key={name} className="flex items-baseline justify-between gap-3">
-                        <dt className="font-medium">{name}</dt>
-                        <dd className="text-xl font-semibold tabular-nums text-[#153e35]">{`$${price}`}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-3 text-sm leading-5 text-[#12233f]/80 sm:text-base sm:leading-6">{data.visitPricing.note}</p>
+              {data.visitDetails && (
+                <section id={visitId} aria-labelledby="visit-details-title" className="mt-6 max-w-xl scroll-mt-24 border-y border-[#12233f]/15 py-5 max-sm:mt-4 max-sm:py-4">
+                  <h2 id="visit-details-title" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#82601f]">{data.visitDetails.heading}</h2>
+                  {data.visitDetails.rates && (
+                    <dl className="mt-3 space-y-2">
+                      {data.visitDetails.rates.map(({ name, price }) => (
+                        <div key={name} className="flex items-baseline justify-between gap-3">
+                          <dt className="font-medium">{name}</dt>
+                          <dd className="text-xl font-semibold tabular-nums text-[#153e35]">{`$${price}`}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  <p className="mt-3 text-sm leading-5 text-[#12233f]/80 sm:text-base sm:leading-6">{data.visitDetails.note}</p>
                 </section>
               )}
               {serviceName && (

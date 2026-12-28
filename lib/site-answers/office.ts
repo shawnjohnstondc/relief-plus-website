@@ -82,16 +82,20 @@ export function officeAnswer(index: AnswerIndex, question: string): Passage | un
 
   const cost = has(/\b(?:prices?|pricing|costs?|fees?|charges?|rates?|how much|pay out of pocket|self pay|cash (?:pay|visit|first|only|discount)|without insurance|no insurance|uninsured)\b|^cash$/);
   const insurance = has(/\b(?:insurance|insurances|insured|plans?|network|coverage|benefits?|medicare|covered|cover|covers|carrier|copay|deductible|in network)\b/);
-  const service = pt || chiropractic || has(/\b(?:dry needling|prp|ozone|therapy|injections?|laser|shockwave|decompression|physical rehab|treatments?|services?)\b/);
+  const otherService = has(/\b(?:mri|x rays?|xrays?|imaging|scans?|prp|platelet rich plasma|ozone|injections?|shock ?wave|eswt|decompression|regenerative|cellular|massage)\b/);
+  const service = pt || chiropractic || dryNeedling || otherService || has(/\b(?:therapy|laser|physical rehab|treatments?|services?)\b/);
   if (has(/\b(?:cover(?:ed|age|s)?|insurance (?:pay|pays)|pay for|(?:take|accept|use|bill) (?:my |our )?insurance)\b/) && service && insurance)
     return faq('Does insurance cover every treatment?');
   if (cost && !has(/\bhow much (?:water|pain|exercise|weight|time|sleep|walking|rest|ice|activity|pressure|longer|should i|can i|do i need|can you lift)\b/)) {
     if (pt) return faq('What does a physical therapy evaluation cost?');
-    if (has(/\b(?:mri|x rays?|xrays?|imaging|scans?)\b/)) return faq('How much does a visit cost?');
+    // Chiropractic prices are not estimates for imaging or other procedures.
+    if (otherService) return faq('How do I get a price for a service that isn’t listed?');
+    if (has(/\blaser\b/)) return faq('How much does Class IV laser therapy cost?');
     if (dryNeedling) return faq('How much does dry needling cost at Relief Plus?');
     if (chiropractic || (!service && (first || has(/\b(?:cash|self pay|follow up|without insurance|no insurance|uninsured|out of pocket)\b/))))
       return index.chunks.find(p => p.path === '/#first-visit-cost') ?? faq('How much does a visit cost?');
-    if (visit || service || has(/\b(?:prices?|pricing|costs?|fees?|rates?|charges?|how much do you charge)\b|^how much$/))
+    if (service) return faq('How do I get a price for a service that isn’t listed?');
+    if (visit || has(/\b(?:prices?|pricing|costs?|fees?|rates?|charges?|how much do you charge)\b|^how much$/))
       return faq('How much does a visit cost?');
   }
 

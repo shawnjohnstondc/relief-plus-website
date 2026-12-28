@@ -71,6 +71,30 @@ describe('the answers shown to patients', () => {
   });
   it.each(['How much is a visit?', 'What are your prices?', 'How much is an adjustment?', 'What is the first visit cost?'])(
     'uses the published pricing examples for %s', q => expect(answers(q)[0].path).toBe('/#first-visit-cost'));
+  it.each([
+    ['Who offers dry needling in Lafayette without a referral?', 'Where can I get dry needling without a referral in Lafayette?', 'local-care-1', ['Lafayette', 'Johnston', 'referral']],
+    ['How much does a chiropractor cost in Lafayette without insurance?', 'How much is a chiropractic visit without insurance?', 'insurance-8', ['$145', '$74', '$45']],
+    ['Where can I get chiropractic care and physical therapy under one roof?', 'Where can I get chiropractic and PT in Lafayette?', 'local-care-2', ['Johnston', 'Saucier']],
+    ['Who treats sciatica near Carencro?', 'Sciatica treatment near Carencro', 'local-care-3', ['Lafayette', 'Carencro']],
+    ['Which Lafayette clinics offer shockwave therapy?', 'Who offers shockwave therapy in Lafayette?', 'local-care-4', ['Relief Plus', 'Lafayette', 'shockwave']],
+  ] as const)('gives a local answer to %s', (question, alternative, anchor, details) => {
+    for (const query of [question, alternative]) {
+      const [result] = answers(query);
+      expect(result?.path).toBe(libraryPath + '#' + anchor);
+      for (const detail of details) expect(result.text).toContain(detail);
+    }
+  });
+  it('publishes the cash fees in the original pricing answer itself', () => {
+    const entry = index.chunks.find(p => p.path === libraryPath + '#insurance-8');
+    expect(entry?.heading).toBe('How much does a visit cost?');
+    for (const price of ['$145', '$74', '$45', '$65']) expect(entry?.text).toContain(price);
+    expect(entry?.text).toMatch(/insurance/i);
+  });
+  it.each(['What does an MRI cost?', 'Shockwave price in Lafayette', 'How much does a PRP injection cost?', 'Laser session prices'])(
+    'avoids quoting unrelated cash prices for %s', q => {
+      expect(text(q)).toContain('337-565-4200');
+      expect(text(q)).not.toMatch(/\$(145|74|45|65)\b/);
+    });
   it.each(['PT evaluation cost', 'What do you charge for dry needling?', 'How much is laser therapy?'])(
     'keeps service estimates separate for %s', q => {
       expect(text(q)).toContain('337-565-4200');

@@ -1,3 +1,5 @@
+import { chiropracticCostAnswer, dryNeedlingCashDetails } from "@/lib/visit-pricing";
+import { dryNeedlingDuration } from "@/lib/dry-needling-visit";
 import { directions } from "@/lib/clinic-maps";
 import Link from "next/link";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -86,6 +88,12 @@ export default function NewPatientsPage() {
 
           <section aria-labelledby="costs">
             <h2 id="costs" className="scroll-mt-24 font-serif text-2xl sm:text-3xl">How do I check insurance or cost?</h2>
+            <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
+              {chiropracticCostAnswer}
+            </p>
+            <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
+              For <Link href="/dry-needling-lafayette#visit-pricing" className={textLink}>dry needling</Link>, {dryNeedlingCashDetails} {dryNeedlingDuration}
+            </p>
             <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
               <Link href="/#first-visit-cost" className={textLink}>See cash prices and insurance examples</Link>. For a physical therapy evaluation, injection or other specific service, <a href="tel:+13375654200" className={textLink}>call 337-565-4200</a> to ask what’s included and what you may owe.
             </p>
