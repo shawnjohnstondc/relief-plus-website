@@ -7,7 +7,7 @@ import { searchSite, type AnswerIndex } from "./site-answers/search";
 describe("December walking-related leg pain guide", () => {
   it("features one refreshed guide without creating a competing URL", () => {
     const featured = blogPosts.slice(0, 5);
-    expect(featured[0].path).toBe(spinalStenosisBlogPost.path);
+    expect(featured.map(post => post.path)).toContain(spinalStenosisBlogPost.path);
     expect(blogPosts.filter(p => p.path === spinalStenosisBlogPost.path)).toHaveLength(1);
     expect(blogPosts.some(p => p.slug === "leg-pain-when-walking-relieved-by-sitting")).toBe(false);
   });

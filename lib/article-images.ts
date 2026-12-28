@@ -48,6 +48,7 @@ const descriptions: Record<string, string> = {
   "/blog/understanding-the-difference-tension-headaches-vs-migraines": "A woman shading her eyes from sunlight near a window",
   "/blog/unlocking-the-bodys-potential-the-science-of-natural-movement": "Three people walking on a wooded path beside a bayou",
   "/blog/unraveling-dequervains-syndrome-innovative-treatments-at-relief-plus": "A hand in a wrist and thumb brace beside a phone",
+  "/blog/what-40000-dry-needling-visits-taught-me": "Dr. Shawn Johnston performing dry needling on a patient’s shoulder at Relief Plus",
   "/blog/when-back-pain-needs-mri": "An MRI scanner with an empty examination table",
   "/blog/when-does-an-epidural-steroid-injection-work-for-sciatica": "Dr. Shawn Johnston discussing a spine model with a seated patient",
   "/blog/when-to-get-mri-neck-pain": "A woman lying on her back as she enters an MRI scanner",
@@ -67,5 +68,10 @@ const descriptions: Record<string, string> = {
 export function articleImage(path: string) {
   const alt = descriptions[path];
   if (!alt) return;
-  return { src: path.replace("/blog/", "/journal/") + ".webp", alt, width: 1200, height: 675 };
+  const src = path.replace("/blog/", "/journal/") + ".webp";
+  // Retain the clinic photo’s full portrait framing, including the treatment area.
+  if (path === "/blog/what-40000-dry-needling-visits-taught-me") {
+    return { src, alt, width: 1086, height: 1448 };
+  }
+  return { src, alt, width: 1200, height: 675 };
 }

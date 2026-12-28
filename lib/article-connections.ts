@@ -2,6 +2,7 @@ import { blogPostsBySlug } from "./blog-posts";
 
 // Keep long, established URLs independent of article order, headlines and publication dates.
 const slugs = {
+  needlingExperience: "what-40000-dry-needling-visits-taught-me",
   walkingPain: "leg-pain-walking-spinal-stenosis",
   ankleStability: "ankle-keeps-giving-way-after-sprain",
   meniscus: "shockwave-therapy-meniscus-tear",
@@ -77,7 +78,7 @@ const fromCare: Record<string, Guide[]> = {
   "/ozone-injection-therapy-lafayette": ["kneeOzone"],
   "/trigger-point-injections-lafayette": ["triggerPoints"],
   "/spinal-decompression-lafayette": ["radiatingPain", "trunkEndurance"],
-  "/dry-needling-lafayette": ["elbowNeedling", "heelNeedling", "muscleInjury"],
+  "/dry-needling-lafayette": ["needlingExperience", "elbowNeedling", "heelNeedling"],
   "/class-iv-laser-therapy-lafayette": ["meniscus"],
   "/shockwave-therapy-lafayette": ["runnersKnee"],
   "/back-pain-lafayette": ["sittingBack", "standingBack", "facetPain"],
@@ -106,6 +107,7 @@ const fromCare: Record<string, Guide[]> = {
 
 // Follow-up questions chosen for this particular guide, rather than the newest posts.
 const fromGuide: Record<Guide, Guide[]> = {
+  needlingExperience: ["heelNeedling", "elbowNeedling", "muscleInjury"],
   walkingPain: ["standingBack", "walkingHip"],
   ankleStability: ["achilles", "mobility"],
   meniscus: ["kneeStairs", "runnersKnee"],
@@ -125,7 +127,7 @@ const fromGuide: Record<Guide, Guide[]> = {
   jawCare: ["jawPain", "manualTherapy"],
   frozenShoulder: ["nightShoulder", "shoulderBlade"],
   elbowPRP: ["elbowNeedling", "liftingElbow"],
-  elbowNeedling: ["elbowPRP", "liftingElbow"],
+  elbowNeedling: ["needlingExperience", "elbowPRP", "liftingElbow"],
   morningNeck: ["nighttimeHands", "neckHeadache"],
   nighttimeHands: ["armNumbness", "thoracicOutlet"],
   neckHeadache: ["migraine", "recurringHeadache"],
