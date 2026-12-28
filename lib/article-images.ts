@@ -1,5 +1,6 @@
 // The page, link previews and structured data share one locally hosted illustration.
 const descriptions: Record<string, string> = {
+  "/blog/outer-hip-pain-side-sleeping-stretching": "Illustration of a woman resting on her side with a pillow supporting her legs",
   "/blog/achilles-pain-back-of-heel": "A runner pushing off the track with one heel raised",
   "/blog/ankle-keeps-giving-way-after-sprain": "A hiker stepping between rocks on an uneven trail",
   "/blog/ankle-sprain-when-to-get-checked": "A wrapped ankle resting on a cushion beside running shoes",

@@ -1,3 +1,4 @@
+import { newYearDeductibleAnswer, outerHipPainAnswers } from "../outer-hip-pain-blog-post";
 import { walkingLegPainAnswers } from "../spinal-stenosis-blog-post";
 import { ankleInstabilityAnswers } from "../ankle-instability-blog-post";
 import { neckImagingAskAnswers } from "../neck-imaging-answers";
@@ -86,6 +87,7 @@ export const answerGroups = [
     item('What does a physical therapy evaluation cost?', 'Call 337-565-4200 for the cost of a physical therapy evaluation. Ask what the evaluation includes and whether treatment that day costs extra. If you’re using insurance, have your card handy so we can check your plan.', ['How much is physical therapy?', 'How much does a PT evaluation cost?', 'What is the cash price for a physical therapy evaluation?', 'PT eval cost', 'How much is the first physical therapy visit?'], '/new-patients#costs'),
     item('What payment methods do you accept?', 'Call 337-565-4200 to check payment options for your visit. If you’re paying out of pocket, ask what the fee includes before scheduling.', ['Can I pay by card?', 'Can I use my HSA?', 'How can I pay my bill?'], '/new-patients#costs'),
     item('How do I get a price for a service that isn’t listed?', 'Call 337-565-4200 and name the service you’re considering. Ask what the price includes, whether there’s a separate evaluation fee and what your insurance may cover.', [], '/new-patients#costs'),
+    newYearDeductibleAnswer,
   ] },
   { id: 'local-care', title: 'Finding care near Lafayette and Carencro', items: [
     item('Who offers dry needling in Lafayette without a referral?', noReferralAnswer,
@@ -134,6 +136,7 @@ export const answerGroups = [
   ] },
   { id: 'walking-leg-pain', title: 'Leg pain that comes on when walking', items: walkingLegPainAnswers },
   { id: 'ankle-instability', title: 'An ankle that keeps giving way', items: ankleInstabilityAnswers },
+  { id: 'outer-hip-pain', title: 'Outer hip pain, sleep and stretching', items: outerHipPainAnswers },
   { id: 'conditions', title: 'Conditions & how care is selected', items: [
     ...[
       ['back pain', backPainPage], ['neck pain', neckPainPage], ['sciatica', sciaticaPage],

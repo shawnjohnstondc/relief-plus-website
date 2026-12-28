@@ -101,6 +101,9 @@ export default function NewPatientsPage() {
               Using insurance? Have your card handy when you call. Ask whether your provider is in network for your plan and whether you need a referral or authorization. Coverage depends on your plan and the service.
             </p>
             <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
+              Many insurance plans begin a new benefit year January 1, so your deductible or out-of-pocket amounts may start over. Employer plans can have a different reset date. Even if your insurance card looks the same, benefits, visit limits or authorization requirements can change. Call us with your current card to review expected costs. <Link href="/faq-lafayette/patient-questions#insurance" className={textLink}>See insurance questions and answers</Link> or <a href="https://www.healthcare.gov/glossary/benefit-year/" className={textLink}>learn about benefit years</a>.
+            </p>
+            <p className="mt-3 max-w-2xl leading-7 text-[#12233f]/80">
               If you’re paying without insurance, you can ask for a <Link href="/good-faith-estimate" className={textLink}>Good Faith Estimate</Link>.
             </p>
           </section>

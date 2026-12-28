@@ -2,6 +2,7 @@ import {
   carencroSciaticaAnswer, chiropracticCostAnswer, chiropracticCostQuestion,
   combinedCareAnswer, lafayetteShockwaveAnswer, noReferralAnswer,
 } from "@/lib/visit-pricing";
+import { newYearDeductibleAnswer, outerHipPainAnswers } from "@/lib/outer-hip-pain-blog-post";
 import { dryNeedlingCostFaq } from "@/lib/dry-needling-visit";
 import { chiropracticReferralGuidance, patientPhysicalTherapyReferralGuidance } from "@/lib/referral-guidance";
 import Link from "next/link";
@@ -17,6 +18,7 @@ const categories = [
     { question: "Do I need to know which treatment I need?", answer: "No. Tell us what hurts, what is difficult, and what you want to get back to. An assessment helps determine whether chiropractic, physical therapy, a selected medical option, or a referral fits your needs.", href: "/services", actionLabel: "Compare services at Relief Plus" },
     { question: "What should I bring or be ready to discuss?", answer: "Be prepared to discuss symptom history, relevant health information, medications, prior care, imaging you already have, and the activities you want to improve. Call the clinic for current paperwork instructions." },
     { question: chiropracticCostQuestion, answer: chiropracticCostAnswer, href: "/#first-visit-cost", actionLabel: "Compare cash prices and insurance examples" },
+    { question: newYearDeductibleAnswer.question, answer: newYearDeductibleAnswer.answer, href: newYearDeductibleAnswer.source, actionLabel: "Check costs and insurance" },
     { question: "Which insurance plans does Relief Plus accept?", answer: "Insurance benefits and network participation vary by your exact plan, provider and service. Call Relief Plus before your visit to verify current participation, referral or authorization requirements, and expected patient responsibility. A carrier name alone does not establish in-network status or guarantee coverage or payment." },
     { question: "Do I need a referral for chiropractic care?", answer: chiropracticReferralGuidance, href: vaCommunityCareFaqAnchor, actionLabel: "Using VA Community Care? See referral steps" },
     { question: "Do I need a referral for physical therapy?", answer: patientPhysicalTherapyReferralGuidance },
@@ -52,6 +54,7 @@ const categories = [
     { question: "Is every patient a candidate for regenerative medicine?", answer: "No. Candidacy depends on the exact option, diagnosis, examination, health context, evidence, goals, risks, and reasonable alternatives.", href: "/regenerative-cellular-therapy-lafayette", actionLabel: "Review evidence, risks and alternatives" },
   ] },
   { eyebrow: "Neck Pain", title: "Questions about neck collars and MRI.", items: neckImagingFaqs },
+  { eyebrow: "Hip Pain", title: "Questions about outer hip pain.", items: outerHipPainAnswers.map(({ question, answer, source }) => ({ question, answer, href: source, actionLabel: "Read our outer hip pain guide" })) },
   { eyebrow: "Scheduling + Location", title: "Visiting Relief Plus.", items: [
     { question: "Who treats sciatica near Carencro?", answer: carencroSciaticaAnswer, href: "/sciatica-treatment-lafayette", actionLabel: "Learn about sciatica and when to seek care" },
     { question: "How do I schedule?", answer: "Call Relief Plus at 337-565-4200. This website does not offer online booking." },
