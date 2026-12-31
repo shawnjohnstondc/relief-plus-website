@@ -12,6 +12,7 @@ const slugs = {
   roadTrip: "sciatica-road-trip-driving",
   backMRI: "when-back-pain-needs-mri",
   backMovement: "back-pain-better-with-movement",
+  golfBackNine: "lower-back-pain-back-nine-golf",
   achilles: "achilles-pain-back-of-heel",
   ankleSprain: "ankle-sprain-when-to-get-checked",
   thoracicOutlet: "thoracic-outlet-syndrome-acadiana-fiddle-players-painters-hairstylists",
@@ -103,7 +104,7 @@ const fromCare: Record<string, Guide[]> = {
   "/tendonitis-treatment-lafayette": ["wristPain", "liftingElbow", "achilles"],
   "/car-accident-injuries-lafayette": ["crashCare"],
   "/work-injury-lafayette": ["commute", "physicalWork", "musicians"],
-  "/sports-injuries-lafayette": ["ankleStability", "mobility", "bowhunting"],
+  "/sports-injuries-lafayette": ["ankleStability", "mobility", "golfBackNine"],
 };
 
 // Follow-up questions chosen for this particular guide, rather than the newest posts.
@@ -117,7 +118,8 @@ const fromGuide: Record<Guide, Guide[]> = {
   neckMRI: ["armNumbness", "neckManipulation"],
   roadTrip: ["commute", "peripheralNerves"],
   backMRI: ["lumbarDisc", "facetPain"],
-  backMovement: ["sittingBack", "standingBack"],
+  backMovement: ["sittingBack", "standingBack", "golfBackNine"],
+  golfBackNine: ["backMovement", "lowBackStability"],
   achilles: ["firstSteps", "heelNeedling"],
   ankleSprain: ["achilles"],
   thoracicOutlet: ["armNumbness", "musicians"],

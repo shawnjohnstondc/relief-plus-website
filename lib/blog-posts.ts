@@ -51,6 +51,7 @@ import { neckImagingBlogPosts } from "./neck-imaging-blog-posts";
 import { sciaticaRoadTripPost } from "./sciatica-road-trip-blog-post";
 import { backPainMriBlogPost } from "./back-pain-mri-blog-post";
 import { backPainMovementBlogPost } from "./back-pain-movement-blog-post";
+import { golfBackNinePost } from "./golf-back-nine-blog-post";
 import { outerHipPainPost } from "./outer-hip-pain-blog-post";
 import { dryNeedlingExperiencePost } from "./dry-needling-experience-blog-post";
 import { spinalStenosisBlogPost } from "./spinal-stenosis-blog-post";
@@ -221,6 +222,6 @@ const phaseNineBBlogPosts: BlogPost[] = [
 
 import { calculateReadTime } from "./article-reading-time";
 
-export const blogPosts: BlogPost[] = [dryNeedlingExperiencePost, outerHipPainPost, spinalStenosisBlogPost, ankleInstabilityBlogPost, meniscusShockwavePost, squirrelHuntingNeckPost, ...neckImagingBlogPosts, sciaticaRoadTripPost, backPainMriBlogPost, backPainMovementBlogPost, achillesBlogPost, ankleSprainBlogPost, thoracicOutletAcadianaBlogPost, sciaticaPeripheralNerveBlogPost, bowhuntingShoulderBlogPost, ...authorityBlogPosts, ...phaseNineBBlogPosts, ...phaseNineCBlogPosts, ...phaseNineDBlogPosts, ...phaseNineFBlogPosts, ...phaseNineHBlogPosts].map((post) => ({ ...post, readTime: calculateReadTime(post) }));
+export const blogPosts: BlogPost[] = [dryNeedlingExperiencePost, golfBackNinePost, outerHipPainPost, spinalStenosisBlogPost, ankleInstabilityBlogPost, meniscusShockwavePost, squirrelHuntingNeckPost, ...neckImagingBlogPosts, sciaticaRoadTripPost, backPainMriBlogPost, backPainMovementBlogPost, achillesBlogPost, ankleSprainBlogPost, thoracicOutletAcadianaBlogPost, sciaticaPeripheralNerveBlogPost, bowhuntingShoulderBlogPost, ...authorityBlogPosts, ...phaseNineBBlogPosts, ...phaseNineCBlogPosts, ...phaseNineDBlogPosts, ...phaseNineFBlogPosts, ...phaseNineHBlogPosts].map((post) => ({ ...post, readTime: calculateReadTime(post) }));
 
 export const blogPostsBySlug = new Map(blogPosts.map((post) => [post.slug, post]));
